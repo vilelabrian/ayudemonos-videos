@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Perú en el Mundial de Natación</title>
+<link rel="stylesheet" href="motor/explica.css">
+<script src="voz/timeline.js"></script>
+<script src="motor/explica.js"></script>
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js", "three/addons/": "./lib/addons/" } }</script>
+<style>
+  :root { --rojo: #E30613; --gris: #4D4D4F; --acento: #FF4552; }
+  #lienzo { background: #8FC8DA; }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #etiqueta { position: absolute; top: 205px; left: 0; right: 0; text-align: center; font-family: 'Figtree'; font-weight: 700; font-size: 25px;
+    letter-spacing: 5px; color: rgba(255,255,255,.8); text-shadow: 0 1px 6px rgba(0,0,0,.45); z-index: 20; }
+  .tarjeta { position: absolute; width: 430px; border-radius: 22px; overflow: hidden; background: #FBFAF7; box-shadow: 0 24px 60px rgba(0,0,0,.28); z-index: 20; }
+  .tarjeta .bloque { height: 420px; background: var(--rojo); position: relative; overflow: hidden; }
+  .tarjeta .bloque img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }
+  .tarjeta .txt { padding: 26px 30px 28px; }
+  .tarjeta h2 { font-family: 'Figtree'; font-weight: 700; font-size: 46px; line-height: 1.02; letter-spacing: 1px; color: #141414; text-transform: uppercase; }
+  .tarjeta .cod { font-family: 'Figtree'; font-weight: 500; font-size: 40px; color: #141414; margin-top: 8px; letter-spacing: 1px; }
+  .tarjeta .pie { font-family: 'Figtree'; font-weight: 700; font-size: 21px; color: #6B6B6B; margin-top: 12px; letter-spacing: 4px; text-transform: uppercase; }
+  .tarjeta .grande { font-family: 'Figtree'; font-weight: 700; font-size: 150px; color: #fff; position: absolute; left: 30px; bottom: 18px; letter-spacing: -5px; line-height: 1; }
+  .tarjeta .grande small { display: block; font-size: 30px; letter-spacing: 3px; margin-top: 6px; }
+  .bandera { background: linear-gradient(90deg, var(--rojo) 0 33.3%, #fff 33.3% 66.6%, var(--rojo) 66.6%) !important; }
+  #subs { z-index: 30; }
+  .subs { font-family: 'Figtree'; font-weight: 700; font-size: 76px; color: #fff; letter-spacing: -1px;
+    text-shadow: 0 4px 18px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.7); }
+  .subs .clave { font-family: 'Figtree'; font-size: 1em; letter-spacing: -1px; color: #FF5A64; }
+  #fin { position: absolute; left: 0; right: 0; top: 1320px; text-align: center; z-index: 25; }
+  #fin img { width: 520px; filter: drop-shadow(0 6px 20px rgba(0,0,0,.4)); }
+  #velo { position: absolute; inset: 0; background: #fff; z-index: 15; pointer-events: none; }
+</style></head>
+<body><div id="lienzo">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="velo"></div>
+  <div id="etiqueta">ANIMACIÓN ILUSTRATIVA</div>
+
+  <!-- tarjetas tipo muestra de color -->
+  <div id="tVivo" class="tarjeta" style="left:60px;top:300px"><div class="bloque bandera" style="height:300px"></div>
+    <div class="txt"><h2>Perú en<br>Pekín</h2><div class="cod">2 nadadores</div><div class="pie">En vivo · Mundial 2026</div></div></div>
+  <div id="tRaf" class="tarjeta" style="left:60px;top:300px"><div class="bloque"><img src="img/rafaela.png"></div>
+    <div class="txt"><h2>Rafaela<br>Fernandini</h2><div class="pie">PAD · IPD</div></div></div>
+  <div id="tJoa" class="tarjeta" style="right:60px;top:300px"><div class="bloque"><img src="img/joaquin.png"></div>
+    <div class="txt"><h2>Joaquín<br>Vargas</h2><div class="pie">Tokio 2020 · París 2024</div></div></div>
+  <div id="tMun" class="tarjeta" style="left:60px;top:300px"><div class="bloque" style="height:240px;background:#2F8FD0"></div>
+    <div class="txt"><h2>Mundial de<br>Natación</h2><div class="cod">Piscina corta · 25 m</div><div class="pie">1–6 dic · Pekín, China</div></div></div>
+  <div id="tEsc" class="tarjeta" style="left:60px;top:300px"><div class="bloque" style="height:330px;background:#1F6FB2"><div class="grande"><span id="n1">+0</span><small>NADADORES</small></div></div>
+    <div class="txt"><h2><span id="n2">~0</span> países</h2><div class="pie">World Aquatics</div></div></div>
+  <div id="tPR" class="tarjeta" style="left:60px;top:300px"><div class="bloque" style="height:300px"><img src="img/rafaela.png"></div>
+    <div class="txt"><h2>100 m libre</h2><div class="cod">1 de diciembre</div><h2 id="r50" style="margin-top:14px">50 m libre</h2><div class="cod" id="r50b">4 de diciembre</div><div class="pie">Rafaela Fernandini</div></div></div>
+  <div id="tPJ" class="tarjeta" style="right:60px;top:300px"><div class="bloque" style="height:300px"><img src="img/joaquin.png"></div>
+    <div class="txt"><h2>100 m libre</h2><div class="cod">1 de diciembre</div><h2 id="j400" style="margin-top:14px">400 m libre</h2><div class="cod" id="j400b">2 de diciembre</div><div class="pie">Joaquín Vargas · 2 veces olímpico</div></div></div>
+  <div id="tPAD" class="tarjeta" style="left:60px;top:300px"><div class="bloque" style="height:330px"><div class="grande"><span id="n3">+0</span><small>DEPORTISTAS · 2026</small></div></div>
+    <div class="txt"><h2>Programa de Apoyo al Deportista</h2><div class="cod">Subvenciones</div><div class="cod" id="padTec">Apoyo técnico</div><div class="pie">IPD · PAD</div></div></div>
+  <div id="tLima" class="tarjeta" style="left:60px;top:300px"><div class="bloque bandera" style="height:260px"></div>
+    <div class="txt"><h2>Rumbo a<br>Lima 2027</h2><div class="pie">Juegos Panamericanos y Parapanamericanos</div></div></div>
+  <div id="fin"><img src="img/logo-ipd-completo-blanco.png"></div>
+  <div id="subs"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+X.listo(async () => {
+  const $ = (id) => document.getElementById(id);
+  const e = (w, n) => X.debe(X.en(w, n || 1), w);
+  const A = {
+    china: e('China'), rafaela: e('Rafaela Fernandini'), joaquin: e('Joaquín Vargas'), mundial: e('Mundial de Natación'), pekin: e('Pekín'),
+    alli: e('Allí'), mil: e('mil'), paises: e('países'), rNada: e('Rafaela nada'), cincuenta: e('50'), jDos: e('Joaquín, dos'), olimp: e('olímpico'),
+    cuatro: e('400'), rForma: e('Rafaela forma'), programa: e('Programa'), n270: e('270'), subv: e('subvenciones'), tecnico: e('técnico'),
+    yeste: e('Y este Mundial'), lima: e('Lima'), vamos: e('Vamos'),
+  };
+
+  // ---------- renderer ----------
+  const canvas = $('gl');
+  const R = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  const dpr = Math.min(window.devicePixelRatio || 1, 1);
+  R.setPixelRatio(dpr); R.setSize(1080, 1920, false);
+  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+  const S = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(42, 1080 / 1920, 0.1, 3000);
+  const comp = new EffectComposer(R); comp.setPixelRatio(dpr); comp.setSize(1080, 1920);
+  comp.addPass(new RenderPass(S, cam));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(540, 960), 0.35, 0.6, 0.82); comp.addPass(bloom);
+  comp.addPass(new OutputPass());
+
+  const rnd = X.azar(17);
+  const tl = new THREE.TextureLoader();
+  const carga = (u) => new Promise((ok) => tl.load(u, (t) => { t.colorSpace = THREE.SRGBColorSpace; ok(t); }, undefined, () => ok(null)));
+  const [texLogo] = await Promise.all([carga('img/logo-ipd.png')]);
+
+  // ---------- cielo de atardecer ----------
+  const cielo = new THREE.Mesh(new THREE.SphereGeometry(1500, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+    uniforms: { arriba: { value: new THREE.Color('#6E6FA8') }, medio: { value: new THREE.Color('#E79A9A') }, horizonte: { value: new THREE.Color('#F6C28E') } },
+    vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: 'uniform vec3 arriba,medio,horizonte; varying vec3 vP; void main(){ float h=clamp(vP.y,0.,1.); vec3 c=mix(horizonte,medio,smoothstep(0.,.18,h)); c=mix(c,arriba,smoothstep(.18,.6,h)); gl_FragColor=vec4(c,1.); }' }));
+  S.add(cielo);
+  S.fog = new THREE.Fog('#E9B6A2', 120, 900);
+
+  // ---------- luces ----------
+  S.add(new THREE.HemisphereLight('#FFE9DD', '#5D7FA0', 1.25));
+  const sol = new THREE.DirectionalLight('#FFF1E0', 2.6); sol.position.set(30, 60, 20); sol.castShadow = true;
+  sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 200 }); sol.shadow.bias = -0.0004; sol.shadow.radius = 4;
+  S.add(sol); S.add(sol.target);
+
+  // ---------- material de piscina con cáusticas ----------
+  const uT = { value: 0 };
+  const glslCaus = `
+    float caus(vec2 p, float t){ vec2 i=p; float c=1.; float inten=.005;
+      for(int n=0;n<4;n++){ float tt=t*(1.-(3.5/float(n+1))); i=p+vec2(cos(tt-i.x)+sin(tt+i.y), sin(tt-i.y)+cos(tt+i.x));
+        c+=1./length(vec2(p.x/(sin(i.x+tt)/inten), p.y/(cos(i.y+tt)/inten))); }
+      c/=4.; c=1.17-pow(c,1.4); return pow(abs(c),8.); }`;
+  const matPiscina = new THREE.MeshStandardMaterial({ color: '#46B9D6', roughness: 0.35 });
+  matPiscina.onBeforeCompile = (sh) => {
+    sh.uniforms.uT = uT;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix*vec4(transformed,1.)).xyz;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uT;' + glslCaus)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        vec2 q = abs(vW.y+2.)<.05 ? vW.xz : (abs(vW.x)>12.4 ? vW.zy : vW.xy);
+        vec2 g = abs(fract(q/0.25)-.5);
+        float junta = smoothstep(.47,.5,max(g.x,g.y));
+        diffuseColor.rgb *= 1. - .18*junta;
+        if (abs(vW.y+2.)<.05) { float lz = abs(fract((vW.z+10.)/2.5)-.5); float carril = smoothstep(.06,.04,lz) * step(abs(vW.x),11.);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.04,.12,.32), carril*.9); }
+        float k = caus(q*0.9, uT*0.9);
+        totalEmissiveRadiance += vec3(.55,.85,1.) * k * .9;`);
+  };
+  const pisoLoseta = new THREE.MeshStandardMaterial({ color: '#E9E5DF', roughness: 0.8 });
+
+  // ---------- piscina (25 m x 20 m) ----------
+  const piscina = new THREE.Group(); S.add(piscina);
+  const fondo = new THREE.Mesh(new THREE.PlaneGeometry(25, 20), matPiscina); fondo.rotation.x = -Math.PI / 2; fondo.position.y = -2; fondo.receiveShadow = true; piscina.add(fondo);
+  [[0, -1, 10, 25, 2, 0], [0, -1, -10, 25, 2, Math.PI], [12.5, -1, 0, 20, 2, -Math.PI / 2], [-12.5, -1, 0, 20, 2, Math.PI / 2]].forEach(([x, y, z, w, h, r]) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), matPiscina); m.position.set(x, y, z); m.rotation.y = r + Math.PI; m.receiveShadow = true; piscina.add(m); });
+  // borde y suelo
+  const borde = new THREE.Shape([new THREE.Vector2(-60, -40), new THREE.Vector2(60, -40), new THREE.Vector2(60, 40), new THREE.Vector2(-60, 40)]);
+  borde.holes.push(new THREE.Path([new THREE.Vector2(-12.5, -10), new THREE.Vector2(-12.5, 10), new THREE.Vector2(12.5, 10), new THREE.Vector2(12.5, -10)]));
+  const suelo = new THREE.Mesh(new THREE.ShapeGeometry(borde), pisoLoseta); suelo.rotation.x = -Math.PI / 2; suelo.position.y = 0.15; suelo.receiveShadow = true; piscina.add(suelo);
+  // agua
+  const aguaGeo = new THREE.PlaneGeometry(25, 20, 60, 48);
+  const agua = new THREE.Mesh(aguaGeo, new THREE.MeshPhysicalMaterial({ color: '#7FD6EA', transparent: true, opacity: 0.38, roughness: 0.05, metalness: 0, clearcoat: 1, side: THREE.DoubleSide }));
+  agua.rotation.x = -Math.PI / 2; agua.position.y = -0.05; piscina.add(agua);
+  const aguaBase = aguaGeo.attributes.position.array.slice();
+  // corcheras rojo/blanco
+  const bolaG = new THREE.SphereGeometry(0.11, 10, 8), mRojo = new THREE.MeshStandardMaterial({ color: '#E30613', roughness: .4 }), mBlanco = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: .4 });
+  for (let l = 1; l < 8; l++) { const z = -10 + l * 2.5; const nb = 100;
+    const ir = new THREE.InstancedMesh(bolaG, mRojo, nb / 2), ib = new THREE.InstancedMesh(bolaG, mBlanco, nb / 2); const M = new THREE.Matrix4();
+    for (let k = 0; k < nb; k++) { M.makeTranslation(-12.4 + k * 0.25, 0, z); (Math.floor(k / 4) % 2 ? ib : ir).setMatrixAt(Math.floor(k / 2), M); }
+    piscina.add(ir, ib); }
+  // poyetes de salida
+  const poy = new THREE.MeshStandardMaterial({ color: '#F4F4F4', roughness: .5 }), poyRojo = new THREE.MeshStandardMaterial({ color: '#E30613', roughness: .5 });
+  for (let l = 0; l < 8; l++) { const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.75, 0.6), poy); b.position.y = 0.52; b.castShadow = true;
+    const tp = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.06, 0.62), poyRojo); tp.position.y = 0.92; g.add(b, tp); g.position.set(-12.95, 0, -8.75 + l * 2.5); piscina.add(g); }
+
+  // ---------- grada con público (instancias) ----------
+  const grada = new THREE.Group(); S.add(grada);
+  const escMat = new THREE.MeshStandardMaterial({ color: '#2B6FB5', roughness: .7 });
+  [-1, 1].forEach((lado) => { for (let f = 0; f < 10; f++) {
+    const esc = new THREE.Mesh(new THREE.BoxGeometry(40, 0.6, 1.2), escMat); esc.position.set(0, 0.3 + f * 0.6, lado * (14.5 + f * 1.2)); esc.receiveShadow = true; grada.add(esc); } });
+  const persG = new THREE.CapsuleGeometry(0.18, 0.35, 3, 6);
+  const nPub = 900, pub = new THREE.InstancedMesh(persG, new THREE.MeshStandardMaterial({ roughness: .6 }), nPub); const Mp = new THREE.Matrix4(), cP = new THREE.Color();
+  const paleta = ['#E30613', '#FFFFFF', '#F2B544', '#2F8FD0', '#5BE49B', '#8A6BB3', '#E9A3B4', '#1C1C1C'];
+  for (let i = 0; i < nPub; i++) { const lado = i % 2 ? 1 : -1, f = Math.floor(rnd() * 10);
+    Mp.makeTranslation(-19 + rnd() * 38, 0.95 + f * 0.6, lado * (14.5 + f * 1.2)); pub.setMatrixAt(i, Mp); pub.setColorAt(i, cP.set(paleta[Math.floor(rnd() * paleta.length)])); }
+  grada.add(pub);
+  // techo de burbujas (como el Cubo de Agua por dentro)
+  const burb = (w, h, n, fondoC, lineaC, luzC) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+    g.fillStyle = fondoC; g.fillRect(0, 0, w, h); const r2 = X.azar(31);
+    for (let i = 0; i < n; i++) { const x = r2() * w, y = r2() * h, rr = 18 + r2() * 46;
+      const gr = g.createRadialGradient(x, y, rr * .2, x, y, rr); gr.addColorStop(0, luzC); gr.addColorStop(1, fondoC);
+      g.fillStyle = gr; g.beginPath(); for (let a = 0; a < 7; a++) { const ang = a / 7 * 6.283 + r2() * .3; g.lineTo(x + Math.cos(ang) * rr, y + Math.sin(ang) * rr); } g.closePath(); g.fill();
+      g.strokeStyle = lineaC; g.lineWidth = 3; g.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+  const texTecho = burb(1024, 1024, 420, '#BFD7E6', '#E8F2F8', '#FFFFFF'); texTecho.repeat.set(3, 3);
+  const techo = new THREE.Mesh(new THREE.PlaneGeometry(80, 60), new THREE.MeshStandardMaterial({ map: texTecho, emissive: '#FFFFFF', emissiveMap: texTecho, emissiveIntensity: 0.55, side: THREE.DoubleSide }));
+  techo.rotation.x = Math.PI / 2; techo.position.y = 16; S.add(techo);
+  // muro del fondo con el logo IPD y franja roja
+  const muro = new THREE.Mesh(new THREE.PlaneGeometry(60, 16), new THREE.MeshStandardMaterial({ color: '#F7F6F3', roughness: .9 })); muro.position.set(-22, 8, 0); muro.rotation.y = Math.PI / 2; muro.receiveShadow = true; S.add(muro);
+  const franja = new THREE.Mesh(new THREE.PlaneGeometry(60, 2.2), new THREE.MeshStandardMaterial({ color: '#E30613', roughness: .7 })); franja.position.set(-21.95, 1.6, 0); franja.rotation.y = Math.PI / 2; S.add(franja);
+  let logoM = null;
+  if (texLogo) { const asp = texLogo.image.width / texLogo.image.height; logoM = new THREE.Mesh(new THREE.PlaneGeometry(8 * asp, 8), new THREE.MeshStandardMaterial({ map: texLogo, transparent: true, roughness: .8 }));
+    logoM.position.set(-21.9, 8.2, 0); logoM.rotation.y = Math.PI / 2; S.add(logoM); }
+
+  // ---------- maniquí articulado ----------
+  const maniqui = ({ traje = '#E91E78', gorro = '#E30613', fem = false }) => {
+    const madera = new THREE.MeshStandardMaterial({ color: '#D7A879', roughness: .55 }), tela = new THREE.MeshStandardMaterial({ color: traje, roughness: .35, metalness: .05 }),
+      gorroM = new THREE.MeshStandardMaterial({ color: gorro, roughness: .3 });
+    const raiz = new THREE.Group(), cuerpo = new THREE.Group(); raiz.add(cuerpo);
+    const parte = (g, m, padre, pos) => { const me = new THREE.Mesh(g, m); me.castShadow = true; if (pos) me.position.set(...pos); padre.add(me); return me; };
+    const cadera = new THREE.Group(); cadera.position.y = 0.95; cuerpo.add(cadera);
+    parte(new THREE.CapsuleGeometry(0.17, 0.12, 4, 10), fem ? tela : tela, cadera, [0, 0, 0]).scale.set(1.25, 1, 0.8);
+    const torso = new THREE.Group(); torso.position.y = 0.1; cadera.add(torso);
+    parte(new THREE.CapsuleGeometry(0.19, 0.42, 4, 10), fem ? tela : madera, torso, [0, 0.32, 0]).scale.set(fem ? 1.05 : 1.25, 1, 0.75);
+    const cuello = parte(new THREE.CylinderGeometry(0.06, 0.07, 0.12, 8), madera, torso, [0, 0.66, 0]);
+    const cabeza = new THREE.Group(); cabeza.position.y = 0.8; torso.add(cabeza);
+    parte(new THREE.SphereGeometry(0.15, 18, 14), madera, cabeza).scale.set(0.95, 1.12, 1);
+    parte(new THREE.SphereGeometry(0.158, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), gorroM, cabeza, [0, 0.02, -0.01]).scale.set(0.97, 1.12, 1.03);
+    if (fem) parte(new THREE.SphereGeometry(0.07, 10, 8), gorroM, cabeza, [0, 0.05, -0.17]);
+    const extremidad = (padre, pos, l1, l2, r) => { const h = new THREE.Group(); h.position.set(...pos); padre.add(h);
+      parte(new THREE.CapsuleGeometry(r, l1, 4, 8), madera, h, [0, -l1 / 2 - r, 0]);
+      const codo = new THREE.Group(); codo.position.y = -l1 - r * 2; h.add(codo); parte(new THREE.SphereGeometry(r * 1.05, 10, 8), madera, codo);
+      parte(new THREE.CapsuleGeometry(r * 0.9, l2, 4, 8), madera, codo, [0, -l2 / 2 - r, 0]); return { h, codo }; };
+    const bI = extremidad(torso, [-0.3, 0.58, 0], 0.24, 0.22, 0.055), bD = extremidad(torso, [0.3, 0.58, 0], 0.24, 0.22, 0.055);
+    const pI = extremidad(cadera, [-0.11, -0.06, 0], 0.34, 0.34, 0.075), pD = extremidad(cadera, [0.11, -0.06, 0], 0.34, 0.34, 0.075);
+    if (!fem) { [pI, pD].forEach((p) => parte(new THREE.CapsuleGeometry(0.085, 0.08, 4, 8), tela, p.h, [0, -0.1, 0])); }
+    return { raiz, cuerpo, cadera, torso, cabeza, bI, bD, pI, pD };
+  };
+  const pose = (m, o) => { const p = Object.assign({ bI: [0, 0, 0.15], bD: [0, 0, -0.15], cI: 0, cD: 0, pI: 0, pD: 0, rI: 0, rD: 0, torso: 0, cab: 0 }, o);
+    m.bI.h.rotation.set(...p.bI); m.bD.h.rotation.set(...p.bD); m.bI.codo.rotation.x = p.cI; m.bD.codo.rotation.x = p.cD;
+    m.pI.h.rotation.x = p.pI; m.pD.h.rotation.x = p.pD; m.pI.codo.rotation.x = p.rI; m.pD.codo.rotation.x = p.rD; m.torso.rotation.x = p.torso; m.cabeza.rotation.x = p.cab; };
+  // nado crol: cuerpo horizontal mirando al fondo
+  const crol = (m, t, x, z, vel = 1) => { const f = t * 2.2 * vel;
+    m.raiz.position.set(x, -0.35, z); m.raiz.rotation.set(0, Math.PI / 2, 0); m.cuerpo.rotation.set(Math.PI / 2, 0, 0); m.cuerpo.position.set(0, 0, 0);
+    m.cadera.rotation.y = 0.35 * Math.sin(f);
+    pose(m, { bI: [-(f % (Math.PI * 2)), 0, 0.1], bD: [-((f + Math.PI) % (Math.PI * 2)), 0, -0.1], cI: -0.35 * Math.max(0, Math.sin(f)), cD: -0.35 * Math.max(0, Math.sin(f + Math.PI)),
+      pI: 0.28 * Math.sin(f * 3), pD: 0.28 * Math.sin(f * 3 + Math.PI), rI: 0.25 + 0.15 * Math.sin(f * 3), rD: 0.25 + 0.15 * Math.sin(f * 3 + Math.PI), cab: -0.2 }); };
+  const deEnPie = (m, x, z, rotY, t, brazos = 0) => { m.raiz.position.set(x, 0.95, z); m.raiz.rotation.set(0, rotY, 0); m.cuerpo.rotation.set(0, 0, 0); m.cadera.rotation.y = 0;
+    const r = 0.04 * Math.sin(t * 1.6);
+    pose(m, { bI: [0.1 + r, 0, 0.18 + brazos], bD: [0.1 - r, 0, -0.18 - brazos], cI: -0.15, cD: -0.15, cab: 0.05 * Math.sin(t * 0.9) }); };
+  const raf = maniqui({ traje: '#EC1A7E', gorro: '#E30613', fem: true }); S.add(raf.raiz);
+  const joa = maniqui({ traje: '#2A2D44', gorro: '#FFFFFF' }); S.add(joa.raiz);
+  // otros nadadores (rivales) en carriles
+  const rivales = [1, 2, 5, 6, 7].map((l, i) => { const m = maniqui({ traje: ['#1E3A8A', '#0F766E', '#7C2D12', '#374151', '#4C1D95'][i], gorro: ['#FACC15', '#111111', '#22C55E', '#3B82F6', '#F97316'][i], fem: i % 2 === 0 }); S.add(m.raiz); return { m, z: -8.75 + l * 2.5, d: rnd() * 6 }; });
+
+  // ---------- exterior: Cubo de Agua al atardecer ----------
+  const ext = new THREE.Group(); ext.position.set(400, 0, 0); S.add(ext);
+  const suelo2 = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400), new THREE.MeshStandardMaterial({ color: '#7E8B95', roughness: 1 })); suelo2.rotation.x = -Math.PI / 2; suelo2.receiveShadow = true; ext.add(suelo2);
+  const texCubo = burb(1024, 512, 260, '#2F6FA8', '#BFE4FF', '#E8F6FF'); texCubo.repeat.set(2, 1);
+  const cubo = new THREE.Mesh(new THREE.BoxGeometry(60, 18, 60), new THREE.MeshStandardMaterial({ map: texCubo, emissive: '#9FD8FF', emissiveMap: texCubo, emissiveIntensity: 1.1, roughness: .4 }));
+  cubo.position.y = 9; cubo.castShadow = true; ext.add(cubo);
+  const texCiudad = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#2C3140'; g.fillRect(0, 0, 64, 128);
+    const r3 = X.azar(5); for (let y = 4; y < 128; y += 8) for (let x = 4; x < 64; x += 8) if (r3() > 0.45) { g.fillStyle = r3() > .5 ? '#FFD98A' : '#FFF1C9'; g.fillRect(x, y, 4, 4); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const edifMat = new THREE.MeshStandardMaterial({ map: texCiudad, emissive: '#FFFFFF', emissiveMap: texCiudad, emissiveIntensity: .7, roughness: .8 });
+  for (let i = 0; i < 70; i++) { const a = rnd() * 6.283, d = 140 + rnd() * 320, h = 20 + rnd() * 90, w = 14 + rnd() * 22;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), edifMat); b.position.set(Math.cos(a) * d, h / 2, Math.sin(a) * d); ext.add(b); }
+  const farolas = [];
+  for (let i = 0; i < 16; i++) { const f = new THREE.Mesh(new THREE.SphereGeometry(0.7, 8, 6), new THREE.MeshBasicMaterial({ color: '#FFD98A' })); f.position.set(-50 + i * 6.5, 6, 42); ext.add(f);
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 6, 6), new THREE.MeshStandardMaterial({ color: '#333' })); p.position.set(-50 + i * 6.5, 3, 42); ext.add(p); farolas.push(f); }
+
+  // ---------- bandera del Perú ----------
+  const banC = document.createElement('canvas'); banC.width = 300; banC.height = 200; const bg = banC.getContext('2d');
+  bg.fillStyle = '#D91023'; bg.fillRect(0, 0, 300, 200); bg.fillStyle = '#FFFFFF'; bg.fillRect(100, 0, 100, 200);
+  const banT = new THREE.CanvasTexture(banC); banT.colorSpace = THREE.SRGBColorSpace;
+  const banGeo = new THREE.PlaneGeometry(6, 4, 30, 20), banBase = banGeo.attributes.position.array.slice();
+  const bandera = new THREE.Mesh(banGeo, new THREE.MeshStandardMaterial({ map: banT, side: THREE.DoubleSide, roughness: .7 })); bandera.castShadow = true;
+  const mastil = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 14, 8), new THREE.MeshStandardMaterial({ color: '#DDD', metalness: .6, roughness: .3 }));
+  const grupoBan = new THREE.Group(); mastil.position.y = 7; bandera.position.set(3, 11.6, 0); grupoBan.add(mastil, bandera); grupoBan.position.set(13.5, 0, -11); grupoBan.rotation.y = -0.5; S.add(grupoBan);
+  // confeti
+  const nConf = 260, conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.16, 0.26), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: .6 }), nConf);
+  const confD = Array.from({ length: nConf }, (_, i) => { conf.setColorAt(i, cP.set(i % 2 ? '#E30613' : '#FFFFFF')); return { x: -10 + rnd() * 20, z: -12 + rnd() * 10, y0: 12 + rnd() * 8, v: 1.2 + rnd() * 1.4, r: rnd() * 6, d: rnd() * 0.8 }; });
+  S.add(conf);
+
+  // ---------- planos de cámara (cortes ligados a la voz) ----------
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const planos = [
+    { t: 0,               p0: V(-2, 26, 3),  p1: V(2, 22, 2),    m0: V(0, -2, 0.5),  m1: V(1, -2, 0),  fov: 40, rotZ: 0.25 },   // cenital de la piscina
+    { t: A.rafaela - 0.15, p0: V(-9.5, 1.4, -1.5), p1: V(-10.2, 1.6, -0.6), m0: V(-13, 1.8, -1.25), m1: V(-13, 1.9, -1.25), fov: 34 }, // Rafaela en el poyete
+    { t: A.joaquin - 0.1,  p0: V(-9.6, 1.5, 3.5), p1: V(-10.4, 1.7, 2.6), m0: V(-13, 1.9, 1.25), m1: V(-13, 2.0, 1.25), fov: 34 },   // Joaquín en el poyete
+    { t: A.mundial - 0.1,  p0: V(400 + 110, 26, 120), p1: V(400 + 70, 34, 135), m0: V(400, 10, 0), m1: V(400, 10, 0), fov: 46, exterior: true }, // Cubo de Agua
+    { t: A.alli - 0.05,    p0: V(16, 9, 12), p1: V(10, 10, 15), m0: V(-4, 0, -2), m1: V(-6, 0, -3), fov: 50 },                  // grada llena
+    { t: A.rNada - 0.1,    p0: V(-6, -0.9, -4.2), p1: V(6, -0.9, -4.2), m0: V(-3, -0.6, -1.25), m1: V(9, -0.6, -1.25), fov: 48, sigue: 'raf' }, // Rafaela nadando
+    { t: A.jDos - 0.1,     p0: V(6, 3.5, 6), p1: V(-4, 3.2, 6), m0: V(2, -0.3, 1.25), m1: V(-8, -0.3, 1.25), fov: 46, sigue: 'joa' },   // Joaquín nadando
+    { t: A.rForma - 0.1,   p0: V(6, 4, 0), p1: V(-6, 6, 0), m0: V(-22, 7.5, 0), m1: V(-22, 7.8, 0), fov: 44 },                // muro IPD
+    { t: A.yeste - 0.1,    p0: V(4, 3, 2), p1: V(6, 12, 6), m0: V(13.5, 10, -11), m1: V(13.5, 11, -11), fov: 48, fin: true }, // bandera + confeti
+  ];
+  const cortes = planos.slice(1).map((p) => p.t);
+  cortes.forEach((t) => X.sonido(t - 0.12, 'swoosh', 0.6));
+  X.sonido(0, 'whoosh', 1); [A.cincuenta, A.cuatro, A.n270, A.lima].forEach((t) => X.sonido(t, 'pop', 0.5)); X.sonido(A.vamos, 'feedback', 0.55);
+
+  const tarjetas = [['tVivo', 0.15, A.rafaela - 0.25], ['tRaf', A.rafaela, A.joaquin - 0.2], ['tJoa', A.joaquin, A.mundial - 0.2], ['tMun', A.mundial + 0.1, A.alli - 0.2],
+    ['tEsc', A.mil - 0.3, A.rNada - 0.2], ['tPR', A.rNada + 0.1, A.jDos - 0.2], ['tPJ', A.jDos + 0.1, A.rForma - 0.2], ['tPAD', A.programa - 0.1, A.yeste - 0.2], ['tLima', A.lima - 0.3, 99]];
+  const subs = X.subtitulos($('subs'), { max: 3, y: 1480, claves: ['China', 'Pekín', 'mil', '200', '100', '50', '400', 'olímpico', 'IPD', '270', 'Lima', '2027', 'Perú'] });
+  const cuenta = (el, t, t0, dur, hasta, pre) => { const u = X.C.out(X.seg(t, t0, t0 + dur)); el.textContent = pre + Math.round(hasta * u).toLocaleString('es-PE'); };
+  const tmp = V(0, 0, 0);
+
+  return (t) => {
+    uT.value = t;
+    // plano actual
+    let i = 0; for (let k = 0; k < planos.length; k++) if (t >= planos[k].t) i = k;
+    const P = planos[i], fin = planos[i + 1] ? planos[i + 1].t : X.dur, u = X.C.inOut(X.seg(t, P.t, fin));
+    cam.position.lerpVectors(P.p0, P.p1, u); tmp.lerpVectors(P.m0, P.m1, u);
+    // pulso de cámara en mano
+    cam.position.x += 0.06 * X.ruidoF(t * 0.6, 1); cam.position.y += 0.05 * X.ruidoF(t * 0.5, 2);
+    if (P.sigue) { const m = P.sigue === 'raf' ? raf : joa; tmp.x = m.raiz.position.x + 2; cam.position.x = m.raiz.position.x - 4.5; }
+    cam.fov = P.fov; cam.updateProjectionMatrix(); cam.lookAt(tmp);
+    if (P.rotZ) cam.rotateZ(P.rotZ);
+    // empuje al entrar en cada plano
+    const ent = X.seg(t, P.t, P.t + 0.35); cam.fov = P.fov * (1 + 0.08 * (1 - X.C.out(ent))); cam.updateProjectionMatrix();
+
+    // luz y cielo según exterior/interior
+    S.fog.near = P.exterior ? 200 : 60; S.fog.far = P.exterior ? 1200 : 400;
+    techo.visible = !P.exterior && !P.fin && i !== 0; grada.visible = !P.exterior;
+    sol.position.set(cam.position.x + 30, 60, cam.position.z + 20); sol.target.position.copy(tmp);
+    bloom.strength = P.exterior ? 0.75 : 0.32;
+
+    // agua: olas suaves
+    const pa = aguaGeo.attributes.position.array;
+    for (let k = 0; k < pa.length; k += 3) { const x = aguaBase[k], y = aguaBase[k + 1]; pa[k + 2] = 0.05 * Math.sin(x * 0.9 + t * 2.1) + 0.04 * Math.sin(y * 1.3 - t * 1.7); }
+    aguaGeo.attributes.position.needsUpdate = true; aguaGeo.computeVertexNormals();
+
+    // nadadores
+    const vuelta = (d, vel) => { const s = ((t + d) * vel) % 44; return s < 22 ? -11 + s : 11 - (s - 22); };
+    rivales.forEach(({ m, z, d }) => crol(m, t + d, vuelta(d, 1.6), z, 1));
+    if (i === 1 || i === 2) { deEnPie(raf, -12.95, -1.25, Math.PI / 2, t, 0); raf.raiz.position.y = 0.95 + 0.97 - 0.95; deEnPie(joa, -12.95, 1.25, Math.PI / 2, t + 1, 0); joa.raiz.position.y = 0.97; }
+    else { crol(raf, t, vuelta(0.5, 1.75), -1.25, 1.05); crol(joa, t, vuelta(3, 1.9), 1.25, 1.1); }
+    if (i === 1 || i === 2) { raf.raiz.position.y = 0.97; }
+
+    // bandera ondeando
+    const bp = banGeo.attributes.position.array;
+    for (let k = 0; k < bp.length; k += 3) { const x = banBase[k] + 3; bp[k + 2] = 0.35 * (x / 6) * Math.sin(x * 1.4 - t * 5) + 0.1 * Math.sin(banBase[k + 1] * 2 + t * 3); }
+    banGeo.attributes.position.needsUpdate = true; banGeo.computeVertexNormals();
+    // confeti al final
+    const Mc = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), sc = V(1, 1, 1);
+    confD.forEach((c, k) => { const tt = Math.max(0, t - A.lima - c.d); const y = P.fin ? c.y0 - tt * c.v : -50;
+      e3.set(tt * 3 + c.r, tt * 2 + c.r, 0); q.setFromEuler(e3); Mc.compose(V(13.5 + c.x * 0.6 + 0.4 * Math.sin(tt * 2 + c.r), y, -11 + c.z * 0.6), q, sc); conf.setMatrixAt(k, Mc); });
+    conf.instanceMatrix.needsUpdate = true;
+
+    comp.render();
+
+    // velo blanco breve en cada corte (transición)
+    const ult = cortes.filter((c) => c <= t + 0.06).pop();
+    $('velo').style.opacity = ult != null && t - ult < 0.22 ? (0.55 * (1 - (t - ult) / 0.22)).toFixed(2) : (t < 0.18 ? (0.8 * (1 - t / 0.18)).toFixed(2) : '0');
+
+    // tarjetas
+    tarjetas.forEach(([id, a, b]) => X.anima($(id), t, { entra: a, dur: 0.5, sale: b, durSale: 0.25, desde: { y: 40, s: 0.94, blur: 10 }, curva: 'firme' }));
+    cuenta($('n1'), t, A.mil - 0.3, 0.9, 1000, '+'); cuenta($('n2'), t, A.paises - 0.6, 0.8, 200, '~'); cuenta($('n3'), t, A.n270 - 0.6, 0.9, 270, '+');
+    X.anima($('r50'), t, { entra: A.cincuenta - 0.1, dur: 0.35, desde: { x: -30, blur: 8 } }); X.anima($('r50b'), t, { entra: A.cincuenta, dur: 0.35, desde: { x: -30, blur: 8 } });
+    X.anima($('j400'), t, { entra: A.cuatro - 0.1, dur: 0.35, desde: { x: -30, blur: 8 } }); X.anima($('j400b'), t, { entra: A.cuatro, dur: 0.35, desde: { x: -30, blur: 8 } });
+    X.anima($('padTec'), t, { entra: A.tecnico - 0.4, dur: 0.35, desde: { x: -30, blur: 8 } });
+    X.anima($('fin'), t, { entra: A.vamos + 0.4, dur: 0.5, desde: { y: 30, blur: 10 } });
+    subs.dibuja(t);
+  };
+});
+</script></body></html>

@@ -1,0 +1,10 @@
+# Fuentes · Benzodiacepinas: la adicción que empieza con receta
+| Dato | Fuente |
+|---|---|
+| Dependencia y abstinencia; dejar de golpe puede causar convulsiones potencialmente mortales; retirada gradual y personalizada | FDA (2020) · https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class |
+| Combinadas con opioides o alcohol: somnolencia extrema, respiración lenta o difícil, coma o muerte | FDA (2016) · https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-serious-risks-and-death-when-combining-opioid-pain-or |
+| Uso recomendado a corto plazo (2–4 semanas); tolerancia en 3–4 semanas; dependencia con dosis terapéuticas | Patient.info (guía clínica, Reino Unido) · https://patient.info/doctor/benzodiazepine-dependence · NPS MedicineWise · https://www.nps.org.au/news/benzodiazepine-dependence-reduce-the-risk |
+| Zolpidem: riesgo de abuso y dependencia aumenta con la duración; tratamiento lo más corto posible | Ficha FDA (DailyMed) · https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=404c858c-89ac-4c9d-8a96-8702a28e6e76 |
+| Caso Stevie Nicks: clonazepam (Klonopin) recetado por un psiquiatra, ~8 años, desintoxicación hospitalaria de 45–47 días | iHeart (2020) · https://933theeagle.iheart.com/content/2020-10-15-stevie-nicks-says-she-lost-8-years-of-her-life-to-klonopin-addiction · Ultimate Classic Rock · https://ultimateclassicrock.com/stevie-nicks-tranquilizer-addiction/ |
+| Caso Jordan Peterson: clonazepam recetado por ansiedad; retirada; UCI según su hija (no verificado de forma independiente) | CBC (2020) · https://www.cbc.ca/1.5456939 · Vice · https://www.vice.com/en/article/what-drug-experts-say-about-jordan-petersons-benzo-dependence |
+| Caso Heath Ledger: muerte accidental por efecto combinado de oxicodona, hidrocodona, diazepam, temazepam, alprazolam y doxilamina (forense de Nueva York, 2008) | CBS News · https://www.cbsnews.com/news/accidental-overdose-killed-ledger · Irish Times · https://www.irishtimes.com/news/accidental-prescription-overdose-killed-ledger-1.818264 |

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>La abstinencia</title>
+<link rel="stylesheet" href="motor/explica.css">
+<script src="voz/timeline.js"></script>
+<script src="motor/explica.js"></script>
+<script src="motor/materiales.js"></script>
+<style>
+  :root { --acento: #2BB5A6; --marca: #6B6BA8; --peligro: #FF4D5A; --calma: #4FA3FF; --ambar: #F2B544; }
+  .tag { font-family: 'Bricolage'; font-weight: 700; font-size: 58px; fill: var(--linea); letter-spacing: -1px; }
+  .tag.ac { fill: var(--acento); } .tag.pe { fill: var(--peligro); } .tag.ca { fill: var(--calma); }
+  .tagp { font-family: 'Mono'; font-weight: 700; font-size: 28px; fill: var(--tenue); letter-spacing: 3px; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); padding: 12px 26px; border-radius: 999px; font-family: 'Mono'; font-weight: 700;
+    font-size: 24px; letter-spacing: 3px; white-space: nowrap; background: rgba(23,21,28,.85); border: 2px solid var(--tenue2); color: var(--tenue); }
+  .titular { text-shadow: 0 8px 30px rgba(0,0,0,.8); }
+  .card { position: absolute; left: 90px; right: 90px; padding: 34px 40px; border-radius: 30px; background: rgba(23,21,28,.94);
+    border: 3px solid var(--tenue2); box-shadow: 0 30px 80px rgba(0,0,0,.55); display: flex; align-items: center; gap: 30px; }
+  .card .ic { font-size: 84px; line-height: 1; width: 110px; text-align: center; }
+  .card h3 { font-family: 'Bricolage'; font-weight: 700; font-size: 62px; letter-spacing: -1px; color: #fff; }
+  .card p { font-family: 'Figtree'; font-weight: 700; font-size: 38px; color: var(--tenue); margin-top: 4px; }
+  .sus { top: 560px; } .sus h3 { color: var(--ambar); }
+  .mod { border-color: var(--acento); } .mod h3 { color: var(--acento); font-size: 56px; }
+  #aviso { position: absolute; left: 70px; right: 70px; top: 330px; padding: 40px; border-radius: 34px; text-align: center;
+    background: rgba(60,10,16,.92); border: 4px solid var(--peligro); box-shadow: 0 0 80px rgba(255,77,90,.35); }
+  #aviso b { display: block; font-family: 'Bricolage'; font-size: 78px; line-height: 1; letter-spacing: -2px; color: var(--peligro); }
+  #aviso span { display: block; margin-top: 18px; font-family: 'Figtree'; font-weight: 700; font-size: 40px; color: #fff; }
+  #aviso svg { margin-top: 20px; }
+  #cierre { position: absolute; left: 70px; right: 70px; top: 420px; text-align: center; }
+  #cierre .msg { font-family: 'Bricolage'; font-weight: 700; font-size: 120px; line-height: 1; letter-spacing: -3px; color: #fff; text-shadow: 0 10px 40px rgba(0,0,0,.8); }
+  #cierre .msg em { font-style: normal; color: var(--acento); }
+  #cierre .sub { margin-top: 40px; font-family: 'Figtree'; font-weight: 700; font-size: 46px; color: var(--tenue); }
+</style></head>
+<body><div id="lienzo">
+  <div class="rejilla"></div>
+  <svg id="mundo-svg" viewBox="0 0 1080 1920"><g id="cam"><g id="contenido">
+
+    <!-- ===== A · LA PERSONA (centro 540, 1000) ===== -->
+    <g id="persona">
+      <ellipse cx="540" cy="1790" rx="300" ry="34" fill="#000" opacity=".45" filter="url(#f-blando)"/>
+      <path id="silueta" d="M540 190 C610 190 662 244 662 320 C662 382 632 428 596 446 L596 480 C690 492 760 530 770 600 L812 900 C818 940 806 1040 790 1110 L760 1110 L742 920 L716 690 L708 1140 L700 1170 L690 1740 L600 1740 L560 1220 L520 1220 L480 1740 L390 1740 L380 1170 L372 1140 L364 690 L338 920 L320 1110 L290 1110 C274 1040 262 940 268 900 L310 600 C320 530 390 492 484 480 L484 446 C448 428 418 382 418 320 C418 244 470 190 540 190 Z"
+        fill="url(#g-piel)" stroke="rgba(243,238,230,.55)" stroke-width="4"/>
+      <g id="cerebroP"><path d="M462 318 C452 254 508 228 540 240 C576 226 632 254 620 318 C632 356 596 384 540 382 C486 386 450 356 462 318 Z" fill="#E9A3B4" stroke="#FFD3DC" stroke-width="4" filter="url(#m-organico)"/>
+        <path class="lf" d="M540 244 L540 380" stroke="#B8627A"/></g>
+      <g id="pulso" transform="translate(540 720)"><path id="pulsoL" d="" fill="none" stroke="var(--peligro)" stroke-width="6" stroke-linejoin="round" filter="url(#f-brillo)"/></g>
+      <!-- síntomas alrededor -->
+      <g id="sint">
+        <g class="si" transform="translate(190 420)"><circle r="92" fill="#17151C" stroke="var(--peligro)" stroke-width="4"/><path d="M0 0 m-6 0 a6 6 0 1 1 12 0 a14 14 0 1 1 -28 0 a24 24 0 1 1 48 0 a36 36 0 1 1 -72 0" fill="none" stroke="var(--peligro)" stroke-width="6" stroke-linecap="round"/><text class="tagp" y="130" text-anchor="middle">ANSIEDAD</text></g>
+        <g class="si" transform="translate(890 420)"><circle r="92" fill="#17151C" stroke="var(--calma)" stroke-width="4"/><circle r="56" fill="none" stroke="#fff" stroke-width="6"/><path d="M0 0 L0 -38 M0 0 L26 0" stroke="#fff" stroke-width="6" stroke-linecap="round"/><text x="0" y="40" class="tagp" text-anchor="middle" style="font-size:20px;fill:#fff">3:00</text><text class="tagp" y="130" text-anchor="middle">INSOMNIO</text></g>
+        <g class="si" transform="translate(160 800)"><circle r="92" fill="#17151C" stroke="var(--ambar)" stroke-width="4"/><path d="M-30 20 L-10 -30 L10 10 L30 -30" fill="none" stroke="var(--ambar)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><text class="tagp" y="130" text-anchor="middle">IRRITABILIDAD</text></g>
+        <g class="si" transform="translate(920 800)"><circle r="92" fill="#17151C" stroke="var(--calma)" stroke-width="4"/><g fill="var(--calma)"><path d="M-24 -30 C-24 -30 -40 -6 -40 6 C-40 16 -32 24 -24 24 C-16 24 -8 16 -8 6 C-8 -6 -24 -30 -24 -30 Z"/><path d="M20 -10 C20 -10 6 10 6 20 C6 28 12 34 20 34 C28 34 34 28 34 20 C34 10 20 -10 20 -10 Z"/></g><text class="tagp" y="130" text-anchor="middle">SUDOR</text></g>
+        <g class="si" transform="translate(190 1180)"><circle r="92" fill="#17151C" stroke="var(--peligro)" stroke-width="4"/><path d="M8 -50 L-22 6 L4 6 L-8 50 L26 -10 L0 -10 Z" fill="var(--peligro)"/><text class="tagp" y="130" text-anchor="middle">DOLORES</text></g>
+        <g class="si" transform="translate(890 1180)"><circle r="92" fill="#17151C" stroke="var(--acento)" stroke-width="4"/><path d="M-34 -30 L-34 10 A34 34 0 0 0 34 10 L34 -30 L14 -30 L14 10 A14 14 0 0 1 -14 10 L-14 -30 Z" fill="var(--acento)"/><text class="tagp" y="130" text-anchor="middle">DESEO DE CONSUMIR</text></g>
+      </g>
+      <!-- apoyo profesional -->
+      <g id="pro" fill="#7FD3C9">
+        <circle cx="880" cy="440" r="70"/><path d="M790 540 C790 510 970 510 970 540 L990 1100 L770 1100 Z"/>
+        <path id="mano" d="M790 600 C730 580 680 540 640 520" stroke="#7FD3C9" stroke-width="34" stroke-linecap="round" fill="none"/>
+        <g transform="translate(930 760) rotate(8)"><rect x="-60" y="-80" width="120" height="160" rx="10" fill="#F3EEE6"/><rect x="-26" y="-92" width="52" height="20" rx="6" fill="#9AA3B2"/>
+          <rect x="-42" y="-50" width="84" height="8" rx="4" fill="#B9B1A6"/><rect x="-42" y="-28" width="64" height="8" rx="4" fill="#B9B1A6"/><rect x="-42" y="-6" width="76" height="8" rx="4" fill="#B9B1A6"/></g>
+      </g>
+      <g id="riesgo" transform="translate(540 1230)">
+        <rect x="-300" y="-20" width="600" height="40" rx="20" fill="#17151C" stroke="var(--tenue2)" stroke-width="3"/>
+        <rect id="riesgoB" x="-296" y="-16" width="0" height="32" rx="16" fill="url(#g-riesgo)"/>
+        <text class="tagp" y="-44" text-anchor="middle">EVALUACIÓN · NIVEL DE RIESGO</text>
+      </g>
+      <g id="eSolo"><text class="tag ac" x="540" y="150" text-anchor="middle">NO ESTÁS SOLO</text></g>
+    </g>
+
+    <!-- ===== B · EL CEREBRO Y LA BALANZA (centro 540, -900) ===== -->
+    <g id="cerebroG">
+      <path d="M250 -1000 C230 -1180 380 -1260 540 -1220 C700 -1260 850 -1180 830 -1000 C860 -880 760 -790 540 -790 C320 -790 220 -880 250 -1000 Z" fill="#E9A3B4" stroke="#FFD3DC" stroke-width="6" filter="url(#m-organico)"/>
+      <path class="l" d="M540 -1220 L540 -790" stroke="#B8627A"/>
+      <path class="l" d="M330 -1080 C380 -1050 400 -1110 450 -1060 M630 -1060 C680 -1110 700 -1050 750 -1080 M320 -940 C380 -960 420 -900 470 -930 M610 -930 C660 -900 700 -960 760 -940" stroke="#B8627A" opacity=".7"/>
+      <g id="red"></g>
+      <!-- balanza -->
+      <g id="balanza" transform="translate(540 -560)">
+        <path d="M-20 160 L20 160 L8 0 L-8 0 Z" fill="url(#g-cromo)"/><rect x="-90" y="160" width="180" height="22" rx="10" fill="url(#g-cromo)"/>
+        <g id="brazo">
+          <rect x="-330" y="-8" width="660" height="16" rx="8" fill="url(#g-cromo)"/><circle r="16" fill="#DDE2EA"/>
+          <g id="platoI"><line x1="-300" y1="0" x2="-300" y2="90" stroke="#B7BDC7" stroke-width="4"/><path d="M-390 90 L-210 90 C-220 130 -380 130 -390 90 Z" fill="var(--calma)"/>
+            <text class="tag ca" x="-300" y="190" text-anchor="middle" style="font-size:44px">CALMA</text>
+            <g id="droga"><rect x="-350" y="20" width="100" height="70" rx="14" fill="var(--ambar)"/><text x="-300" y="66" text-anchor="middle" style="font-family:Mono;font-weight:700;font-size:22px;fill:#3A2A10">DROGA</text></g></g>
+          <g id="platoD"><line x1="300" y1="0" x2="300" y2="90" stroke="#B7BDC7" stroke-width="4"/><path d="M210 90 L390 90 C380 130 220 130 210 90 Z" fill="var(--peligro)"/>
+            <text class="tag pe" x="300" y="190" text-anchor="middle" style="font-size:44px">EXCITACIÓN</text></g>
+        </g>
+      </g>
+      <g id="eEq"><text class="tag ac" x="540" y="-1290" text-anchor="middle">EQUILIBRIO</text></g>
+      <g id="eAbs"><rect x="160" y="-370" width="760" height="100" rx="50" fill="rgba(23,21,28,.92)" stroke="var(--peligro)" stroke-width="4"/>
+        <text class="tag pe" x="540" y="-302" text-anchor="middle" style="font-size:48px">SÍNDROME DE ABSTINENCIA</text></g>
+    </g>
+
+    <!-- ===== E · NO TODOS IGUAL (centro 2000, 1000) ===== -->
+    <g id="iguales">
+      <g id="sil3" fill="#9AA3B2"></g>
+      <text class="tag ac" x="2000" y="420" text-anchor="middle">CADA PERSONA ES DISTINTA</text>
+    </g>
+  </g><!-- /contenido -->
+  </g></svg>
+
+  <div class="card sus" id="s1"><div class="ic">❄️</div><div><h3>Cocaína · pasta base</h3><p>Ansia y depresión</p></div></div>
+  <div class="card sus" id="s2"><div class="ic">🌿</div><div><h3>Marihuana</h3><p>Irritabilidad e insomnio</p></div></div>
+  <div class="card sus" id="s3"><div class="ic">💊</div><div><h3>Opioides</h3><p>Malestar físico muy intenso</p></div></div>
+  <div id="aviso"><b>⚠ NO LO DEJES<br>DE GOLPE</b><span>Alcohol y benzodiacepinas:<br>riesgo de convulsiones graves</span>
+    <svg width="420" height="170" viewBox="0 0 420 170"><path d="M60 20 L160 20 L140 120 L80 120 Z" fill="rgba(232,162,58,.85)" stroke="#fff" stroke-width="5"/><path d="M110 120 L110 150 M80 152 L140 152" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <rect x="230" y="30" width="160" height="110" rx="16" fill="#C9CED6" stroke="#fff" stroke-width="4"/><g fill="#fff"><circle cx="270" cy="62" r="16"/><circle cx="310" cy="62" r="16"/><circle cx="350" cy="62" r="16"/><circle cx="270" cy="108" r="16"/><circle cx="310" cy="108" r="16"/><circle cx="350" cy="108" r="16" opacity=".3"/></g></svg></div>
+  <div class="card mod" id="m1" style="top:430px"><div class="ic">🏠</div><div><h3>Residencial</h3><p>Vives en un entorno terapéutico</p></div></div>
+  <div class="card mod" id="m2" style="top:680px"><div class="ic">🚪</div><div><h3>Ambulatorio</h3><p>Te atienden sin internarte</p></div></div>
+  <div class="card mod" id="m3" style="top:930px"><div class="ic">🕘</div><div><h3>Clínica de día</h3><p>Varias horas al día</p></div></div>
+  <div id="cierre"><div class="msg">Busca ayuda<br><em>profesional</em></div><div class="sub">Pide ayuda hoy. No lo atravieses solo.</div></div>
+  <div id="titular" class="titular" style="top:120px">¿Por qué te<br>sientes <em style="color:var(--peligro)">peor</em>?</div>
+  <div id="rotulo" class="pill" style="top:1800px">CONTENIDO INFORMATIVO · CONSULTA A UN PROFESIONAL</div>
+  <div id="subs"></div>
+  <div id="barra" class="progreso"></div>
+</div>
+<script>
+X.listo(() => {
+  const $ = (id) => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+  const svg = $('mundo-svg'); X.defs(svg); X.materiales(svg);
+  const dd = document.createElementNS(NS, 'defs');
+  dd.innerHTML = `<radialGradient id="g-piel" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#3A3446" stop-opacity=".95"/><stop offset="1" stop-color="#1C1922" stop-opacity=".95"/></radialGradient>
+    <linearGradient id="g-riesgo" x1="0" x2="1"><stop offset="0" stop-color="#5BE49B"/><stop offset=".5" stop-color="#F2B544"/><stop offset="1" stop-color="#FF4D5A"/></linearGradient>`;
+  svg.insertBefore(dd, svg.firstChild);
+  const grano = X.grano($('lienzo'), 0.07);
+  const pp = X.primerPlano($('lienzo'), { n: 6, color: '#A8C8FF', op: [0.06, 0.18] });
+
+  const e = (w, n) => X.debe(X.en(w, n || 1), w);
+  const A = {
+    peor: e('peor'), droga: e('droga'), equilibrio: e('equilibrio'), sin: e('Sin ella'), desajusta: e('desajusta'), sindrome: e('síndrome'),
+    ansiedad: e('ansiedad'), insomnio: e('insomnio'), irrit: e('irritabilidad'), sudor: e('sudor'), dolores: e('dolores'), deseo: e('deseo'),
+    cocaina: e('cocaína'), marihuana: e('marihuana'), opioides: e('opioides'), todos: e('todos'), depende: e('depende'),
+    atencion: e('Atención'), convulsiones: e('convulsiones'), enfrentes: e('enfrentes'), evaluacion: e('evaluación'), tratamiento: e('tratamiento'),
+    residencial: e('residencial'), ambulatorio: e('ambulatorio'), clinica: e('clínica'), pide: e('Pide'),
+  };
+  const fin = X.TL.dur;
+
+  // red de neuronas del cerebro grande
+  const r = X.azar(9), nodos = Array.from({ length: 26 }, () => [300 + r() * 480, -1150 + r() * 320]), enl = [];
+  nodos.forEach((a, i) => nodos.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 120) {
+    const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', b[0]); l.setAttribute('y2', b[1]);
+    l.setAttribute('stroke-width', 4); l.setAttribute('stroke-linecap', 'round'); $('red').appendChild(l); enl.push({ l, k: r() }); } }));
+  const pts = nodos.map(([x, y]) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 10); $('red').appendChild(c); return { c, k: r() }; });
+
+  // tres siluetas con barras de intensidad
+  const sil = [[1700, 0.35], [2000, 0.9], [2300, 0.6]].map(([x, v], i) => {
+    const g = document.createElementNS(NS, 'g');
+    g.innerHTML = `<circle cx="${x}" cy="700" r="70"/><path d="M${x - 90} 800 C${x - 90} 770 ${x + 90} 770 ${x + 90} 800 L${x + 100} 1200 L${x - 100} 1200 Z"/>
+      <rect x="${x - 40}" y="1260" width="80" height="360" rx="16" fill="#17151C" stroke="rgba(243,238,230,.2)" stroke-width="3"/>
+      <rect class="barra" x="${x - 32}" y="${1612}" width="64" height="0" rx="12" fill="${['#5BE49B', '#FF4D5A', '#F2B544'][i]}"/>`;
+    $('sil3').appendChild(g); return { g, v, b: g.querySelector('.barra') }; });
+
+  const C = [
+    { t: 0, x: 540, y: 760, z: 0.9, dur: 0.6 },
+    { t: 0.6, x: 540, y: 780, z: 1.0, dur: 0.7 },
+    { t: A.droga - 0.3, x: 540, y: -800, z: 0.95, dur: 1.0 },
+    { t: A.desajusta, x: 540, y: -760, z: 1.1, r: -2 },
+    { t: A.sindrome, x: 540, y: -700, z: 1.0 },
+    { t: A.ansiedad - 0.5, x: 540, y: 820, z: 0.9, dur: 1.1 },
+    { t: A.cocaina - 0.3, x: 540, y: 860, z: 0.95 },
+    { t: A.todos - 0.4, x: 2000, y: 960, z: 1.0, dur: 1.1 },
+    { t: A.atencion - 0.4, x: 540, y: 820, z: 1.3, dur: 1.0 },
+    { t: A.enfrentes - 0.3, x: 640, y: 820, z: 0.95 },
+    { t: A.residencial - 0.3, x: 600, y: 900, z: 0.95 },
+    { t: A.pide - 0.4, x: 640, y: 900, z: 1.0 },
+  ];
+  C.slice(2).forEach((c) => X.sonido(c.t - 0.5, 'whoosh', 0.6));
+  X.sonido(0, 'whoosh', 1);
+  [A.ansiedad, A.insomnio, A.irrit, A.sudor, A.dolores, A.deseo, A.cocaina, A.marihuana, A.opioides, A.residencial, A.ambulatorio, A.clinica].forEach((t) => X.sonido(t, 'pop', 0.45));
+  X.sonido(A.desajusta, 'feedback', 0.5); X.sonido(A.atencion, 'notificacion', 0.6); X.sonido(A.pide, 'notificacion', 0.5);
+
+  const subs = X.subtitulos($('subs'), { max: 3, y: 1470, claves: ['peor', 'cerebro', 'desajusta', 'abstinencia', 'deseo', 'cocaína', 'marihuana', 'opioides', 'igual', 'golpe', 'convulsiones', 'solo', 'evaluación', 'residencial', 'ambulatorio', 'clínica', 'hoy'] });
+  const sis = [...document.querySelectorAll('.si')], tSis = [A.ansiedad, A.insomnio, A.irrit, A.sudor, A.dolores, A.deseo];
+
+  return (t) => {
+    X.camara($('cam'), t, C);
+    $('barra').style.width = (100 * t / X.dur).toFixed(2) + '%';
+    pp(t); grano(t);
+    X.anima($('titular'), t, { entra: 0, dur: 0.5, sale: A.droga - 0.4, desde: { y: -30, blur: 16, s: 0.94 } });
+    X.anima($('rotulo'), t, { entra: 0.3, dur: 0.5, desde: { y: 20, blur: 6 } });
+
+    // persona: pulso acelerado y contorno inquieto
+    const agit = t < A.droga ? 1 : t < A.enfrentes ? 0.8 : Math.max(0.15, 1 - X.seg(t, A.enfrentes, A.enfrentes + 3));
+    let d = '';
+    for (let i = 0; i <= 50; i++) { const x = -200 + i * 8, ph = ((x + 200) / 70 + t * (1.2 + 1.8 * agit)) % 1;
+      let y = 0; if (ph > 0.4 && ph < 0.45) y = -60; else if (ph >= 0.45 && ph < 0.5) y = 30; else y = 4 * X.ruido(x * 0.3 + t * 9, 1) * agit;
+      d += (i ? 'L' : 'M') + x + ' ' + y.toFixed(1); }
+    $('pulsoL').setAttribute('d', d); $('pulsoL').setAttribute('stroke', agit > 0.4 ? 'var(--peligro)' : 'var(--ok)');
+    const tiembla = agit * 3 * X.ruido(t * 14, 3);
+    $('silueta').setAttribute('transform', `translate(${tiembla.toFixed(2)} 0)`);
+    $('silueta').setAttribute('stroke', agit > 0.4 ? `rgba(255,${Math.round(110 + 60 * Math.sin(t * 6))},120,.7)` : 'rgba(91,228,155,.6)');
+
+    // cerebro: balanza
+    const quita = X.C.out(X.seg(t, A.sin, A.sin + 0.7)), vuelca = X.C.natural(X.seg(t, A.desajusta - 0.1, A.desajusta + 0.9));
+    const ang = X.lerp(0, 0, 1) + (t < A.sin ? 0 : 0) + 14 * vuelca * -1;
+    $('brazo').setAttribute('transform', `rotate(${(ang + 0.8 * Math.sin(t * 2)).toFixed(2)})`);
+    ['platoI', 'platoD'].forEach((id, i) => { const a = (ang) * Math.PI / 180, s = i ? 1 : -1;
+      $(id).setAttribute('transform', `translate(${(300 * s * (Math.cos(a) - 1)).toFixed(1)} ${(300 * s * Math.sin(a)).toFixed(1)})`); });
+    $('droga').setAttribute('transform', `translate(${(-260 * quita).toFixed(1)} ${(-200 * quita).toFixed(1)})`); $('droga').style.opacity = (1 - quita).toFixed(2);
+    const caos = X.seg(t, A.desajusta, A.desajusta + 1);
+    enl.forEach(({ l, k }) => { const p = 0.5 + 0.5 * Math.sin(t * (4 + 10 * caos) + k * 20); const rojo = caos > k;
+      l.setAttribute('stroke', rojo ? 'var(--peligro)' : 'var(--calma)'); l.setAttribute('opacity', (0.35 + 0.6 * p).toFixed(2)); });
+    pts.forEach(({ c, k }) => { c.setAttribute('fill', caos > k ? '#FF8A92' : '#BFE0FF'); c.setAttribute('r', (10 + (caos > k ? 6 * Math.abs(Math.sin(t * 12 + k * 9)) : 0)).toFixed(1)); });
+    X.anima($('eEq'), t, { entra: A.equilibrio, dur: 0.5, sale: A.sindrome - 0.3, desde: { y: 20, blur: 10 } });
+    X.anima($('eAbs'), t, { entra: A.sindrome, dur: 0.6, desde: { s: 0.8, blur: 12 }, curva: 'blando' });
+
+    // síntomas
+    sis.forEach((s, i) => X.anima(s, t, { entra: tSis[i], dur: 0.5, sale: A.todos - 0.6, desde: { s: 0.3, blur: 12 }, curva: 'blando' }));
+    // sustancias
+    [['s1', A.cocaina, A.marihuana], ['s2', A.marihuana, A.opioides], ['s3', A.opioides, A.todos - 0.5]].forEach(([id, a, b]) =>
+      X.anima($(id), t, { entra: a - 0.1, dur: 0.5, sale: b - 0.25, durSale: 0.25, desde: { x: 120, blur: 14 } }));
+    // no todos igual
+    sil.forEach(({ b, v }, i) => { const u = X.C.natural(X.seg(t, A.depende + i * 0.25, A.depende + i * 0.25 + 0.9)); const h = 344 * v * u;
+      b.setAttribute('height', h.toFixed(1)); b.setAttribute('y', (1612 - h).toFixed(1)); });
+    // aviso
+    X.anima($('aviso'), t, { entra: A.atencion - 0.1, dur: 0.5, sale: A.enfrentes - 0.4, desde: { s: 0.85, blur: 16 }, curva: 'blando' });
+    if (t > A.convulsiones && t < A.enfrentes) $('aviso').style.boxShadow = `0 0 ${(60 + 50 * Math.abs(Math.sin(t * 8))).toFixed(0)}px rgba(255,77,90,.5)`;
+    // apoyo
+    X.anima($('pro'), t, { entra: A.enfrentes - 0.2, dur: 0.7, desde: { x: 160, blur: 14 } });
+    X.traza($('mano'), t, A.enfrentes, 0.7);
+    X.anima($('eSolo'), t, { entra: A.enfrentes + 0.2, dur: 0.5, sale: A.residencial - 0.4, desde: { y: 20, blur: 10 } });
+    X.anima($('riesgo'), t, { entra: A.evaluacion - 0.1, dur: 0.5, sale: A.pide - 0.5, desde: { y: 30, blur: 10 } });
+    const ev = X.seg(t, A.evaluacion, A.tratamiento + 0.6), w = 592 * (0.15 + 0.5 * X.C.natural(ev) + 0.05 * Math.sin(t * 3) * ev);
+    $('riesgoB').setAttribute('width', w.toFixed(1));
+    // modalidades
+    [['m1', A.residencial], ['m2', A.ambulatorio], ['m3', A.clinica]].forEach(([id, a]) =>
+      X.anima($(id), t, { entra: a - 0.15, dur: 0.5, sale: A.pide - 0.5, desde: { x: -120, blur: 14 } }));
+    // cierre
+    X.anima($('cierre'), t, { entra: A.pide - 0.2, dur: 0.7, desde: { y: 60, s: 0.92, blur: 16 }, curva: 'firme' });
+    const f = X.seg(t, A.pide - 0.6, A.pide + 0.4);
+    const dim = Math.max(0.6 * X.seg(t, A.cocaina - 0.2, A.cocaina + 0.3) * (1 - X.seg(t, A.todos - 0.6, A.todos - 0.2)), 0.65 * X.seg(t, A.atencion - 0.2, A.atencion + 0.3) * (1 - X.seg(t, A.enfrentes - 0.5, A.enfrentes - 0.1)), 0.6 * X.seg(t, A.residencial - 0.3, A.residencial + 0.2));
+    $('mundo-svg').style.opacity = ((1 - dim) * (1 - 0.85 * f)).toFixed(2);
+    subs.dibuja(t);
+  };
+});
+</script></body></html>

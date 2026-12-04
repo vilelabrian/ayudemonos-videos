@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Perú en el Mundial de Natación</title>
+<link rel="stylesheet" href="motor/explica.css">
+<script src="voz/timeline.js"></script>
+<script src="motor/explica.js"></script>
+<script src="motor/materiales.js"></script>
+<style>
+  :root { --rojo: #E30613; --rojo2: #B0000E; --gris: #4D4D4F; --acento: #E30613; --agua: #1FA4E0; --fondo: #0F1012; }
+  #lienzo { background: #0F1012; }
+  .capa { position: absolute; inset: 0; overflow: hidden; }
+  .big { position: absolute; left: 60px; right: 60px; font-family: 'Bricolage'; font-weight: 700; text-transform: uppercase; line-height: .92;
+    letter-spacing: -3px; color: #fff; font-style: italic; }
+  .big em { font-style: italic; color: var(--rojo); }
+  .chip { position: absolute; display: inline-flex; align-items: center; gap: 16px; padding: 14px 28px; border-radius: 999px; background: #fff; color: #111;
+    font-family: 'Mono'; font-weight: 700; font-size: 32px; letter-spacing: 3px; }
+  .chip i { width: 22px; height: 22px; border-radius: 50%; background: var(--rojo); display: inline-block; }
+  .foto { position: absolute; border: 10px solid #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.5), 18px 18px 0 var(--rojo); background: #000; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }
+  .nombre { position: absolute; left: 60px; right: 60px; font-family: 'Bricolage'; font-weight: 700; font-style: italic; text-transform: uppercase;
+    font-size: 104px; line-height: .9; letter-spacing: -3px; color: #fff; text-shadow: 0 8px 30px rgba(0,0,0,.6); }
+  .nombre small { display: block; font-size: 44px; letter-spacing: 0; color: #fff; margin-top: 14px; font-style: normal; font-family: 'Figtree'; }
+  .nombre small b { background: var(--rojo); padding: 4px 14px; border-radius: 8px; }
+  .prueba { position: absolute; left: 80px; right: 80px; height: 150px; display: flex; align-items: stretch; border-radius: 22px; overflow: hidden;
+    background: #fff; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .prueba .d { width: 300px; background: var(--rojo); color: #fff; display: flex; align-items: center; justify-content: center;
+    font-family: 'Bricolage'; font-weight: 700; font-style: italic; font-size: 92px; letter-spacing: -3px; }
+  .prueba .d span { font-size: 44px; margin-left: 6px; }
+  .prueba .t { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-left: 36px; }
+  .prueba .t b { font-family: 'Bricolage'; font-weight: 700; font-size: 58px; color: #111; letter-spacing: -1px; }
+  .prueba .t span { font-family: 'Mono'; font-weight: 700; font-size: 34px; color: var(--rojo); letter-spacing: 3px; }
+  .sello { position: absolute; width: 230px; height: 230px; border-radius: 50%; border: 6px solid #fff; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; font-family: 'Bricolage'; font-weight: 700; color: #fff; background: rgba(15,16,18,.75); text-align: center; }
+  .sello b { font-size: 64px; line-height: 1; } .sello span { font-family: 'Mono'; font-size: 22px; letter-spacing: 3px; margin-top: 6px; }
+  .contador { position: absolute; left: 60px; right: 60px; text-align: center; font-family: 'Bricolage'; font-weight: 700; font-style: italic; color: #fff;
+    font-size: 210px; letter-spacing: -8px; line-height: .9; text-shadow: 0 10px 40px rgba(0,0,0,.6); }
+  .contador small { display: block; font-size: 58px; letter-spacing: 1px; font-style: normal; margin-top: 8px; }
+  .icono { position: absolute; width: 420px; padding: 30px; border-radius: 26px; background: #F4F4F5; text-align: center; }
+  .icono svg { display: block; margin: 0 auto 12px; }
+  .icono b { font-family: 'Bricolage'; font-weight: 700; font-size: 44px; color: var(--gris); text-transform: uppercase; }
+  #barrido { position: absolute; top: -200px; bottom: -200px; width: 1600px; left: 0; background: linear-gradient(90deg, var(--rojo) 0 30%, #fff 30% 70%, var(--rojo) 70%);
+    transform: skewX(-14deg); z-index: 30; }
+  #subs { z-index: 35; } .subs { font-size: 64px; }
+  .subs .clave { color: #fff; background: var(--rojo); padding: 0 12px; border-radius: 10px; font-style: italic; }
+</style></head>
+<body><div id="lienzo">
+  <!-- FONDO: carriles de piscina que se mueven (siempre vivo) -->
+  <svg id="fondo" class="capa" viewBox="0 0 1080 1920"><defs>
+    <linearGradient id="gAgua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B4F7A"/><stop offset="1" stop-color="#062B45"/></linearGradient></defs>
+    <rect width="1080" height="1920" fill="url(#gAgua)"/><g id="carriles"></g><g id="brillos"></g></svg>
+  <div id="tinte" class="capa" style="background:#0F1012"></div>
+
+  <!-- ESCENA 1 · GANCHO -->
+  <div id="e1" class="capa">
+    <div class="capa" style="background:var(--rojo)"></div>
+    <svg class="capa" viewBox="0 0 1080 1920"><g id="olas1" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"></g></svg>
+    <div id="vivo" class="chip" style="top:150px;left:60px"><i id="punto"></i>EN VIVO · PEKÍN 2026</div>
+    <div id="g1" class="big" style="top:280px;font-size:150px">¡Ahora<br>mismo!</div>
+    <div id="fotoG" class="foto" style="left:90px;right:90px;top:640px;height:500px"><img src="img/foto-ambos.png" style="object-position:85% 40%"></div>
+    <div id="g2" class="big" style="top:1180px;font-size:104px">2 peruanos<br>nadan en <span style="color:#111">China</span></div>
+  </div>
+
+  <!-- ESCENA 2 · QUIÉNES -->
+  <div id="e2" class="capa">
+    <div id="fR" class="foto" style="left:70px;top:260px;width:440px;height:760px;transform:rotate(-3deg)"><img src="img/rafaela.png"></div>
+    <div id="fJ" class="foto" style="right:70px;top:330px;width:440px;height:760px;transform:rotate(3deg)"><img src="img/joaquin.png"></div>
+    <div id="nR" class="nombre" style="top:1080px;font-size:76px">Rafaela<br>Fernandini</div>
+    <div id="nJ" class="nombre" style="top:1080px;text-align:right;font-size:76px">Joaquín<br>Vargas</div>
+  </div>
+  <div id="e2b" class="capa">
+    <div class="big" id="mund" style="top:300px;font-size:120px">Mundial de<br><em>natación</em></div>
+    <div class="chip" id="corta" style="top:580px;left:60px">PISCINA CORTA · 25 M</div>
+    <div class="chip" id="fechas" style="top:670px;left:60px;background:var(--rojo);color:#fff">1 – 6 DICIEMBRE 2026</div>
+    <div id="fotoM" class="foto" style="left:70px;right:70px;top:820px;height:520px"><img src="img/foto-ambos.png" style="object-position:30% 30%"></div>
+  </div>
+
+  <!-- ESCENA 3 · MAPA LIMA → PEKÍN -->
+  <svg id="e3" class="capa" viewBox="0 0 1080 1920">
+    <g id="mapa"></g>
+    <path id="ruta" d="M300 1150 C420 650 760 600 845 860" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="4 18" stroke-linecap="round"/>
+    <g id="pinL"><circle cx="300" cy="1150" r="22" fill="var(--rojo)" stroke="#fff" stroke-width="6"/><text x="300" y="1220" text-anchor="middle" style="font-family:Bricolage;font-weight:700;font-size:48px;fill:#fff">LIMA</text></g>
+    <g id="pinP"><circle cx="845" cy="860" r="26" fill="var(--rojo)" stroke="#fff" stroke-width="6"/><text x="845" y="800" text-anchor="middle" style="font-family:Bricolage;font-weight:700;font-size:56px;fill:#fff">PEKÍN</text></g>
+  </svg>
+  <div id="e3b" class="capa">
+    <div id="cubo" class="foto" style="left:50px;right:50px;top:380px;height:640px;box-shadow:0 30px 70px rgba(0,0,0,.5),18px 18px 0 var(--agua)"><img src="img/cubo-noche.png"></div>
+    <div id="cuboT" class="big" style="top:1080px;font-size:84px">Centro Acuático<br><em>Nacional</em> · Pekín</div>
+  </div>
+
+  <!-- ESCENA 4 · ESCALA -->
+  <div id="e4" class="capa">
+    <div class="capa"><img id="interior" src="img/cubo-interior.png" style="width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(1.2)"></div>
+    <div id="c1" class="contador" style="top:330px"><span id="n1">+0</span><small>NADADORES</small></div>
+    <div id="c2" class="contador" style="top:800px;color:#fff"><span id="n2">~0</span><small>PAÍSES</small></div>
+  </div>
+
+  <!-- ESCENA 5 · RAFAELA -->
+  <div id="e5" class="capa">
+    <div id="r5" class="foto" style="left:300px;top:150px;width:480px;height:640px"><img src="img/rafaela.png"></div>
+    <div id="r5n" class="nombre" style="top:830px;text-align:center;font-size:84px">Rafaela Fernandini</div>
+    <div id="r5a" class="prueba" style="top:1000px"><div class="d">100<span>m</span></div><div class="t"><b>Libre</b><span>1 DIC</span></div></div>
+    <div id="r5b" class="prueba" style="top:1180px"><div class="d">50<span>m</span></div><div class="t"><b>Libre</b><span>4 DIC</span></div></div>
+  </div>
+
+  <!-- ESCENA 6 · JOAQUÍN -->
+  <div id="e6" class="capa">
+    <div id="j6" class="foto" style="left:300px;top:150px;width:480px;height:640px"><img src="img/joaquin.png"></div>
+    <div id="s6a" class="sello" style="left:50px;top:230px"><b>2020</b><span>TOKIO</span></div>
+    <div id="s6b" class="sello" style="right:50px;top:470px"><b>2024</b><span>PARÍS</span></div>
+    <div id="j6n" class="nombre" style="top:830px;text-align:center;font-size:84px">Joaquín Vargas<small><b>2 VECES OLÍMPICO</b></small></div>
+    <div id="j6a" class="prueba" style="top:1030px"><div class="d">100<span>m</span></div><div class="t"><b>Libre</b><span>1 DIC</span></div></div>
+    <div id="j6b" class="prueba" style="top:1210px"><div class="d">400<span>m</span></div><div class="t"><b>Libre</b><span>2 DIC</span></div></div>
+  </div>
+
+  <!-- ESCENA 7 · IPD / PAD -->
+  <div id="e7" class="capa" style="background:#fff">
+    <svg class="capa" viewBox="0 0 1080 1920"><path d="M-50 1920 L1130 1500 L1130 1920 Z" fill="var(--rojo)"/><path d="M-50 1880 L1130 1460" stroke="#fff" stroke-width="14"/></svg>
+    <img id="logo7" src="img/logo-ipd.png" style="position:absolute;left:50%;top:150px;width:330px;margin-left:-165px">
+    <div id="pad" class="big" style="top:470px;font-size:78px;color:var(--gris);text-align:center;letter-spacing:-2px">Programa de<br>Apoyo al Deportista</div>
+    <div id="padChip" class="chip" style="top:660px;left:50%;margin-left:-70px;background:var(--rojo);color:#fff;font-size:44px">PAD</div>
+    <div id="c270" class="contador" style="top:770px;color:var(--rojo);text-shadow:none;font-size:230px"><span id="n3">+0</span><small style="color:var(--gris)">DEPORTISTAS · 2026</small></div>
+    <div id="i1" class="icono" style="left:80px;top:1180px"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="50" fill="var(--rojo)"/><text x="55" y="76" text-anchor="middle" style="font-family:Bricolage;font-weight:700;font-size:60px;fill:#fff">S/</text></svg><b>Subvenciones</b></div>
+    <div id="i2" class="icono" style="right:80px;top:1180px"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="50" fill="var(--gris)"/><circle cx="55" cy="58" r="26" fill="none" stroke="#fff" stroke-width="7"/><path d="M55 58 L55 42 M45 22 L65 22" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg><b>Apoyo técnico</b></div>
+  </div>
+
+  <!-- ESCENA 8 · LIMA 2027 -->
+  <div id="e8" class="capa">
+    <div class="capa" style="background:linear-gradient(90deg,var(--rojo) 0 33.3%,#fff 33.3% 66.6%,var(--rojo) 66.6%)"></div>
+    <div class="capa" style="background:rgba(15,16,18,.3)"></div>
+    <svg class="capa" viewBox="0 0 1080 1920"><g id="confeti"></g></svg>
+    <div id="r8" class="big" style="top:200px;font-size:96px;text-align:center">Rumbo a</div>
+    <div id="l8" class="big" style="top:300px;font-size:200px;text-align:center;letter-spacing:-8px">Lima<br><em style="color:#fff;-webkit-text-stroke:0">2027</em></div>
+    <div id="f8" class="foto" style="left:120px;right:120px;top:760px;height:430px"><img src="img/foto-ambos.png" style="object-position:85% 40%"></div>
+    <div id="v8" class="big" style="top:1230px;font-size:120px;text-align:center">¡Vamos, Perú!</div>
+    <img id="logo8" src="img/logo-ipd-completo-blanco.png" style="position:absolute;left:50%;top:1590px;width:600px;margin-left:-300px">
+  </div>
+
+  <div id="barrido"></div>
+  <div id="subs"></div>
+  <div id="barra" class="progreso" style="background:#fff;z-index:40"></div>
+</div>
+<script>
+X.listo(() => {
+  const $ = (id) => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+  const e = (w, n) => X.debe(X.en(w, n || 1), w), f = (w) => X.debe(X.fin(w), w);
+  const A = {
+    china: e('China'), rafaela: e('Rafaela Fernandini'), joaquin: e('Joaquín Vargas'), mundial: e('Mundial de Natación'), pekin: e('Pekín'),
+    alli: e('Allí'), mil: e('mil'), paises: e('países'), rNada: e('Rafaela nada'), cincuenta: e('50'), jDos: e('Joaquín, dos'), olimp: e('olímpico'),
+    cuatro: e('400'), rForma: e('Rafaela forma'), programa: e('Programa'), ipd: e('IPD'), n270: e('270'), subv: e('subvenciones'), tecnico: e('técnico'),
+    yeste: e('Y este Mundial'), lima: e('Lima'), vamos: e('Vamos'),
+  };
+  // escenas: [id, entra, sale]
+  const ES = [['e1', 0, A.rafaela - 0.15], ['e2', A.rafaela - 0.15, A.mundial - 0.1], ['e2b', A.mundial - 0.1, A.pekin - 0.6],
+    ['e3', A.pekin - 0.6, A.pekin + 0.4], ['e3b', A.pekin + 0.4, A.mil - 0.4], ['e4', A.mil - 0.4, A.rNada - 0.1],
+    ['e5', A.rNada - 0.1, A.jDos - 0.1], ['e6', A.jDos - 0.1, A.rForma - 0.1], ['e7', A.rForma - 0.1, A.yeste - 0.1], ['e8', A.yeste - 0.1, 99]];
+  const cortes = ES.slice(1).map((s) => s[1]);
+  cortes.forEach((t) => X.sonido(t - 0.15, 'swoosh', 0.7));
+  X.sonido(0, 'whoosh', 1); X.sonido(0.25, 'pop', 0.6);
+  [A.cincuenta, A.cuatro, A.olimp, A.n270, A.subv, A.tecnico, A.lima].forEach((t) => X.sonido(t, 'pop', 0.5));
+  X.sonido(A.vamos, 'feedback', 0.6);
+
+  // carriles de fondo
+  for (let i = 0; i < 9; i++) { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'carril');
+    for (let k = 0; k < 40; k++) { const c = document.createElementNS(NS, 'rect'); c.setAttribute('x', 60 + i * 120 - 7); c.setAttribute('y', k * 60); c.setAttribute('width', 14); c.setAttribute('height', 40); c.setAttribute('rx', 7); c.setAttribute('fill', k % 2 ? '#fff' : (k % 6 === 0 ? '#E30613' : '#1FA4E0')); g.appendChild(c); }
+    $('carriles').appendChild(g); }
+  // olas del gancho
+  const olas = Array.from({ length: 6 }, () => { const p = document.createElementNS(NS, 'path'); $('olas1').appendChild(p); return p; });
+  // mapa de puntos
+  const forma = (u, v) => { const b = (cx, cy, rx, ry) => ((u - cx) / rx) ** 2 + ((v - cy) / ry) ** 2 < 1;
+    return b(.2, .3, .13, .17) || b(.28, .68, .07, .2) || b(.5, .28, .07, .1) || b(.53, .58, .09, .2) || b(.72, .32, .17, .16) || b(.86, .75, .07, .07); };
+  for (let i = 0; i < 40; i++) for (let j = 0; j < 30; j++) { const u = i / 39, v = j / 29; if (!forma(u, v)) continue;
+    const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', 40 + u * 1000); c.setAttribute('cy', 560 + v * 820); c.setAttribute('r', 9); c.setAttribute('fill', 'rgba(255,255,255,.28)'); $('mapa').appendChild(c); }
+  // confeti
+  const r = X.azar(4), conf = Array.from({ length: 70 }, () => { const c = document.createElementNS(NS, 'rect'); c.setAttribute('width', 14 + r() * 14); c.setAttribute('height', 26 + r() * 20);
+    c.setAttribute('fill', r() > 0.5 ? '#E30613' : '#fff'); $('confeti').appendChild(c); return { c, x: r() * 1080, v: 380 + r() * 380, w: r() * 6, d: r() * 0.6 }; });
+  const subs = X.subtitulos($('subs'), { max: 3, y: 1500, claves: ['China', 'Pekín', 'mil', '200', '100', '50', '400', 'olímpico', 'IPD', '270', 'Lima', '2027', 'Perú'] });
+  const cuenta = (el, t, t0, dur, hasta, pre) => { const u = X.C.out(X.seg(t, t0, t0 + dur)); el.textContent = pre + Math.round(hasta * u).toLocaleString('es-PE'); };
+
+  return (t) => {
+    $('barra').style.width = (100 * t / X.dur).toFixed(2) + '%';
+    // fondo vivo
+    $('carriles').setAttribute('transform', `translate(0 ${(-(t * 220) % 120).toFixed(1)})`);
+    const enPiscina = t > A.rNada - 0.1 && t < A.rForma - 0.1;
+    $('tinte').style.opacity = enPiscina ? '0.35' : '0.92';
+    // escenas con corte seco + barrido
+    ES.forEach(([id, a, b]) => { const el = $(id); const vis = t >= a && t < b; el.style.display = vis ? '' : 'none';
+      if (vis) { const k = X.C.out(X.seg(t, a, a + 0.35)); el.style.transform = a > 0 ? `scale(${(1.06 - 0.06 * k).toFixed(3)})` : ''; } });
+    const ult = cortes.filter((c) => c <= t + 0.25).pop();
+    if (ult != null && t - ult < 0.4 && t - ult > -0.25) { const u = (t - ult + 0.25) / 0.65; $('barrido').style.display = ''; $('barrido').style.transform = `skewX(-14deg) translateX(${(-1700 + 3400 * X.C.inOut(u)).toFixed(0)}px)`; }
+    else $('barrido').style.display = 'none';
+
+    // E1 · gancho
+    olas.forEach((p, i) => p.setAttribute('d', X.ola(-50, 1130, 1350 + i * 90, 1360 + i * 90, t + i, { amp: 14, largo: 160, vel: 3 }).split(' L1130')[0]));
+    $('punto').style.opacity = (0.4 + 0.6 * (Math.sin(t * 9) > 0 ? 1 : 0)).toFixed(2);
+    X.anima($('vivo'), t, { entra: 0, dur: 0.4, desde: { x: -40 } });
+    X.anima($('g1'), t, { entra: 0, dur: 0.45, desde: { x: -120, blur: 20 }, curva: 'firme' });
+    X.anima($('fotoG'), t, { entra: 0.2, dur: 0.5, desde: { s: 0.7, r: -6, blur: 20 }, curva: 'blando' });
+    $('fotoG').querySelector('img').style.transform = `scale(${(1.05 + 0.08 * X.seg(t, 0, 4)).toFixed(3)})`;
+    X.anima($('g2'), t, { entra: A.china - 1.4, dur: 0.45, desde: { y: 60, blur: 16 } });
+
+    // E2 · quiénes
+    X.anima($('fR'), t, { entra: A.rafaela - 0.1, dur: 0.45, desde: { x: -300, r: -10, blur: 18 }, curva: 'blando' });
+    X.anima($('nR'), t, { entra: A.rafaela, dur: 0.4, sale: A.joaquin - 0.15, durSale: 0.2, desde: { x: -80, blur: 14 } });
+    X.anima($('fJ'), t, { entra: A.joaquin - 0.1, dur: 0.45, desde: { x: 300, r: 10, blur: 18 }, curva: 'blando' });
+    X.anima($('nJ'), t, { entra: A.joaquin, dur: 0.4, desde: { x: 80, blur: 14 } });
+    X.anima($('mund'), t, { entra: A.mundial - 0.05, dur: 0.45, desde: { x: -120, blur: 18 }, curva: 'firme' });
+    X.anima($('corta'), t, { entra: A.mundial + 0.6, dur: 0.4, desde: { y: 30 } });
+    X.anima($('fechas'), t, { entra: A.mundial + 0.9, dur: 0.4, desde: { y: 30 } });
+    X.anima($('fotoM'), t, { entra: A.mundial + 0.15, dur: 0.45, desde: { y: 120, blur: 16 }, curva: 'blando' });
+
+    // E3 · mapa y cubo
+    X.traza($('ruta'), t, A.pekin - 0.5, 0.6);
+    X.anima($('pinL'), t, { entra: A.pekin - 0.6, dur: 0.3, desde: { s: 0.2 } }); X.anima($('pinP'), t, { entra: A.pekin - 0.05, dur: 0.3, desde: { s: 0.2 }, curva: 'blando' });
+    X.anima($('cubo'), t, { entra: A.pekin + 0.4, dur: 0.45, desde: { s: 0.8, blur: 16 }, curva: 'blando' });
+    $('cubo').querySelector('img').style.transform = `scale(${(1.02 + 0.1 * X.seg(t, A.pekin + 0.4, A.mil)).toFixed(3)})`;
+    X.anima($('cuboT'), t, { entra: A.pekin + 0.55, dur: 0.4, desde: { y: 40, blur: 12 } });
+
+    // E4 · escala
+    $('interior').style.transform = `scale(${(1.15 + 0.12 * X.seg(t, A.mil - 0.4, A.rNada)).toFixed(3)})`;
+    X.anima($('c1'), t, { entra: A.mil - 0.3, dur: 0.4, desde: { s: 0.6, blur: 16 }, curva: 'blando' }); cuenta($('n1'), t, A.mil - 0.3, 0.9, 1000, '+');
+    X.anima($('c2'), t, { entra: A.paises - 0.6, dur: 0.4, desde: { s: 0.6, blur: 16 }, curva: 'blando' }); cuenta($('n2'), t, A.paises - 0.6, 0.8, 200, '~');
+
+    // E5 · Rafaela
+    X.anima($('r5'), t, { entra: A.rNada - 0.1, dur: 0.4, desde: { y: -80, blur: 16 }, curva: 'blando' });
+    X.anima($('r5n'), t, { entra: A.rNada, dur: 0.35, desde: { x: -80, blur: 12 } });
+    X.anima($('r5a'), t, { entra: A.rNada + 0.55, dur: 0.35, desde: { x: 300, blur: 14 }, curva: 'firme' });
+    X.anima($('r5b'), t, { entra: A.cincuenta - 0.05, dur: 0.35, desde: { x: 300, blur: 14 }, curva: 'firme' });
+    // E6 · Joaquín
+    X.anima($('j6'), t, { entra: A.jDos - 0.1, dur: 0.4, desde: { y: -80, blur: 16 }, curva: 'blando' });
+    X.anima($('j6n'), t, { entra: A.jDos, dur: 0.35, desde: { x: 80, blur: 12 } });
+    X.anima($('s6a'), t, { entra: A.olimp - 0.4, dur: 0.35, desde: { s: 0.2, r: -40 }, curva: 'blando' });
+    X.anima($('s6b'), t, { entra: A.olimp - 0.15, dur: 0.35, desde: { s: 0.2, r: 40 }, curva: 'blando' });
+    X.anima($('j6a'), t, { entra: A.cuatro - 0.6, dur: 0.35, desde: { x: -300, blur: 14 }, curva: 'firme' });
+    X.anima($('j6b'), t, { entra: A.cuatro - 0.05, dur: 0.35, desde: { x: -300, blur: 14 }, curva: 'firme' });
+
+    // E7 · IPD / PAD
+    X.anima($('logo7'), t, { entra: A.rForma - 0.05, dur: 0.5, desde: { s: 0.5, blur: 16 }, curva: 'blando' });
+    X.anima($('pad'), t, { entra: A.programa - 0.1, dur: 0.4, desde: { y: 40, blur: 12 } });
+    X.anima($('padChip'), t, { entra: A.ipd - 0.2, dur: 0.35, desde: { s: 0.3 }, curva: 'blando' });
+    X.anima($('c270'), t, { entra: A.n270 - 0.7, dur: 0.4, desde: { s: 0.6, blur: 16 }, curva: 'blando' }); cuenta($('n3'), t, A.n270 - 0.7, 0.9, 270, '+');
+    X.anima($('i1'), t, { entra: A.subv - 0.05, dur: 0.4, desde: { y: 80, blur: 12 }, curva: 'blando' });
+    X.anima($('i2'), t, { entra: A.tecnico - 0.5, dur: 0.4, desde: { y: 80, blur: 12 }, curva: 'blando' });
+    // subtítulos oscuros sobre fondo blanco: sombra más fuerte
+    $('subs').style.filter = t >= A.rForma - 0.1 && t < A.yeste - 0.1 ? 'drop-shadow(0 0 10px rgba(0,0,0,.9))' : '';
+
+    // E8 · Lima 2027
+    X.anima($('r8'), t, { entra: A.yeste, dur: 0.4, desde: { y: -40, blur: 12 } });
+    X.anima($('l8'), t, { entra: A.lima - 0.1, dur: 0.5, desde: { s: 1.6, blur: 24 }, curva: 'firme' });
+    X.anima($('f8'), t, { entra: A.yeste + 0.3, dur: 0.45, desde: { y: 120, r: 4, blur: 16 }, curva: 'blando' });
+    X.anima($('v8'), t, { entra: A.vamos - 0.05, dur: 0.4, desde: { s: 0.5, blur: 16 }, curva: 'blando' });
+    X.anima($('logo8'), t, { entra: A.vamos + 0.6, dur: 0.5, desde: { y: 40, blur: 10 } });
+    conf.forEach((p) => { const tt = t - A.lima - p.d; p.c.setAttribute('opacity', tt > 0 ? 1 : 0);
+      const y = -60 + tt * p.v; p.c.setAttribute('transform', `translate(${(p.x + 40 * Math.sin(tt * 3 + p.w)).toFixed(1)} ${(y % 2000).toFixed(1)}) rotate(${(tt * 200 + p.w * 60).toFixed(0)})`); });
+    subs.dibuja(t);
+  };
+});
+</script></body></html>

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Alcohol y tu cuerpo</title>
+<link rel="stylesheet" href="motor/explica.css">
+<script src="voz/timeline.js"></script>
+<script src="motor/explica.js"></script>
+<script src="motor/materiales.js"></script>
+<style>
+  :root { --acento: #2BB5A6; --marca: #6B6BA8; --peligro: #FF4D5A; --ambar: #F2B544; }
+  .tag { font-family: 'Bricolage'; font-weight: 700; font-size: 58px; fill: var(--linea); letter-spacing: -1px; }
+  .tag.ac { fill: var(--acento); } .tag.pe { fill: var(--peligro); }
+  .tagp { font-family: 'Mono'; font-weight: 700; font-size: 30px; fill: var(--tenue); letter-spacing: 3px; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); padding: 12px 26px; border-radius: 999px; font-family: 'Mono'; font-weight: 700;
+    font-size: 26px; letter-spacing: 3px; white-space: nowrap; background: rgba(23,21,28,.85); border: 2px solid var(--tenue2); color: var(--tenue); }
+  .titular { text-shadow: 0 8px 30px rgba(0,0,0,.8); }
+  #cifra { position: absolute; left: 0; right: 0; top: 230px; text-align: center; font-family: 'Bricolage'; font-weight: 700; font-size: 190px;
+    letter-spacing: -6px; color: var(--peligro); text-shadow: 0 10px 40px rgba(0,0,0,.8); }
+  #cifra small { display: block; font-size: 52px; letter-spacing: 0; color: var(--linea); margin-top: -10px; }
+  #cifra i { display: block; font-style: normal; font-family: 'Mono'; font-size: 26px; letter-spacing: 3px; color: var(--tenue); margin-top: 14px; }
+  #cierre { position: absolute; left: 70px; right: 70px; top: 420px; text-align: center; }
+  #cierre .logo { background: #fff; border-radius: 34px; padding: 34px 30px; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
+  #cierre .logo img { width: 100%; display: block; }
+  #tel { margin-top: 46px; font-family: 'Bricolage'; font-weight: 700; font-size: 104px; letter-spacing: -2px; color: #fff; }
+  #tel span { display: block; font-family: 'Mono'; font-size: 30px; letter-spacing: 4px; color: var(--acento); margin-bottom: 8px; }
+</style></head>
+<body><div id="lienzo">
+  <div class="rejilla" id="rej"></div>
+  <svg id="mundo-svg" viewBox="0 0 1080 1920"><g id="cam"><g id="contenido">
+
+    <!-- ===== EL CUERPO EN SECCIÓN (centro 540) ===== -->
+    <g id="cuerpo">
+      <ellipse cx="540" cy="1790" rx="300" ry="34" fill="#000" opacity=".45" filter="url(#f-blando)"/>
+      <path id="silueta" d="M540 190 C610 190 662 244 662 320 C662 382 632 428 596 446 L596 480 C690 492 760 530 770 600 L812 900 C818 940 806 1040 790 1110 L760 1110 L742 920 L716 690 L708 1140 L700 1170 L690 1740 L600 1740 L560 1220 L520 1220 L480 1740 L390 1740 L380 1170 L372 1140 L364 690 L338 920 L320 1110 L290 1110 C274 1040 262 940 268 900 L310 600 C320 530 390 492 484 480 L484 446 C448 428 418 382 418 320 C418 244 470 190 540 190 Z"
+        fill="url(#g-piel)" stroke="rgba(243,238,230,.55)" stroke-width="4"/>
+      <!-- nervios (brazos, piernas, columna) -->
+      <g id="nervios" fill="none" stroke-linecap="round" stroke-width="5">
+        <path class="nv" d="M540 450 L540 1200"/><path class="nv" d="M520 620 C430 640 360 760 330 1080"/><path class="nv" d="M560 620 C650 640 720 760 750 1080"/>
+        <path class="nv" d="M525 1200 C500 1400 470 1560 440 1720"/><path class="nv" d="M555 1200 C580 1400 610 1560 640 1720"/>
+        <path class="nv" d="M540 800 L470 760"/><path class="nv" d="M540 800 L610 760"/><path class="nv" d="M540 980 L460 1000"/><path class="nv" d="M540 980 L620 1000"/>
+      </g>
+      <!-- cerebro con red de neuronas -->
+      <g id="cerebro">
+        <path d="M455 318 C445 250 505 222 540 236 C578 220 640 250 628 318 C640 360 600 392 540 388 C482 394 442 360 455 318 Z" fill="#E9A3B4" stroke="#FFD3DC" stroke-width="4" filter="url(#m-organico)"/>
+        <path class="lf" d="M540 240 L540 386 M480 290 C500 300 510 280 525 300 M560 300 C575 280 590 300 610 290 M478 340 C500 330 515 352 528 338 M556 338 C572 352 590 330 606 342" stroke="#B8627A" opacity=".8"/>
+        <g id="red"></g>
+      </g>
+      <!-- corazón -->
+      <g id="corazon" transform="translate(588 700)">
+        <g id="corazonL">
+          <path d="M0 40 C-60 0 -70 -50 -38 -66 C-16 -77 -2 -62 0 -50 C2 -62 18 -77 40 -66 C72 -50 60 0 0 40 Z" fill="url(#g-corazon)" stroke="#FFB3B9" stroke-width="3" filter="url(#m-organico)"/>
+          <path d="M-10 -60 C-14 -86 -4 -96 8 -100 M12 -58 C16 -82 30 -88 40 -90" class="lf" stroke="#D9505E"/>
+        </g>
+      </g>
+      <!-- hígado (cambia de color: sano → grasa → inflamado → cirrosis) -->
+      <g id="higado">
+        <path id="higadoF" d="M392 830 C420 790 520 788 590 800 C610 806 606 840 580 858 C530 892 470 930 420 920 C386 912 374 860 392 830 Z" fill="#B5525E" stroke="#F3C4C9" stroke-width="4" filter="url(#m-organico)"/>
+        <g id="grasa" fill="#F2D06B"></g>
+        <g id="cicatriz" fill="none" stroke="#C9C3BC" stroke-width="5" stroke-linecap="round"></g>
+      </g>
+      <!-- estómago -->
+      <g id="estomago">
+        <path d="M600 840 C640 830 690 850 690 900 C690 960 640 990 600 980 C580 976 584 950 604 944 C630 936 640 910 620 890 C606 878 590 870 600 840 Z" fill="#E8B08F" stroke="#FFD8BF" stroke-width="4" filter="url(#m-organico)"/>
+        <path id="irrita" d="M604 852 C640 846 676 866 676 900 C676 948 640 970 606 966" fill="none" stroke="var(--peligro)" stroke-width="10" stroke-linecap="round" filter="url(#f-brillo)"/>
+        <g id="gotaS"><path d="M650 950 C650 950 636 970 636 980 C636 990 644 996 650 996 C656 996 664 990 664 980 C664 970 650 950 650 950 Z" fill="var(--peligro)"/></g>
+      </g>
+      <!-- etiquetas del cuerpo -->
+      <g id="eCer"><text class="tag ac" x="540" y="170" text-anchor="middle">CEREBRO</text></g>
+      <g id="eCor"><text class="tag pe" x="790" y="560" text-anchor="middle">CORAZÓN</text></g>
+      <g id="eHig"><text class="tag" x="470" y="770" text-anchor="middle">HÍGADO</text></g>
+      <g id="eEst"><text class="tag" x="690" y="1060" text-anchor="middle">ESTÓMAGO</text></g>
+      <g id="eNer"><text class="tag ac" x="540" y="1330" text-anchor="middle">NERVIOS</text></g>
+      <g id="eFase"><rect x="290" y="960" width="320" height="80" rx="40" fill="rgba(23,21,28,.9)" stroke="var(--peligro)" stroke-width="3"/><text id="tFase" class="tag pe" x="450" y="1018" text-anchor="middle" style="font-size:46px">GRASA</text></g>
+      <g id="eIrr"><text class="tagp" x="690" y="1110" text-anchor="middle">SE IRRITA</text></g>
+      <!-- reflejos (Reaccionas tarde): reloj de reacción -->
+      <g id="reflejo" transform="translate(830 330)">
+        <circle r="92" fill="#17151C" stroke="var(--tenue)" stroke-width="5"/>
+        <path d="M-70 0 A70 70 0 0 1 70 0" fill="none" stroke="var(--acento)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M30 -63 A70 70 0 0 1 70 0" fill="none" stroke="var(--peligro)" stroke-width="10" stroke-linecap="round"/>
+        <line id="aguja" x1="0" y1="0" x2="0" y2="-66" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+        <circle r="10" fill="#fff"/><text class="tagp" y="50" text-anchor="middle" style="font-size:22px">REFLEJOS</text>
+      </g>
+      <g id="pensar" transform="translate(250 330)">
+        <circle r="70" fill="#17151C" stroke="var(--tenue)" stroke-width="4"/>
+        <text id="qq" class="tag" y="22" text-anchor="middle" style="font-size:80px;fill:var(--ambar)">?</text>
+      </g>
+      <!-- electro del corazón -->
+      <g id="ecg" transform="translate(700 650)">
+        <rect x="0" y="-60" width="320" height="130" rx="18" fill="#101016" stroke="var(--tenue2)" stroke-width="3"/>
+        <path id="ecgL" d="" fill="none" stroke="var(--ok)" stroke-width="5" stroke-linejoin="round"/>
+      </g>
+      <!-- recuerdos alrededor de la cabeza -->
+      <g id="fotos"></g>
+      <!-- análisis: hoja de laboratorio -->
+      <g id="analisis" transform="translate(830 1250) rotate(6)">
+        <rect x="-120" y="-150" width="240" height="300" rx="12" fill="#F3EEE6"/>
+        <rect x="-90" y="-120" width="180" height="16" rx="8" fill="#6B6BA8"/>
+        <rect x="-90" y="-80" width="150" height="10" rx="5" fill="#B9B1A6"/><rect x="-90" y="-55" width="170" height="10" rx="5" fill="#B9B1A6"/>
+        <rect x="-90" y="-30" width="120" height="10" rx="5" fill="#B9B1A6"/><rect x="-90" y="-5" width="160" height="10" rx="5" fill="#B9B1A6"/>
+        <text x="0" y="90" text-anchor="middle" style="font-family:Mono;font-weight:700;font-size:26px;fill:#5E646F">ANÁLISIS</text>
+      </g>
+    </g>
+
+    <!-- copa del gancho -->
+    <g id="copa" transform="translate(900 1060)">
+      <clipPath id="cc"><path d="M-70 -120 L70 -120 L50 40 L-50 40 Z"/></clipPath>
+      <rect id="liq" x="-80" y="-120" width="160" height="170" fill="#E8A23A" clip-path="url(#cc)" opacity=".9"/>
+      <path d="M-70 -120 L70 -120 L50 40 L-50 40 Z" fill="rgba(255,255,255,.08)" stroke="#F3EEE6" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M-50 -100 L-38 20" stroke="#fff" stroke-width="6" opacity=".35" stroke-linecap="round"/>
+    </g>
+    <g id="flujoA"></g>
+    <!-- ===== LA CASA (x 1700-2700) ===== -->
+    <g id="casa">
+      <rect x="1720" y="700" width="960" height="760" fill="#1A1720" stroke="var(--tenue2)" stroke-width="4"/>
+      <path class="l" d="M1680 720 L2200 380 L2720 720"/>
+      <rect x="1800" y="790" width="210" height="170" rx="10" fill="#22303F" stroke="var(--tenue)" stroke-width="4"/>
+      <circle cx="1950" cy="830" r="26" fill="#F3EEE6" opacity=".7"/>
+      <path d="M2200 760 L2200 820" stroke="var(--tenue)" stroke-width="3"/><path d="M2150 820 L2250 820 L2230 880 L2170 880 Z" fill="#FFE3A8" filter="url(#f-brillo)"/>
+      <ellipse cx="2200" cy="1000" rx="380" ry="70" fill="url(#g-luz)"/>
+      <!-- mesa -->
+      <rect x="1940" y="1180" width="520" height="26" rx="10" fill="url(#g-madera)"/>
+      <path d="M1980 1206 L1980 1400 M2420 1206 L2420 1400" stroke="#3A2E28" stroke-width="16"/>
+      <!-- figuras genéricas -->
+      <g id="fam" fill="#9AA3B2">
+        <g><circle cx="1880" cy="1050" r="44"/><path d="M1830 1110 C1830 1090 1930 1090 1930 1110 L1940 1400 L1820 1400 Z"/></g>
+        <g><circle cx="2520" cy="1060" r="40"/><path d="M2475 1116 C2475 1096 2565 1096 2565 1116 L2575 1400 L2465 1400 Z"/></g>
+        <g><circle cx="2330" cy="1120" r="30"/><path d="M2296 1160 C2296 1146 2364 1146 2364 1160 L2370 1260 L2290 1260 Z"/></g>
+      </g>
+      <!-- silla vacía -->
+      <g id="silla">
+        <ellipse cx="2140" cy="1180" rx="170" ry="260" fill="url(#g-luz)" opacity=".9"/>
+        <path d="M2080 980 L2080 1240 M2200 980 L2200 1240" stroke="#C9A27E" stroke-width="16" stroke-linecap="round"/>
+        <rect x="2072" y="980" width="136" height="20" rx="8" fill="#C9A27E"/><rect x="2072" y="1040" width="136" height="14" rx="6" fill="#C9A27E"/>
+        <rect x="2060" y="1236" width="160" height="22" rx="8" fill="#C9A27E"/>
+        <path d="M2070 1258 L2070 1400 M2210 1258 L2210 1400" stroke="#A07E5E" stroke-width="14" stroke-linecap="round"/>
+      </g>
+      <!-- promesa: nota que se arruga -->
+      <g id="nota" transform="translate(2200 1120)">
+        <g id="notaP"><rect x="-90" y="-60" width="180" height="120" rx="6" fill="#FFF4C8" transform="rotate(-6)"/>
+        <text x="0" y="-8" text-anchor="middle" transform="rotate(-6)" style="font-family:Figtree;font-weight:700;font-size:26px;fill:#6B5A3A">«Mañana</text>
+        <text x="0" y="24" text-anchor="middle" transform="rotate(-6)" style="font-family:Figtree;font-weight:700;font-size:26px;fill:#6B5A3A">lo dejo»</text></g>
+      </g>
+      <g id="eCasa"><text class="tag ac" x="2200" y="600" text-anchor="middle">EN CASA</text></g>
+    </g>
+
+    <!-- ===== MUNDO: puntos (x 540, y 2700) ===== -->
+    <g id="mapa"></g>
+  </g><!-- /contenido -->
+  </g></svg>
+  <div id="cifra"><b id="num">0</b><small>vidas cada año</small><i>OMS · DATOS DE 2019</i></div>
+  <div id="cierre"><div class="logo"><img src="logo.png" alt="Programa Terapéutico Ayudémonos"></div>
+    <div id="tel"><span>PIDE AYUDA HOY</span>933 902 269</div></div>
+  <div id="titular" class="titular" style="top:120px">Lo paga<br>tu <em>cuerpo</em></div>
+  <div id="rotulo" class="pill" style="top:1800px">CONTENIDO INFORMATIVO · FUENTES: OMS, NIAAA</div>
+  <div id="subs"></div>
+  <div id="barra" class="progreso"></div>
+</div>
+<script>
+X.listo(() => {
+  const $ = (id) => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+  const svg = $('mundo-svg'); X.defs(svg); X.materiales(svg);
+  const dd = document.createElementNS(NS, 'defs');
+  dd.innerHTML = `<radialGradient id="g-piel" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#3A3446" stop-opacity=".95"/><stop offset="1" stop-color="#1C1922" stop-opacity=".95"/></radialGradient>
+    <radialGradient id="g-corazon" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FF7A86"/><stop offset="1" stop-color="#9E2333"/></radialGradient>`;
+  svg.insertBefore(dd, svg.firstChild);
+  const grano = X.grano($('lienzo'), 0.07);
+  const pp = X.primerPlano($('lienzo'), { n: 6, color: '#FFB3A8', op: [0.08, 0.2] });
+
+  const e = (w, n) => X.debe(X.en(w, n || 1), w);
+  const A = {
+    cuerpo: e('cuerpo'), cerebro: e('cerebro'), corta: e('corta'), piensas: e('Piensas'), tarde: e('tarde'),
+    estomago: e('estómago'), sangrar: e('sangrar'), higado: e('hígado'), grasa: e('grasa'), inflama: e('inflama'),
+    cicatrices: e('cicatrices'), cirrosis: e('cirrosis'), vuelta: e('vuelta'), corazon: e('corazón'), debilita: e('debilita'), ritmo: e('ritmo'),
+    nervios: e('nervios'), memoria: e('memoria'), fallar: e('fallar'), analisis: e('análisis'), casa: e('casa'), silla: e('silla'),
+    promesa: e('promesa'), alcohol2: e('alcohol', 2), millones: e('millones'), tuya: e('tuya'), programa: e('Programa'), pedir: e('Pedir'),
+  };
+
+  // --- red de neuronas en el cerebro ---
+  const r = X.azar(7), nodos = Array.from({ length: 14 }, () => [470 + r() * 140, 260 + r() * 110]);
+  const enl = [];
+  nodos.forEach((a, i) => nodos.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 62) {
+    const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', b[0]); l.setAttribute('y2', b[1]);
+    l.setAttribute('stroke-width', 3); l.setAttribute('stroke-linecap', 'round'); $('red').appendChild(l); enl.push({ l, k: r() }); } }));
+  const pts = nodos.map(([x, y]) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 6); $('red').appendChild(c); return c; });
+
+  // --- grasa e cicatrices del hígado ---
+  const r2 = X.azar(11);
+  const gotas = Array.from({ length: 16 }, () => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', 410 + r2() * 170); c.setAttribute('cy', 815 + r2() * 85); c.setAttribute('r', 6 + r2() * 10); $('grasa').appendChild(c); return c; });
+  const cics = Array.from({ length: 9 }, () => { const p = document.createElementNS(NS, 'path'); const x = 410 + r2() * 160, y = 820 + r2() * 80;
+    p.setAttribute('d', `M${x} ${y} l${14 + r2() * 20} ${-6 + r2() * 12} l${10 + r2() * 14} ${8 - r2() * 16}`); $('cicatriz').appendChild(p); return p; });
+
+  // --- recuerdos (fotos) ---
+  const fotos = [[300, 180, -10], [790, 200, 8], [270, 470, 6], [820, 470, -7]].map(([x, y, g], i) => {
+    const gr = document.createElementNS(NS, 'g'); gr.setAttribute('transform', `translate(${x} ${y}) rotate(${g})`);
+    gr.innerHTML = `<rect x="-70" y="-60" width="140" height="120" rx="6" fill="#F3EEE6"/><rect x="-58" y="-48" width="116" height="78" fill="${['#4F7DB3', '#6B9A6B', '#B38A4F', '#8A6BB3'][i]}"/>
+      <circle cx="-20" cy="-10" r="14" fill="#F3EEE6" opacity=".8"/><circle cx="18" cy="-6" r="12" fill="#F3EEE6" opacity=".8"/>`;
+    $('fotos').appendChild(gr); return gr; });
+
+  // --- mapa del mundo en puntos (rejilla con forma aproximada de continentes) ---
+  const forma = (u, v) => { // u,v 0..1 → ¿tierra?
+    const b = (cx, cy, rx, ry) => ((u - cx) / rx) ** 2 + ((v - cy) / ry) ** 2 < 1;
+    return b(.2, .3, .13, .17) || b(.28, .68, .07, .2) || b(.5, .28, .07, .1) || b(.53, .58, .09, .2) || b(.7, .32, .17, .16) || b(.84, .75, .07, .07);
+  };
+  const r3 = X.azar(5), mp = [];
+  for (let i = 0; i < 46; i++) for (let j = 0; j < 26; j++) { const u = i / 45, v = j / 25; if (!forma(u, v)) continue;
+    const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', 60 + u * 960); c.setAttribute('cy', 2950 + v * 560); c.setAttribute('r', 8); $('mapa').appendChild(c); mp.push({ c, k: r3() }); }
+
+  // --- cámara ---
+  const C = [
+    { t: 0, x: 600, y: 800, z: 0.88, dur: 0.6 },
+    { t: 0.5, x: 600, y: 820, z: 0.98, dur: 0.6 },
+    { t: A.cerebro - 0.3, x: 540, y: 320, z: 2.2, dur: 1.0 },
+    { t: A.piensas, x: 540, y: 330, z: 1.6, dur: 0.9 },
+    { t: A.estomago - 0.2, x: 680, y: 920, z: 2.0 },
+    { t: A.higado - 0.2, x: 470, y: 870, z: 2.1 },
+    { t: A.cirrosis, x: 440, y: 880, z: 2.6, r: -2 },
+    { t: A.corazon - 0.3, x: 760, y: 680, z: 1.9 },
+    { t: A.nervios - 0.2, x: 540, y: 980, z: 0.95 },
+    { t: A.memoria - 0.1, x: 540, y: 340, z: 1.5 },
+    { t: A.analisis - 0.6, x: 640, y: 1000, z: 1.0 },
+    { t: A.casa - 0.5, x: 2200, y: 1050, z: 1.0, dur: 1.2 },
+    { t: A.silla - 0.1, x: 2140, y: 1150, z: 1.6, rx: 4 },
+    { t: A.promesa, x: 2200, y: 1120, z: 2.0 },
+    { t: A.alcohol2 - 0.4, x: 540, y: 3230, z: 1.0, dur: 1.2 },
+    { t: A.tuya, x: 540, y: 3230, z: 1.15 },
+    { t: A.programa - 0.4, x: 540, y: 3600, z: 1.0 },
+  ];
+  C.slice(2).forEach((c) => X.sonido(c.t - 0.5, 'whoosh', 0.6));
+  X.sonido(0, 'whoosh', 1); [A.corta, A.tarde, A.sangrar, A.grasa, A.inflama, A.cicatrices, A.ritmo, A.nervios, A.silla].forEach((t) => X.sonido(t, 'pop', 0.5));
+  X.sonido(A.cirrosis, 'feedback', 0.6); X.sonido(A.millones, 'click', 0.6); X.sonido(A.programa, 'notificacion', 0.6);
+
+  const flA = X.particulas($('flujoA'), { n: 26, ruta: (u) => u < .5 ? [900 - 280 * u * 2, 960 - 180 * u * 2] : [620 - 80 * (u - .5) * 2, 780 - 420 * (u - .5) * 2], vuelta: 1.6, tam: [6, 12], color: '#E8A23A', jitter: 14 });
+  const subs = X.subtitulos($('subs'), { max: 3, y: 1470, claves: ['cuerpo', 'cerebro', 'neuronas', 'estómago', 'sangrar', 'hígado', 'cirrosis', 'corazón', 'nervios', 'memoria', 'casa', 'silla', 'promesa', 'millones', 'tuya', 'Ayudémonos', 'valentía'] });
+  const mezcla = (a, b, u) => { const h = (s) => [1, 3, 5].map((i) => parseInt(s.substr(i, 2), 16)); const A1 = h(a), B1 = h(b);
+    return `rgb(${A1.map((v, i) => Math.round(X.lerp(v, B1[i], u))).join(',')})`; };
+
+  return (t) => {
+    const cam = X.camara($('cam'), t, C);
+    $('barra').style.width = (100 * t / X.dur).toFixed(2) + '%';
+    pp(t); grano(t);
+    X.anima($('titular'), t, { entra: 0, dur: 0.5, sale: A.cerebro - 0.6, desde: { y: -30, blur: 16, s: 0.94 } });
+    X.anima($('rotulo'), t, { entra: 0.3, dur: 0.5, desde: { y: 20, blur: 6 } });
+
+    // cuerpo: late suave desde 0 s
+    const lat = 1 + 0.04 * Math.max(0, Math.sin(t * (t > A.ritmo ? 9 + 4 * X.ruido(t * 3, 9) : 7.5)));
+    const debil = X.seg(t, A.debilita, A.debilita + 1.2);
+    $('corazonL').setAttribute('transform', `scale(${(lat * (1 - 0.12 * debil)).toFixed(3)})`);
+    $('corazonL').style.filter = debil > 0 ? `saturate(${1 - 0.6 * debil}) brightness(${1 - 0.25 * debil})` : '';
+
+    // cerebro: neuronas que se comunican y se cortan
+    const corte = X.seg(t, A.corta, A.corta + 1.2);
+    enl.forEach(({ l, k }) => { const roto = corte > k; const pulso = 0.5 + 0.5 * Math.sin(t * 6 + k * 20);
+      l.setAttribute('stroke', roto ? 'var(--peligro)' : 'var(--acento)'); l.setAttribute('stroke-dasharray', roto ? '4 10' : '');
+      l.setAttribute('opacity', roto ? (0.35 + 0.2 * pulso).toFixed(2) : (0.5 + 0.5 * pulso).toFixed(2)); });
+    pts.forEach((c, i) => { c.setAttribute('fill', corte > (i / pts.length) ? '#FF8A92' : '#C9FFF6'); });
+    X.anima($('eCer'), t, { entra: A.cerebro, dur: 0.5, sale: A.estomago - 0.8, desde: { y: 20, blur: 10 } });
+    X.anima($('pensar'), t, { entra: A.piensas, dur: 0.5, sale: A.estomago - 0.6, desde: { s: 0.5, blur: 10 } });
+    $('qq').setAttribute('transform', `rotate(${(12 * Math.sin(t * 5)).toFixed(1)})`);
+    X.anima($('reflejo'), t, { entra: A.piensas + 0.6, dur: 0.5, sale: A.estomago - 0.6, desde: { s: 0.5, blur: 10 } });
+    const ag = X.C.natural(X.seg(t, A.tarde - 0.2, A.tarde + 0.9));
+    $('aguja').setAttribute('transform', `rotate(${(-70 + 140 * ag).toFixed(1)})`);
+
+    // estómago
+    X.anima($('eEst'), t, { entra: A.estomago, dur: 0.5, sale: A.higado - 0.4, desde: { y: 20, blur: 10 } });
+    X.anima($('eIrr'), t, { entra: A.estomago + 0.6, dur: 0.5, sale: A.higado - 0.4, desde: { y: 20, blur: 10 } });
+    const irr = X.seg(t, A.estomago + 0.5, A.estomago + 1.2);
+    $('irrita').style.opacity = (irr * (0.55 + 0.45 * Math.sin(t * 8))).toFixed(2);
+    X.traza($('irrita'), t, A.estomago + 0.5, 0.8);
+    const g = X.seg(t, A.sangrar, A.sangrar + 1.2);
+    $('gotaS').setAttribute('transform', `translate(0 ${(40 * X.C.in(g)).toFixed(1)})`); $('gotaS').style.opacity = t < A.sangrar ? 0 : (1 - X.seg(t, A.sangrar + 1, A.sangrar + 1.4)).toFixed(2);
+
+    // hígado: sano → grasa → inflamado → cicatrices
+    X.anima($('eHig'), t, { entra: A.higado, dur: 0.5, sale: A.corazon - 0.6, desde: { y: 20, blur: 10 } });
+    const ug = X.seg(t, A.grasa, A.grasa + 0.9), ui = X.seg(t, A.inflama, A.inflama + 0.9), uc = X.seg(t, A.cicatrices, A.cicatrices + 1.2);
+    let col = mezcla('#B5525E', '#C99A5A', ug); if (ui > 0) col = mezcla('#C99A5A', '#E0303F', ui); if (uc > 0) col = mezcla('#E0303F', '#6E6662', uc);
+    $('higadoF').setAttribute('fill', col);
+    const hs = 1 + 0.08 * ui * (1 - uc) + 0.02 * ui * Math.sin(t * 6) * (1 - uc) - 0.1 * uc;
+    $('higado').setAttribute('transform', `translate(490 860) scale(${hs.toFixed(3)}) translate(-490 -860)`);
+    gotas.forEach((c, i) => c.setAttribute('opacity', (X.seg(t, A.grasa + i * 0.04, A.grasa + i * 0.04 + 0.3) * (1 - ui * 0.6) * (1 - uc)).toFixed(2)));
+    cics.forEach((p, i) => X.traza(p, t, A.cicatrices + i * 0.08, 0.5));
+    X.anima($('eFase'), t, { entra: A.grasa, dur: 0.5, sale: A.corazon - 0.6, desde: { x: -30, blur: 10 } });
+    $('tFase').textContent = t >= A.cirrosis ? 'CIRROSIS' : t >= A.cicatrices ? 'CICATRICES' : t >= A.inflama ? 'INFLAMACIÓN' : 'GRASA';
+    $('tFase').style.fontSize = t >= A.inflama && t < A.cirrosis ? '38px' : '46px';
+    $('eFase').querySelector('rect').setAttribute('stroke', t >= A.cirrosis ? '#FFFFFF' : 'var(--peligro)');
+
+    // corazón y electro
+    X.anima($('eCor'), t, { entra: A.corazon, dur: 0.5, sale: A.nervios - 0.4, desde: { y: 20, blur: 10 } });
+    X.anima($('ecg'), t, { entra: A.corazon + 0.2, dur: 0.5, sale: A.nervios - 0.4, desde: { x: 30, blur: 10 } });
+    let d = ''; const irreg = t > A.ritmo;
+    for (let i = 0; i <= 60; i++) { const x = i * 5.3, ph = (x / 80 + t * 1.6) % 1, kk = irreg ? 0.6 + 0.8 * Math.abs(X.ruido(Math.floor(x / 80 + t * 1.6) * 3.1, 4)) : 1;
+      let y = 0; if (ph > 0.4 && ph < 0.45) y = -46 * kk; else if (ph >= 0.45 && ph < 0.5) y = 26 * kk; else if (ph > 0.6 && ph < 0.75) y = -10 * Math.sin((ph - 0.6) / 0.15 * Math.PI);
+      if (irreg) y += 6 * X.ruido(x * 0.2 + t * 8, 2);
+      d += (i ? 'L' : 'M') + (10 + x).toFixed(1) + ' ' + y.toFixed(1); }
+    $('ecgL').setAttribute('d', d); $('ecgL').setAttribute('stroke', irreg ? 'var(--peligro)' : 'var(--ok)');
+
+    // nervios
+    X.anima($('eNer'), t, { entra: A.nervios, dur: 0.5, sale: A.memoria - 0.3, desde: { y: 20, blur: 10 } });
+    const nv = X.seg(t, A.nervios, A.nervios + 1.4);
+    document.querySelectorAll('.nv').forEach((p, i) => {
+      X.traza(p, t, A.nervios - 1.4 + i * 0.05, 0.9);
+      const falla = nv > 0 && X.ruido(t * 9 + i * 3, i) > 0.1 - nv;
+      p.setAttribute('stroke', nv > 0 ? (falla ? '#5A5560' : 'var(--ambar)') : 'var(--ambar)');
+      p.style.opacity = t < A.nervios - 1.4 ? 0 : (nv > 0 ? (falla ? 0.35 : 0.9) : 0.85).toString(); });
+
+    // memoria
+    fotos.forEach((f, i) => { const k = X.anima(f, t, { entra: A.memoria + i * 0.12, dur: 0.5, sale: A.analisis - 0.6, desde: { s: 0.4, blur: 12 } });
+      const des = X.seg(t, A.fallar - 0.3 + i * 0.25, A.fallar + 0.5 + i * 0.25); if (t >= A.memoria) f.style.filter = `grayscale(${des}) blur(${(6 * des).toFixed(1)}px)`; if (des > 0 && t < A.analisis - 0.6) f.style.opacity = (1 - 0.7 * des).toFixed(2); });
+    X.anima($('analisis'), t, { entra: A.analisis - 0.6, dur: 0.6, sale: A.casa - 0.6, desde: { y: 60, r: 10, blur: 12 } });
+
+    // casa
+    X.anima($('eCasa'), t, { entra: A.casa, dur: 0.5, desde: { y: 20, blur: 10 } });
+    const sl = X.seg(t, A.silla, A.silla + 0.8); $('silla').querySelector('ellipse').style.opacity = (0.2 + 0.8 * sl).toFixed(2);
+    $('nota').style.opacity = X.seg(t, A.promesa - 0.2, A.promesa + 0.2).toFixed(2);
+    const ar = X.C.firme(X.seg(t, A.promesa + 0.8, A.promesa + 1.6));
+    $('notaP').setAttribute('transform', `scale(${(1 - 0.55 * ar).toFixed(3)}) rotate(${(30 * ar).toFixed(1)})`);
+    $('notaP').style.filter = ar > 0 ? `brightness(${1 - 0.3 * ar})` : '';
+
+    // cifra y mapa
+    const ci = X.anima($('cifra'), t, { entra: A.alcohol2, dur: 0.6, sale: A.tuya - 0.2, desde: { y: 40, s: 0.9, blur: 14 } });
+    const cu = X.C.out(X.seg(t, A.alcohol2 + 0.4, A.millones + 0.6));
+    $('num').textContent = Math.round(2600000 * cu).toLocaleString('es-ES');
+    const mu = X.seg(t, A.alcohol2 - 0.2, A.millones + 1.2), salv = X.seg(t, A.tuya, A.tuya + 1);
+    mp.forEach(({ c, k }, i) => { const rojo = mu > k; c.setAttribute('fill', salv > 0 && i % 37 === 0 ? 'var(--acento)' : rojo ? 'var(--peligro)' : '#3A3446');
+      c.setAttribute('opacity', rojo ? (0.65 + 0.35 * Math.sin(t * 4 + k * 30)).toFixed(2) : '0.8');
+      c.setAttribute('r', salv > 0 && i % 37 === 0 ? (8 + 8 * salv).toFixed(1) : '8'); });
+
+    // cierre con la marca
+    X.anima($('cierre'), t, { entra: A.programa - 0.2, dur: 0.7, desde: { y: 60, s: 0.92, blur: 16 }, curva: 'firme' });
+    const fin = X.seg(t, A.programa - 0.6, A.programa + 0.4);
+    $('lienzo').style.background = fin > 0 ? `radial-gradient(900px 700px at 50% 38%, ${mezcla('#1E1B25', '#2A2B4A', fin)} 0%, var(--fondo) 75%)` : '';
+    $('mundo-svg').style.opacity = (1 - 0.85 * fin).toFixed(2);
+    X.anima($('copa'), t, { entra: 0, dur: 0.5, sale: A.cerebro - 0.8, desde: { y: 40, blur: 10 } });
+    const lq = X.seg(t, 0, 1.2); $('liq').setAttribute('y', (-120 + 160 * (1 - 0.85) + 40 * X.seg(t, 1.4, A.cuerpo + 0.6)).toFixed(1));
+    flA.dibuja(t, 0.6, A.cerebro + 1.5);
+    $('silueta').setAttribute('stroke', t < A.cerebro ? `rgba(255,${Math.round(120 + 80 * Math.sin(t * 5))},120,.75)` : 'rgba(243,238,230,.55)');
+    subs.dibuja(t);
+  };
+});
+</script></body></html>

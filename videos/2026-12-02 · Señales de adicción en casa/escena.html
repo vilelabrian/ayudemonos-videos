@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Señales de adicción en casa</title>
+<link rel="stylesheet" href="motor/explica.css">
+<script src="voz/timeline.js"></script>
+<script src="motor/explica.js"></script>
+<style>
+  :root { --rojo: #E8322F; --acento: #E8322F; }
+  #lienzo { background: #2A2040; }
+  .esc { position: absolute; inset: 0; width: 1080px; height: 1920px; display: none; }
+  .t { font-family: 'Figtree'; font-weight: 700; }
+  .cinta text { font-family: 'Figtree'; font-weight: 700; fill: #fff; letter-spacing: 1px; }
+  #kara { position: absolute; left: 50px; right: 50px; top: 95px; text-align: center; z-index: 40; font-family: 'Figtree'; font-weight: 700;
+    font-size: 78px; line-height: 1.08; letter-spacing: -1px; }
+  #kara span { color: #B4B2C4; }
+  #kara span.ya { color: #fff; }
+  #kara span.cl.ya { color: #FFD43B; }
+  #kara .placa { display: inline; padding: 6px 18px; border-radius: 22px; background: rgba(27,21,48,.74); box-decoration-break: clone; -webkit-box-decoration-break: clone; line-height: 1.32; }
+  #rotulo { position: absolute; top: 1840px; left: 0; right: 0; text-align: center; font-family: 'Figtree'; font-weight: 700; font-size: 22px; letter-spacing: 4px; color: rgba(255,255,255,.85); z-index: 30; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+</style></head>
+<body><div id="lienzo">
+<svg id="todo" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px"><defs>
+  <linearGradient id="paredS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4B98C"/><stop offset="1" stop-color="#E39268"/></linearGradient>
+  <linearGradient id="atard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9E6B"/><stop offset="1" stop-color="#FFD9A0"/></linearGradient>
+  <linearGradient id="noche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2457"/><stop offset="1" stop-color="#5A4A8C"/></linearGradient>
+  <linearGradient id="malva" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6C4E9E"/><stop offset="1" stop-color="#C66F8E"/></linearGradient>
+  <linearGradient id="verde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E8F8A"/><stop offset="1" stop-color="#7FC8A9"/></linearGradient>
+  <linearGradient id="calido" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB36B"/><stop offset=".6" stop-color="#FFD39A"/><stop offset="1" stop-color="#FFF0D0"/></linearGradient>
+  <linearGradient id="haz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".55"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="sofaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F7FB8"/><stop offset="1" stop-color="#355E91"/></linearGradient>
+  <radialGradient id="lupaG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#BFE9FF" stop-opacity=".15"/></radialGradient>
+</defs>
+
+<!-- E1 + E2 · la sala -->
+<g id="e1" class="esc"><g id="cam1">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#paredS)"/>
+  <rect x="610" y="330" width="380" height="460" rx="10" fill="#fff"/><rect x="628" y="348" width="344" height="424" fill="url(#atard)"/>
+  <circle cx="860" cy="660" r="70" fill="#FFF0B0"/><path d="M800 348 V772 M628 560 H972" stroke="#fff" stroke-width="14"/>
+  <path id="haz1" d="M628 360 L972 360 L620 1500 L-120 1500 Z" fill="url(#haz)"/>
+  <rect x="110" y="380" width="240" height="180" rx="8" fill="#6B4A35"/><rect x="126" y="396" width="208" height="148" fill="#9AD3F0"/><path d="M126 544 L196 466 L252 512 L300 456 L334 494 V544 Z" fill="#3E9C6B"/>
+  <g transform="translate(450 470)"><circle r="70" fill="#E8322F"/><circle r="56" fill="#FFF8EC"/><line id="agujaS" y2="-40" stroke="#222" stroke-width="7" stroke-linecap="round"/><line x2="28" stroke="#222" stroke-width="7" stroke-linecap="round"/></g>
+  <!-- puerta -->
+  <rect x="770" y="840" width="250" height="560" fill="#5A3E2B"/>
+  <g id="puerta1"><rect x="770" y="840" width="250" height="560" fill="#8A5E3C" stroke="#5A3E2B" stroke-width="8"/><circle cx="990" cy="1130" r="12" fill="#FFD43B"/></g>
+  <rect x="-200" y="1400" width="1480" height="720" fill="#B9764E"/><path d="M-200 1400 H1280" stroke="#8A5236" stroke-width="10"/>
+  <g opacity=".25" stroke="#8A5236" stroke-width="4"><path d="M-200 1520 H1280 M-200 1660 H1280 M-200 1820 H1280"/></g>
+  <!-- sofá con familia -->
+  <g transform="translate(330 1260)">
+    <rect x="-290" y="-150" width="580" height="190" rx="50" fill="url(#sofaG)"/><rect x="-330" y="-40" width="660" height="150" rx="40" fill="#4F7FB8"/>
+    <g id="madre1"></g><g id="padre1"></g>
+    <rect x="-330" y="20" width="660" height="110" rx="40" fill="#5C8DC8"/><path d="M-300 130 v40 M300 130 v40" stroke="#2E4A70" stroke-width="22" stroke-linecap="round"/>
+  </g>
+  <g id="joven1"></g>
+  <!-- lupa y 5 círculos -->
+  <g id="circulos"></g>
+  <g id="lupa"><circle r="110" fill="url(#lupaG)" stroke="#2A2040" stroke-width="18"/><path d="M78 78 L170 170" stroke="#2A2040" stroke-width="30" stroke-linecap="round"/></g>
+</g>
+  <g id="tit1" class="cinta" transform="translate(540 1650)"><rect x="-500" y="-110" width="1000" height="220" rx="36" fill="#fff" stroke="#2A2040" stroke-width="8"/>
+    <text y="-22" text-anchor="middle" font-size="66" style="fill:#2A2040">5 SEÑALES DE</text><text y="62" text-anchor="middle" font-size="78" style="fill:#E8322F">ADICCIÓN EN CASA</text></g>
+</g>
+
+<!-- E3 · Señal 1: ánimo -->
+<g id="e3" class="esc"><g id="cam3">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#malva)"/>
+  <g id="nube3" transform="translate(540 560)"><ellipse cx="-90" cy="0" rx="150" ry="100" fill="#4B4466"/><ellipse cx="80" cy="-20" rx="170" ry="120" fill="#5A5278"/><ellipse cx="0" cy="50" rx="230" ry="90" fill="#4B4466"/>
+    <path id="rayo3" d="M10 90 L-50 230 L10 220 L-30 340 L80 180 L20 190 L60 90 Z" fill="#FFD43B"/></g>
+  <g id="cara3" transform="translate(540 1080)">
+    <path d="M-170 220 Q0 140 170 220 L200 420 L-200 420 Z" fill="#3D5A80"/>
+    <circle r="200" fill="#F2B48C"/><path d="M-200 -20 Q-190 -220 0 -225 Q190 -220 200 -20 Q150 -140 0 -150 Q-150 -140 -200 -20 Z" fill="#3A2A22"/>
+    <g id="cejas3"><path id="cejaI" d="M-120 -60 L-40 -60" stroke="#3A2A22" stroke-width="16" stroke-linecap="round"/><path id="cejaD" d="M40 -60 L120 -60" stroke="#3A2A22" stroke-width="16" stroke-linecap="round"/></g>
+    <circle cx="-75" cy="-10" r="16" fill="#2A2040"/><circle cx="75" cy="-10" r="16" fill="#2A2040"/>
+    <path id="boca3" fill="none" stroke="#7A3B2E" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="-120" cy="60" r="26" fill="#F29A8A" opacity=".6"/><circle cx="120" cy="60" r="26" fill="#F29A8A" opacity=".6"/>
+  </g>
+</g>
+  <g id="c1" class="cinta" transform="translate(540 1620)"><rect x="-480" y="-80" width="960" height="160" rx="30" fill="#E8322F" stroke="#2A2040" stroke-width="7"/><text y="-12" text-anchor="middle" font-size="40" style="fill:#FFE9A8">SEÑAL 1</text><text y="46" text-anchor="middle" font-size="60">CAMBIOS DE ÁNIMO</text></g>
+</g>
+
+<!-- E4 · Señal 2: sueño y apetito -->
+<g id="e4" class="esc"><g id="cam4">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#noche)"/>
+  <g id="estrellas4"></g>
+  <rect x="120" y="360" width="340" height="300" rx="10" fill="#fff"/><rect x="136" y="376" width="308" height="268" id="vent4" fill="#1E1A44"/>
+  <circle id="luna4" cx="290" cy="510" r="60" fill="#FFF3C9"/>
+  <g transform="translate(760 520)"><circle r="150" fill="#E8322F"/><circle r="124" fill="#FFF8EC"/><g id="horas4"></g>
+    <line id="h4" y2="-70" stroke="#2A2040" stroke-width="12" stroke-linecap="round"/><line id="m4" y2="-100" stroke="#2A2040" stroke-width="8" stroke-linecap="round"/><circle r="12" fill="#2A2040"/></g>
+  <!-- cama deshecha -->
+  <rect x="-60" y="900" width="720" height="60" rx="14" fill="#7A4E34"/><rect x="-60" y="760" width="60" height="320" fill="#7A4E34"/>
+  <rect x="0" y="820" width="620" height="100" rx="30" fill="#F4F1EA"/>
+  <path d="M60 820 Q200 740 330 810 Q460 760 640 830 L640 930 L60 930 Z" fill="#E8322F"/><path d="M120 860 Q300 830 560 870" stroke="#fff" stroke-width="8" fill="none" opacity=".5"/>
+  <ellipse cx="80" cy="800" rx="90" ry="44" fill="#fff"/>
+  <!-- plato sin tocar -->
+  <rect x="560" y="1240" width="460" height="40" rx="12" fill="#8A5E3C"/><path d="M600 1280 v200 M980 1280 v200" stroke="#6B4A35" stroke-width="20"/>
+  <g id="plato4" transform="translate(790 1210)"><ellipse rx="170" ry="40" fill="#fff" stroke="#D8D2C8" stroke-width="6"/><ellipse cy="-10" rx="100" ry="26" fill="#F2C14E"/><circle cx="-30" cy="-26" r="22" fill="#5BAE5B"/><circle cx="30" cy="-24" r="18" fill="#E8322F"/></g>
+  <g id="vapor4"></g>
+  <text x="790" y="1130" text-anchor="middle" class="t" font-size="44" fill="#fff" id="z4">Z z</text>
+</g>
+  <g id="c2" class="cinta" transform="translate(540 1620)"><rect x="-480" y="-80" width="960" height="160" rx="30" fill="#E8322F" stroke="#2A2040" stroke-width="7"/><text y="-12" text-anchor="middle" font-size="40" style="fill:#FFE9A8">SEÑAL 2</text><text y="46" text-anchor="middle" font-size="60">SUEÑO Y APETITO</text></g>
+</g>
+
+<!-- E5 · Señal 3: deja lo que le gustaba -->
+<g id="e5" class="esc"><g id="cam5">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#verde)"/>
+  <rect x="80" y="760" width="920" height="30" rx="8" fill="#7A4E34"/><rect x="80" y="1160" width="920" height="30" rx="8" fill="#7A4E34"/>
+  <g id="aficiones">
+    <g class="af" transform="translate(250 650)"><circle r="100" fill="#FF8A3D" stroke="#2A2040" stroke-width="6"/><path d="M-100 0 H100 M0 -100 V100 M-70 -70 Q0 0 -70 70 M70 -70 Q0 0 70 70" stroke="#2A2040" stroke-width="6" fill="none"/></g>
+    <g class="af" transform="translate(560 600)"><ellipse cx="0" cy="90" rx="90" ry="70" fill="#C97A3C" stroke="#2A2040" stroke-width="6"/><circle cy="90" r="22" fill="#2A2040"/><rect x="-12" y="-160" width="24" height="200" fill="#6B4A35"/><rect x="-26" y="-190" width="52" height="40" rx="6" fill="#4A3426"/></g>
+    <g class="af" transform="translate(830 660)"><rect x="-90" y="-90" width="180" height="180" rx="10" fill="#4FA6E8" stroke="#2A2040" stroke-width="6"/><path d="M-60 -50 H60 M-60 -10 H60 M-60 30 H30" stroke="#fff" stroke-width="10"/></g>
+    <g class="af" transform="translate(300 1060)"><rect x="-130" y="-70" width="260" height="140" rx="16" fill="#2A2040"/><circle cx="-60" r="34" fill="#4FA6E8"/><circle cx="60" r="34" fill="#E8322F"/></g>
+    <g class="af" transform="translate(760 1050)"><path d="M-110 60 L0 -100 L110 60 Z" fill="#FFD43B" stroke="#2A2040" stroke-width="6"/><rect x="-24" y="60" width="48" height="60" fill="#C99400"/><rect x="-80" y="120" width="160" height="30" rx="8" fill="#6B4A35"/></g>
+  </g>
+  <g id="polvo5"></g>
+</g>
+  <g id="c3" class="cinta" transform="translate(540 1620)"><rect x="-480" y="-80" width="960" height="160" rx="30" fill="#E8322F" stroke="#2A2040" stroke-width="7"/><text y="-12" text-anchor="middle" font-size="40" style="fill:#FFE9A8">SEÑAL 3</text><text y="46" text-anchor="middle" font-size="54">DEJA LO QUE LE GUSTABA</text></g>
+</g>
+
+<!-- E6 · Señal 4: secretos y nuevas amistades -->
+<g id="e6" class="esc"><g id="cam6">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#malva)"/>
+  <rect x="80" y="420" width="460" height="400" rx="10" fill="#fff"/><rect x="96" y="436" width="428" height="368" fill="#2B2457"/>
+  <g id="siluetas6"></g>
+  <rect x="620" y="500" width="320" height="820" fill="#8A5E3C" stroke="#5A3E2B" stroke-width="10"/><circle cx="900" cy="920" r="14" fill="#FFD43B"/>
+  <g id="candado" transform="translate(780 900)"><path d="M-50 0 V-50 A50 50 0 0 1 50 -50 V0" fill="none" stroke="#9AA3B2" stroke-width="20"/><rect x="-80" y="-10" width="160" height="130" rx="18" fill="#FFD43B" stroke="#2A2040" stroke-width="6"/><circle cy="40" r="16" fill="#2A2040"/><rect x="-6" y="44" width="12" height="40" fill="#2A2040"/></g>
+  <rect x="-200" y="1320" width="1480" height="800" fill="#B9764E"/>
+  <g id="cel6" transform="translate(320 1220)"><rect x="-150" y="-30" width="300" height="60" rx="12" fill="#2A2040"/><rect x="-140" y="-24" width="280" height="10" rx="5" fill="#4F4670"/></g>
+  <g id="notif6" transform="translate(320 1110)"><circle r="40" fill="#E8322F"/><text y="16" text-anchor="middle" class="t" font-size="44" fill="#fff">!</text></g>
+</g>
+  <g id="c4" class="cinta" transform="translate(540 1620)"><rect x="-500" y="-80" width="1000" height="160" rx="30" fill="#E8322F" stroke="#2A2040" stroke-width="7"/><text y="-12" text-anchor="middle" font-size="40" style="fill:#FFE9A8">SEÑAL 4</text><text y="46" text-anchor="middle" font-size="50">SECRETOS Y NUEVAS AMISTADES</text></g>
+</g>
+
+<!-- E7 · Señal 5: dinero -->
+<g id="e7" class="esc"><g id="cam7">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#calido)"/>
+  <g id="billetera" transform="translate(320 900)"><rect x="-200" y="-140" width="400" height="280" rx="34" fill="#7A4E34" stroke="#2A2040" stroke-width="8"/><rect x="40" y="-60" width="180" height="120" rx="24" fill="#5A3E2B" stroke="#2A2040" stroke-width="6"/><circle cx="160" r="16" fill="#FFD43B"/>
+    <path d="M-150 -140 Q-40 -220 80 -140" fill="none" stroke="#2A2040" stroke-width="6" stroke-dasharray="14 12"/><text x="-60" y="70" text-anchor="middle" class="t" font-size="40" fill="#FFE9A8">VACÍA</text></g>
+  <g id="hucha7" transform="translate(760 1000)"><ellipse rx="190" ry="150" fill="#FF8FA3" stroke="#2A2040" stroke-width="8"/><circle cx="-150" cy="-20" r="36" fill="#E5566F"/><circle cx="-80" cy="-60" r="14" fill="#2A2040"/><rect x="-40" y="-156" width="90" height="18" rx="8" fill="#9E2A40"/>
+    <path d="M-90 130 v50 M80 130 v50" stroke="#E5566F" stroke-width="40" stroke-linecap="round"/></g>
+  <g id="monedas7"></g>
+  <g id="interroga"><text x="540" y="620" text-anchor="middle" class="t" font-size="200" fill="#E8322F" stroke="#2A2040" stroke-width="6">?</text></g>
+</g>
+  <g id="c5" class="cinta" transform="translate(540 1620)"><rect x="-480" y="-80" width="960" height="160" rx="30" fill="#E8322F" stroke="#2A2040" stroke-width="7"/><text y="-12" text-anchor="middle" font-size="40" style="fill:#FFE9A8">SEÑAL 5</text><text y="46" text-anchor="middle" font-size="54">DINERO SIN EXPLICACIÓN</text></g>
+</g>
+
+<!-- E8 · balanza -->
+<g id="e8" class="esc"><g id="cam8">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#noche)"/>
+  <g transform="translate(540 1000)">
+    <path d="M-30 380 L30 380 L12 0 L-12 0 Z" fill="#DDE2EA"/><rect x="-170" y="380" width="340" height="40" rx="16" fill="#DDE2EA"/>
+    <g id="brazo8"><rect x="-380" y="-12" width="760" height="24" rx="12" fill="#F4F4F4"/><circle r="26" fill="#FFD43B"/>
+      <g id="pl8a"><line x1="-350" y1="0" x2="-350" y2="140" stroke="#DDE2EA" stroke-width="6"/><path d="M-470 140 H-230 Q-250 200 -350 200 Q-450 200 -470 140 Z" fill="#4FA6E8"/><g id="pesos8"></g></g>
+      <g id="pl8b"><line x1="350" y1="0" x2="350" y2="140" stroke="#DDE2EA" stroke-width="6"/><path d="M230 140 H470 Q450 200 350 200 Q250 200 230 140 Z" fill="#9AA3B2"/></g></g>
+  </g>
+</g>
+  <g id="c6" class="cinta" transform="translate(540 1620)"><rect x="-500" y="-80" width="1000" height="160" rx="30" fill="#fff" stroke="#2A2040" stroke-width="7"/><text y="20" text-anchor="middle" font-size="52" style="fill:#2A2040">1 SEÑAL NO CONFIRMA NADA</text></g>
+  <g id="c6b" class="cinta" transform="translate(540 1620)"><rect x="-500" y="-80" width="1000" height="160" rx="30" fill="#E8322F" stroke="#2A2040" stroke-width="7"/><text y="20" text-anchor="middle" font-size="56">VARIAS SEÑALES: ATENCIÓN</text></g>
+</g>
+
+<!-- E9 · hablar y pedir ayuda -->
+<g id="e9" class="esc"><g id="cam9">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#paredS)"/>
+  <path d="M628 360 L972 360 L620 1500 L-120 1500 Z" fill="url(#haz)"/>
+  <rect x="-200" y="1400" width="1480" height="720" fill="#B9764E"/>
+  <g transform="translate(400 1260)"><rect x="-330" y="-150" width="660" height="190" rx="50" fill="url(#sofaG)"/><rect x="-370" y="-40" width="740" height="150" rx="40" fill="#4F7FB8"/>
+    <g id="madre9"></g><g id="joven9"></g>
+    <rect x="-370" y="20" width="740" height="110" rx="40" fill="#5C8DC8"/></g>
+  <g id="globo1" transform="translate(220 640)"><path d="M-150 -90 H150 Q180 -90 180 -60 V50 Q180 80 150 80 H-40 L-90 140 L-80 80 H-150 Q-180 80 -180 50 V-60 Q-180 -90 -150 -90 Z" fill="#fff" stroke="#2A2040" stroke-width="6"/>
+    <path d="M-20 -10 C-20 -50 -80 -50 -80 -10 C-80 20 -20 50 -20 60 C-20 50 40 20 40 -10 C40 -50 -20 -50 -20 -10 Z" fill="#E8322F" transform="translate(20 0)"/></g>
+  <g id="globo2" transform="translate(560 560)"><path d="M-130 -80 H130 Q160 -80 160 -50 V40 Q160 70 130 70 H60 L80 130 L20 70 H-130 Q-160 70 -160 40 V-50 Q-160 -80 -130 -80 Z" fill="#fff" stroke="#2A2040" stroke-width="6"/>
+    <circle cx="-60" r="14" fill="#2A2040"/><circle r="14" fill="#2A2040"/><circle cx="60" r="14" fill="#2A2040"/></g>
+  <g id="pro9"></g>
+</g>
+  <g id="c7" class="cinta" transform="translate(540 1620)"><rect x="-500" y="-80" width="1000" height="160" rx="30" fill="#fff" stroke="#2A2040" stroke-width="7"/><text y="20" text-anchor="middle" font-size="58" style="fill:#2A2040">HABLA SIN JUZGAR</text></g>
+  <g id="c8" class="cinta" transform="translate(540 1620)"><rect x="-500" y="-80" width="1000" height="160" rx="30" fill="#E8322F" stroke="#2A2040" stroke-width="7"/><text y="20" text-anchor="middle" font-size="56">BUSCA AYUDA PROFESIONAL</text></g>
+</g>
+
+<!-- E10 · final -->
+<g id="e10" class="esc"><g id="cam10">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#calido)"/>
+  <g id="rayos10"></g>
+  <circle cx="540" cy="900" r="260" fill="#FFF3C9"/>
+  <g id="familia10"></g>
+</g>
+  <g id="fin10" class="cinta" transform="translate(540 1560)"><rect x="-480" y="-130" width="960" height="260" rx="40" fill="#E8322F" stroke="#2A2040" stroke-width="8"/>
+    <text y="-20" text-anchor="middle" font-size="70">DETECTARLO A TIEMPO</text><text y="72" text-anchor="middle" font-size="76" style="fill:#FFE9A8">CAMBIA TODO</text></g>
+</g>
+</svg>
+<div id="velo" style="position:absolute;inset:0;background:#fff;z-index:35;pointer-events:none;opacity:0"></div>
+<div id="rotulo">CONTENIDO INFORMATIVO · CONSULTA A UN PROFESIONAL</div>
+<div id="kara"></div>
+</div>
+<script>
+X.listo(async () => {
+  const $ = (id) => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+  const e = (w, n) => X.debe(X.en(w, n || 1), w);
+  const A = { adiccion: e('adicción'), senales: e('señales'), uno: e('Uno'), dos: e('Dos'), tres: e('Tres'), cuatro: e('Cuatro'), cinco: e('Cinco'),
+    sola: e('Una sola'), varias: e('varias'), habla: e('habla'), busca: e('busca'), detectar: e('Detectarlo') };
+  const ES = [['e1', 0, A.uno - 0.1], ['e3', A.uno - 0.1, A.dos - 0.1], ['e4', A.dos - 0.1, A.tres - 0.1], ['e5', A.tres - 0.1, A.cuatro - 0.1], ['e6', A.cuatro - 0.1, A.cinco - 0.1],
+    ['e7', A.cinco - 0.1, A.sola - 0.1], ['e8', A.sola - 0.1, A.habla + 0.5], ['e9', A.habla + 0.5, A.detectar - 0.1], ['e10', A.detectar - 0.1, 99]];
+  const cortes = ES.slice(1).map((s) => s[1]);
+  cortes.forEach((t) => X.sonido(t - 0.12, 'swoosh', 0.7));
+  X.sonido(0, 'whoosh', 1); [A.senales, A.varias, A.busca].forEach((t) => X.sonido(t, 'pop', 0.5)); X.sonido(A.detectar, 'feedback', 0.5);
+  [A.uno, A.dos, A.tres, A.cuatro, A.cinco].forEach((t) => X.sonido(t, 'notificacion', 0.45));
+  const r = X.azar(21); const add = (id, html) => $(id).insertAdjacentHTML('beforeend', html);
+
+  // persona genérica de frente (sentada o de pie)
+  const persona = (ropa, piel, pelo, capucha, sentada) => `<g>
+    ${sentada ? '' : `<path d="M-26 150 L-30 300" stroke="#2A3A5C" stroke-width="40" stroke-linecap="round"/><path d="M26 150 L30 300" stroke="#2A3A5C" stroke-width="40" stroke-linecap="round"/>`}
+    <path d="M-70 -10 Q0 -40 70 -10 L64 160 Q0 175 -64 160 Z" fill="${ropa}"/>
+    <g class="bI" transform="translate(-68 0)"><path d="M0 0 L-12 140" stroke="${ropa}" stroke-width="36" stroke-linecap="round"/><circle cx="-12" cy="150" r="18" fill="${piel}"/></g>
+    <g class="bD" transform="translate(68 0)"><path d="M0 0 L12 140" stroke="${ropa}" stroke-width="36" stroke-linecap="round"/><circle cx="12" cy="150" r="18" fill="${piel}"/></g>
+    <g class="cab" transform="translate(0 -100)">${capucha ? `<path d="M-92 40 Q-100 -110 0 -110 Q100 -110 92 40 Z" fill="${ropa}"/>` : ''}
+      <circle r="68" fill="${piel}"/>${capucha ? `<path d="M-80 10 Q-80 -96 0 -96 Q80 -96 80 10 Q60 -60 0 -62 Q-60 -60 -80 10 Z" fill="${ropa}" opacity=".95"/>` : `<path d="M-70 -6 Q-66 -84 0 -86 Q66 -84 70 -6 Q40 -50 0 -52 Q-40 -50 -70 -6 Z" fill="${pelo}"/>`}
+      <circle cx="-24" cy="4" r="8" fill="#2A2040"/><circle cx="24" cy="4" r="8" fill="#2A2040"/><path class="boca" d="M-18 34 Q0 44 18 34" fill="none" stroke="#7A3B2E" stroke-width="6" stroke-linecap="round"/></g></g>`;
+  add('madre1', `<g transform="translate(-130 -150) scale(.95)">${persona('#E8A33D', '#F2B48C', '#5A3324', false, true)}</g>`);
+  add('padre1', `<g transform="translate(130 -160)">${persona('#3E9C6B', '#C98A62', '#2A2020', false, true)}</g>`);
+  add('joven1', `<g transform="translate(900 1100)">${persona('#5A5A6E', '#F2B48C', '#3A2A22', true, false)}</g>`);
+  add('madre9', `<g transform="translate(-140 -150) scale(.95)">${persona('#E8A33D', '#F2B48C', '#5A3324', false, true)}</g>`);
+  add('joven9', `<g transform="translate(150 -150)">${persona('#5A5A6E', '#F2B48C', '#3A2A22', false, true)}</g>`);
+  add('pro9', `<g transform="translate(880 1120)">${persona('#FFFFFF', '#8D5A3B', '#2A2020', false, false)}<rect x="-80" y="20" width="90" height="120" rx="8" fill="#4FA6E8" stroke="#2A2040" stroke-width="5"/><path d="M-60 60 H-10 M-60 90 H-20" stroke="#fff" stroke-width="8"/></g>`);
+  add('familia10', `<g transform="translate(360 1200) scale(.9)">${persona('#E8A33D', '#F2B48C', '#5A3324', false, false)}</g><g transform="translate(540 1180)">${persona('#5A5A6E', '#F2B48C', '#3A2A22', false, false)}</g><g transform="translate(720 1200) scale(.9)">${persona('#3E9C6B', '#C98A62', '#2A2020', false, false)}</g>`);
+  // círculos numerados
+  [[200, 640], [450, 470], [860, 560], [330, 1180], [890, 1100]].forEach(([x, y], i) => add('circulos', `<g class="ci" data-x="${x}" data-y="${y}"><circle cx="${x}" cy="${y}" r="54" fill="#E8322F" stroke="#fff" stroke-width="8"/><text x="${x}" y="${y + 22}" text-anchor="middle" class="t" font-size="60" fill="#fff">${i + 1}</text></g>`));
+  for (let i = 0; i < 50; i++) add('estrellas4', `<circle cx="${(r() * 1080).toFixed(0)}" cy="${(r() * 700).toFixed(0)}" r="${(2 + r() * 3).toFixed(1)}" fill="#fff" class="st"/>`);
+  for (let i = 0; i < 12; i++) add('horas4', `<line x1="0" y1="-112" x2="0" y2="-96" stroke="#2A2040" stroke-width="6" transform="rotate(${i * 30})"/>`);
+  for (let i = 0; i < 40; i++) add('polvo5', `<circle class="pv" data-x="${(80 + r() * 920).toFixed(0)}" data-y="${(400 + r() * 900).toFixed(0)}" data-f="${r().toFixed(3)}" r="${(3 + r() * 5).toFixed(1)}" fill="#fff"/>`);
+  for (let i = 0; i < 4; i++) add('siluetas6', `<g class="sil" transform="translate(${160 + i * 100} 800)"><circle cy="-120" r="34" fill="#15122E"/><path d="M-40 -80 Q0 -100 40 -80 L36 0 H-36 Z" fill="#15122E"/></g>`);
+  for (let i = 0; i < 6; i++) add('monedas7', `<g class="mo" data-i="${i}"><circle r="34" fill="#FFD43B" stroke="#C99400" stroke-width="6"/><text y="12" text-anchor="middle" class="t" font-size="32" fill="#C99400">S/</text></g>`);
+  for (let i = 0; i < 5; i++) add('pesos8', `<rect class="pe" data-i="${i}" x="${-410 + (i % 3) * 60}" y="${92 - Math.floor(i / 3) * 52}" width="56" height="48" rx="8" fill="#E8322F" stroke="#2A2040" stroke-width="4"/>`);
+  for (let i = 0; i < 16; i++) add('rayos10', `<path d="M540 900 L${(540 + 1100 * Math.cos(i / 16 * 6.283)).toFixed(0)} ${(900 + 1100 * Math.sin(i / 16 * 6.283)).toFixed(0)} L${(540 + 1100 * Math.cos((i + .45) / 16 * 6.283)).toFixed(0)} ${(900 + 1100 * Math.sin((i + .45) / 16 * 6.283)).toFixed(0)} Z" fill="#FFB36B" opacity=".22"/>`);
+
+  // envolver grupos con transform para animar sin saltos
+  ['tit1', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c6b', 'c7', 'c8', 'fin10', 'nube3', 'candado', 'billetera', 'hucha7', 'globo1', 'globo2', 'notif6', 'cel6'].forEach((id) => {
+    const el = $(id); if (!el || !el.getAttribute('transform')) return;
+    const w = document.createElementNS(NS, 'g'); w.setAttribute('transform', el.getAttribute('transform')); el.removeAttribute('transform'); el.parentNode.insertBefore(w, el); w.appendChild(el); });
+  ['pro9', 'joven1'].forEach((id) => { const el = $(id); const w = document.createElementNS(NS, 'g'); el.parentNode.insertBefore(w, el); w.appendChild(el); });
+
+  // subtítulos karaoke
+  const P = X.TL.palabras, trozos = []; let cur = [];
+  P.forEach((p, i) => { cur.push(p); const sig = P[i + 1]; if (/[.,;:!?…]$/.test(p.w) || !sig || sig.s - p.e > 0.35 || cur.length >= 5) { trozos.push(cur); cur = []; } });
+  for (let i = trozos.length - 1; i > 0; i--) if (trozos[i].length === 1 && trozos[i - 1].length <= 6 && !/[.!?:]$/.test(trozos[i - 1][trozos[i - 1].length - 1].w)) { trozos[i - 1].push(...trozos[i]); trozos.splice(i, 1); }
+  const CL = new Set(['adicción', 'señales.', 'uno:', 'dos:', 'tres:', 'cuatro:', 'cinco:', 'varias,', 'profesional.']);
+  let ultT = -2; const kara = $('kara');
+  const dibujaKara = (t) => { const i = trozos.findIndex((tr, j) => t >= tr[0].s - 0.05 && t < (trozos[j + 1] ? trozos[j + 1][0].s - 0.05 : tr[tr.length - 1].e + 0.8));
+    if (i !== ultT) { ultT = i; kara.innerHTML = i < 0 ? '' : '<span class="placa">' + trozos[i].map((p) => `<span data-s="${p.s}" class="${CL.has(p.w.toLowerCase()) ? 'cl' : ''}">${p.w.replace(/[,;…]$/, '')}</span>`).join(' ') + '</span>'; }
+    kara.querySelectorAll('span[data-s]').forEach((s) => s.classList.toggle('ya', t >= +s.dataset.s - 0.03)); };
+  const zoom = (el, t, a, b, z0, z1, cx = 540, cy = 960) => { const z = X.lerp(z0, z1, X.C.inOut(X.seg(t, a, b))); el.setAttribute('transform', `translate(${cx} ${cy}) scale(${z.toFixed(4)}) translate(${-cx} ${-cy})`); };
+  const vive = (g, t, k) => { const c = g.querySelector('.cab'); if (c) c.setAttribute('transform', `translate(0 -100) rotate(${(3 * Math.sin(t * 1.8 + k)).toFixed(1)})`); };
+  const cinta = (id, t, a, b) => X.anima($(id), t, { entra: a, dur: 0.3, sale: b, durSale: 0.25, desde: { x: -500, r: -5, blur: 12 }, curva: 'blando' });
+
+  return (t) => {
+    ES.forEach(([id, a, b]) => { $(id).style.display = t >= a && t < b ? 'inline' : 'none'; });
+    const ult = cortes.filter((c) => c <= t + 0.04).pop();
+    $('velo').style.opacity = ult != null && t - ult < 0.2 ? (0.55 * (1 - (t - ult) / 0.2)).toFixed(2) : '0';
+
+    // E1 · sala
+    zoom($('cam1'), t, 0, A.uno, 1.12, 1.0, 540, 1100);
+    $('agujaS').setAttribute('transform', `rotate(${(t * 30).toFixed(0)})`);
+    $('haz1').setAttribute('opacity', (0.7 + 0.3 * Math.sin(t * 1.4)).toFixed(2));
+    const ab = X.C.out(X.seg(t, 0.1, 0.9)); $('puerta1').setAttribute('transform', `translate(770 0) scale(${(1 - 0.75 * ab).toFixed(3)} 1) translate(-770 0)`);
+    X.anima($('joven1'), t, { entra: 0.2, dur: 0.7, desde: { x: 160, blur: 10 }, curva: 'firme' });
+    document.querySelectorAll('#madre1 > g, #padre1 > g, #joven1 > g').forEach((g, k) => vive(g, t, k));
+    X.anima($('tit1'), t, { entra: 0, dur: 0.5, sale: A.adiccion + 0.6, durSale: 0.3, desde: { s: 0.5, blur: 14 }, curva: 'blando' });
+    const lu = X.seg(t, A.adiccion, A.uno - 0.1), lx = X.lerp(150, 900, lu), ly = 820 + 260 * Math.sin(lu * 6);
+    $('lupa').setAttribute('transform', `translate(${lx.toFixed(0)} ${ly.toFixed(0)})`); $('lupa').style.opacity = t > A.adiccion - 0.2 ? '1' : '0';
+    document.querySelectorAll('.ci').forEach((c, i) => X.anima(c, t, { entra: A.senales - 0.6 + i * 0.16, dur: 0.35, desde: { s: 0.2 }, curva: 'blando' }));
+
+    // E3 · ánimo
+    const en = X.C.firme(X.seg(t, A.uno + 0.5, A.uno + 1.3));
+    $('boca3').setAttribute('d', `M-70 ${90 + 10 * en} Q0 ${(130 - 90 * en).toFixed(1)} 70 ${90 + 10 * en}`);
+    $('cejaI').setAttribute('d', `M-120 ${(-60 - 20 * en).toFixed(1)} L-40 ${(-60 + 10 * en).toFixed(1)}`); $('cejaD').setAttribute('d', `M40 ${(-60 + 10 * en).toFixed(1)} L120 ${(-60 - 20 * en).toFixed(1)}`);
+    $('cara3').setAttribute('transform', `translate(${(540 + 6 * en * Math.sin(t * 30)).toFixed(1)} 1080)`);
+    X.anima($('nube3'), t, { entra: A.uno + 0.4, dur: 0.5, desde: { y: -80, blur: 12 }, curva: 'blando' });
+    $('rayo3').style.opacity = Math.sin(t * 10) > 0.3 ? '1' : '0.2';
+    cinta('c1', t, A.uno, 99);
+
+    // E4 · sueño
+    $('h4').setAttribute('transform', `rotate(${(t * 220).toFixed(0)})`); $('m4').setAttribute('transform', `rotate(${(t * 1400).toFixed(0)})`);
+    const dia = (Math.sin(t * 2.4) + 1) / 2; $('vent4').setAttribute('fill', dia > 0.5 ? '#8FD3F5' : '#1E1A44'); $('luna4').setAttribute('fill', dia > 0.5 ? '#FFD43B' : '#FFF3C9');
+    $('z4').setAttribute('opacity', (0.4 + 0.6 * Math.abs(Math.sin(t * 2))).toFixed(2)); $('z4').setAttribute('y', (1130 - 30 * ((t * 0.8) % 1)).toFixed(0));
+    cinta('c2', t, A.dos, 99);
+
+    // E5 · aficiones que se apagan
+    const ap = X.seg(t, A.tres + 0.6, A.cuatro - 0.4);
+    document.querySelectorAll('.af').forEach((g, i) => { const k = X.limita(ap * 1.6 - i * 0.15); g.style.filter = `grayscale(${k.toFixed(2)}) brightness(${(1 - 0.35 * k).toFixed(2)})`; g.style.opacity = (1 - 0.35 * k).toFixed(2); });
+    document.querySelectorAll('.pv').forEach((p) => { const f = +p.dataset.f, y = +p.dataset.y + 40 * Math.sin(t * 0.8 + f * 10);
+      p.setAttribute('cx', (+p.dataset.x + 20 * Math.sin(t * 0.6 + f * 7)).toFixed(0)); p.setAttribute('cy', y.toFixed(0)); p.setAttribute('opacity', (0.5 * ap).toFixed(2)); });
+    cinta('c3', t, A.tres, 99);
+
+    // E6 · secretos
+    X.anima($('candado'), t, { entra: A.cuatro + 0.5, dur: 0.4, desde: { y: -120, blur: 10 }, curva: 'blando' });
+    X.anima($('cel6'), t, { entra: A.cuatro + 0.2, dur: 0.4, desde: { y: 60, r: 30 }, curva: 'blando' });
+    X.anima($('notif6'), t, { entra: A.cuatro + 0.7, dur: 0.3, desde: { s: 0.2 }, curva: 'blando' });
+    document.querySelectorAll('.sil').forEach((g, i) => X.anima(g, t, { entra: A.cuatro + 0.9 + i * 0.2, dur: 0.35, desde: { x: -60, blur: 10 } }));
+    cinta('c4', t, A.cuatro, 99);
+
+    // E7 · dinero
+    X.anima($('billetera'), t, { entra: A.cinco, dur: 0.45, desde: { y: 80, blur: 10 }, curva: 'blando' });
+    X.anima($('hucha7'), t, { entra: A.cinco + 0.3, dur: 0.45, desde: { y: 80, blur: 10 }, curva: 'blando' });
+    document.querySelectorAll('.mo').forEach((m) => { const i = +m.dataset.i, tt = t - A.cinco - 0.6 - i * 0.2, u = X.limita(tt / 0.8);
+      m.setAttribute('transform', `translate(${(760 + 30 * Math.sin(i * 2) + 120 * u * Math.cos(i)).toFixed(0)} ${(820 - 260 * u).toFixed(0)}) scale(${(tt < 0 ? 1 : 1 - u).toFixed(2)})`); m.setAttribute('opacity', (tt < 0 ? 1 : 1 - u).toFixed(2)); });
+    X.anima($('interroga'), t, { entra: A.cinco + 1.2, dur: 0.4, desde: { s: 0.3, r: -20 }, curva: 'blando' });
+    cinta('c5', t, A.cinco, 99);
+
+    // E8 · balanza
+    const nP = t < A.varias ? 1 : Math.min(5, 1 + Math.floor((t - A.varias) / 0.18));
+    document.querySelectorAll('.pe').forEach((p) => p.setAttribute('opacity', +p.dataset.i < nP ? '1' : '0'));
+    const ang = X.C.natural(X.seg(t, A.varias, A.varias + 0.6)) * -14; $('brazo8').setAttribute('transform', `rotate(${(ang + 0.8 * Math.sin(t * 2)).toFixed(2)})`);
+    const angT = ang + 0.8 * Math.sin(t * 2); $('pl8a').setAttribute('transform', `rotate(${(-angT).toFixed(2)} -350 0)`);
+    $('pl8b').setAttribute('transform', `rotate(${(-angT).toFixed(2)} 350 0)`);
+    cinta('c6', t, A.sola, A.varias - 0.2); cinta('c6b', t, A.varias, 99);
+
+    // E9 · hablar y pedir ayuda
+    document.querySelectorAll('#madre9 > g, #joven9 > g, #pro9 > g').forEach((g, k) => vive(g, t, k));
+    X.anima($('globo1'), t, { entra: A.habla + 0.6, dur: 0.4, desde: { s: 0.3 }, curva: 'blando' });
+    X.anima($('globo2'), t, { entra: A.habla + 0.9, dur: 0.4, desde: { s: 0.3 }, curva: 'blando' });
+    X.anima($('pro9'), t, { entra: A.busca - 0.1, dur: 0.55, desde: { x: 220, blur: 12 }, curva: 'firme' });
+    cinta('c7', t, A.habla + 0.5, A.busca - 0.15); cinta('c8', t, A.busca, 99);
+
+    // E10 · final
+    $('rayos10').setAttribute('transform', `rotate(${(t * 8).toFixed(1)} 540 900)`);
+    zoom($('cam10'), t, A.detectar - 0.1, X.dur, 1.1, 1.0, 540, 1000);
+    X.anima($('fin10'), t, { entra: A.detectar, dur: 0.5, desde: { s: 0.5, blur: 14 }, curva: 'blando' });
+    document.querySelectorAll('#familia10 > g').forEach((g, k) => vive(g.firstElementChild || g, t, k));
+
+    dibujaKara(t);
+  };
+});
+</script></body></html>

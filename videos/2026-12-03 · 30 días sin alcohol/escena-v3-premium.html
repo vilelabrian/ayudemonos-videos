@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>30 días sin alcohol</title>
+<link rel="stylesheet" href="motor/explica.css">
+<script src="voz/timeline.js"></script>
+<script src="motor/explica.js"></script>
+<style>
+  :root { --rojo: #E8322F; --acento: #E8322F; }
+  #lienzo { background: #241C3A; }
+  .esc { display: none; }
+  .tx { font-family: 'Figtree'; font-weight: 700; }
+  .cinta text { font-family: 'Figtree'; font-weight: 700; fill: #fff; }
+  /* subtítulos en zona visible (centro-baja), caja blanca con rebote */
+  #subs { position: absolute; left: 60px; right: 60px; top: 1215px; text-align: center; z-index: 40; }
+  #subs .caja { display: inline-block; padding: 14px 30px 18px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 14px 40px rgba(0,0,0,.35), 0 4px 0 rgba(0,0,0,.12);
+    font-family: 'Figtree'; font-weight: 700; font-size: 66px; line-height: 1.12; letter-spacing: -.5px; color: #1E1830; max-width: 940px; }
+  #subs span { display: inline-block; color: #C9C5D6; margin: 0 11px; }
+  #subs span.ya { color: #1E1830; }
+  #subs span.cl.ya { color: #E8322F; }
+  #marca { position: absolute; top: 1884px; left: 0; right: 0; text-align: center; font-family: 'Figtree'; font-weight: 700; font-size: 19px; letter-spacing: 5px; color: rgba(255,255,255,.55); z-index: 30; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+  #rotulo { position: absolute; top: 1848px; left: 0; right: 0; text-align: center; font-family: 'Figtree'; font-weight: 700; font-size: 21px; letter-spacing: 4px; color: rgba(255,255,255,.85); z-index: 30; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+  .ficha { font-family: 'Figtree'; font-weight: 700; }
+</style></head>
+<body><div id="lienzo">
+<svg id="todo" viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px"><defs>
+  <filter id="sombra" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="10" dy="16" stdDeviation="12" flood-color="#000" flood-opacity=".28"/></filter>
+  <filter id="sombraS" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="5" dy="8" stdDeviation="6" flood-color="#000" flood-opacity=".25"/></filter>
+  <filter id="difu" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="brillo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <linearGradient id="gNoche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2A5E"/><stop offset="1" stop-color="#4E3F7E"/></linearGradient>
+  <linearGradient id="gPared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3D2B4"/><stop offset="1" stop-color="#E6B28E"/></linearGradient>
+  <linearGradient id="gPared2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE3EE"/><stop offset="1" stop-color="#A9C8DA"/></linearGradient>
+  <linearGradient id="gEsc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1E4A"/><stop offset="1" stop-color="#4A2A5E"/></linearGradient>
+  <linearGradient id="gHosp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDEFF0"/><stop offset="1" stop-color="#B8DADC"/></linearGradient>
+  <linearGradient id="gOscuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2340"/><stop offset="1" stop-color="#33406A"/></linearGradient>
+  <linearGradient id="gCalido" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC48A"/><stop offset="1" stop-color="#FFE7C4"/></linearGradient>
+  <linearGradient id="gMadera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98A55"/><stop offset="1" stop-color="#A86B3E"/></linearGradient>
+  <linearGradient id="gLuzVent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".35"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gFoco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4C8" stop-opacity=".55"/><stop offset="1" stop-color="#FFF4C8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gFrasco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F28C28"/><stop offset=".5" stop-color="#FFB35A"/><stop offset="1" stop-color="#D2701C"/></linearGradient>
+</defs>
+<defs>
+  <pattern id="papelP" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#000" opacity="0"/><path d="M0 30 H60 M30 0 V60" stroke="#fff" stroke-width="2" opacity=".06"/><circle cx="30" cy="30" r="5" fill="#fff" opacity=".07"/></pattern>
+  <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff5cf" stop-opacity=".9"/><stop offset=".35" stop-color="#ffe3a0" stop-opacity=".4"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lampHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".7"/><stop offset=".5" stop-color="#ff9e52" stop-opacity=".2"/><stop offset="1" stop-color="#ff9e52" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx=".5" cy=".46" r=".78"><stop offset=".58" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#05030f" stop-opacity=".55"/></radialGradient>
+  <linearGradient id="grade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a6cff" stop-opacity=".09"/><stop offset="1" stop-color="#ff7a5a" stop-opacity=".11"/></linearGradient>
+  <linearGradient id="cieloN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141339"/><stop offset=".55" stop-color="#2f2770"/><stop offset="1" stop-color="#6b4794"/></linearGradient>
+  <linearGradient id="cieloD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f2"/><stop offset=".7" stop-color="#d8efff"/><stop offset="1" stop-color="#fff1d0"/></linearGradient>
+  <linearGradient id="plantaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb37a"/><stop offset="1" stop-color="#2c6e4f"/></linearGradient>
+  <filter id="bl3"><feGaussianBlur stdDeviation="3"/></filter><filter id="bl20"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<g id="mundo"></g>
+<g id="polvoG"></g>
+<rect width="1080" height="1920" fill="url(#grade)" pointer-events="none"/><rect width="1080" height="1920" fill="url(#vig)" pointer-events="none"/>
+<!-- cintas y fichas fuera del mundo (siempre nítidas) -->
+<g id="hud"></g>
+</svg>
+<div id="velo" style="position:absolute;inset:0;background:#fff;z-index:35;pointer-events:none;opacity:0"></div>
+<canvas id="grano" width="540" height="960" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:.10;mix-blend-mode:overlay;pointer-events:none;z-index:20"></canvas>
+<div id="rotulo">CONTENIDO INFORMATIVO · CONSULTA A UN PROFESIONAL</div>
+<div id="marca">PROGRAMA TERAPÉUTICO AYUDÉMONOS</div>
+<div id="subs"><div class="caja" id="caja"></div></div>
+</div>
+<script>
+X.listo(async () => {
+  const $ = (id) => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+  const e = (w, n) => X.debe(X.en(w, n || 1), w);
+  const A = { dia1: e('Día uno'), sino: e('Si no'), antojo: e('antojo'), dia2: e('Día dos'), corazon: e('corazón'), presion: e('presión'), dormir: e('dormir'), graves: e('casos graves'), convul: e('convulsiones'),
+    dia5: e('Día cinco'), ganas: e('ganas'), semana: e('semana'), grasa: e('grasa'), quince: e('quince'), recuperarse: e('recuperarse'), veinte: e('veinte'), regenerarse: e('regenerarse'),
+    treinta: e('a los treinta'), seis: e('seis'), insulina: e('insulina'), veintiseis: e('veintiséis'), cuesta: e('Si te cuesta'), busca: e('busca') };
+  const ES = [['e1', 0, A.dia1 - 0.1], ['e2', A.dia1 - 0.1, A.dia2 - 0.1], ['e3', A.dia2 - 0.1, A.dia5 - 0.1], ['e4', A.dia5 - 0.1, A.semana - 0.2], ['e5', A.semana - 0.2, A.treinta - 0.1], ['e6', A.treinta - 0.1, A.cuesta - 0.1], ['e7', A.cuesta - 0.1, 99]];
+  const cortes = ES.slice(1).map((s) => s[1]);
+  cortes.forEach((t) => X.sonido(t - 0.12, 'swoosh', 0.7));
+  X.sonido(0, 'whoosh', 1);
+  [A.dia1, A.dia2, A.dia5, A.semana, A.quince, A.veinte, A.treinta].forEach((t) => X.sonido(t, 'pop', 0.55));
+  [A.convul].forEach((t) => X.sonido(t, 'notificacion', 0.5)); X.sonido(A.treinta + 0.3, 'feedback', 0.5);
+  const r = X.azar(33);
+  const mundo = $('mundo'), hud = $('hud');
+  const capa = (id, html, enHud) => { (enHud ? hud : mundo).insertAdjacentHTML('beforeend', `<g id="${id}" class="esc">${html}</g>`); return $(id); };
+  let gid = 0;
+
+  // ---------- PERSONAJE con expresiones, gestos, sombra y volumen ----------
+  const sombraSuelo = (w = 230) => `<ellipse cx="0" cy="6" rx="${w}" ry="34" fill="#000" opacity=".22" filter="url(#difu)"/>`;
+  const grad = (c1, c2) => { const id = 'g' + (++gid); return { id, def: `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>` }; };
+  const pj = ({ ropa = '#2F9C9A', ropaO = '#237A78', piel = '#F2B48C', pielO = '#DA9A72', pelo = '#5A3A26', pant = '#2E3550', pelolargo = false, bata = false, traje = false, sentado = false }) => {
+    const gR = grad(ropa, ropaO), gP = grad(piel, pielO);
+    const brazo = (lado) => `<g class="br${lado}" transform="translate(${lado === 'I' ? -96 : 96} -585)">
+        <path d="M0 0 L0 150" stroke="${lado === 'I' ? ropa : ropaO}" stroke-width="58" stroke-linecap="round"/>
+        <g class="an${lado}" transform="translate(0 150)"><path d="M0 0 L0 135" stroke="${lado === 'I' ? ropa : ropaO}" stroke-width="52" stroke-linecap="round"/><circle cy="150" r="30" fill="url(#${gP.id})"/></g></g>`;
+    return `<g class="pj"><defs>${gR.def}${gP.def}</defs>${sombraSuelo()}
+      <g class="cuerpo" filter="url(#sombra)">
+      ${sentado ? `<ellipse cx="-56" cy="-282" rx="62" ry="52" fill="${pant}"/><ellipse cx="56" cy="-282" rx="62" ry="52" fill="${pant}"/>
+        <path d="M-58 -250 L-62 -30" stroke="${pant}" stroke-width="62" stroke-linecap="round"/><path d="M58 -250 L62 -30" stroke="${pant}" stroke-width="62" stroke-linecap="round"/>
+        <ellipse cx="-64" cy="-8" rx="54" ry="24" fill="#F4F4F4"/><ellipse cx="64" cy="-8" rx="54" ry="24" fill="#F4F4F4"/>`
+      : `<path class="pI" d="M-50 -320 L-55 -30" stroke="${pant}" stroke-width="70" stroke-linecap="round"/><path class="pD" d="M50 -320 L55 -30" stroke="${pant}" stroke-width="70" stroke-linecap="round"/>
+        <ellipse cx="-60" cy="-8" rx="58" ry="26" fill="#F4F4F4"/><ellipse cx="60" cy="-8" rx="58" ry="26" fill="#F4F4F4"/>`}
+      ${brazo('I')}
+      <path d="M-120 -560 Q-125 -630 0 -640 Q125 -630 120 -560 L110 -290 Q0 -265 -110 -290 Z" fill="url(#${gR.id})"/><path d="M-80 -520 Q-62 -440 -86 -360 M82 -500 Q66 -420 88 -350 M-18 -320 Q0 -302 18 -320" stroke="#000" stroke-width="6" fill="none" opacity=".12"/><path d="M114 -590 Q132 -480 112 -300" stroke="#fff" stroke-width="6" fill="none" opacity=".18"/>
+      ${bata ? `<path d="M-30 -630 L0 -540 L30 -630" fill="#8FD3F5"/><path d="M0 -540 V-290" stroke="#D7DEE6" stroke-width="5"/><rect x="30" y="-500" width="54" height="64" rx="8" fill="#E6ECF2"/><path d="M42 -490 h30" stroke="#4FA6E8" stroke-width="6"/>` : ''}
+      ${traje ? `<path d="M-30 -632 L0 -560 L30 -632 Z" fill="#fff"/><path d="M-8 -600 L0 -470 L8 -600 Z" fill="#B5302F"/>` : ''}
+      ${!bata && !traje ? `<path d="M-50 -630 Q0 -590 50 -630" stroke="${ropaO}" stroke-width="10" fill="none"/><path d="M-26 -610 V-540 M26 -610 V-540" stroke="#F4F4F4" stroke-width="7" stroke-linecap="round"/><path d="M-70 -420 H70 L60 -340 H-60 Z" fill="${ropaO}" opacity=".55"/>` : ''}
+      ${brazo('D')}
+      <rect x="-26" y="-690" width="52" height="70" fill="url(#${gP.id})"/>
+      <g class="cab" transform="translate(0 -810)">
+        ${pelolargo ? `<path d="M-150 -40 Q-170 160 -110 210 L110 210 Q170 160 150 -40 Z" fill="${pelo}"/>` : ''}
+        <circle r="150" fill="url(#${gP.id})"/>
+        <path d="M-150 -20 Q-150 -165 0 -168 Q150 -165 150 -20 Q120 -100 40 -108 Q60 -70 10 -76 Q-60 -116 -150 -20 Z" fill="${pelo}"/>
+        <ellipse cx="-44" cy="-120" rx="40" ry="16" fill="#fff" opacity=".18"/><path d="M-110 -130 Q-60 -168 10 -160 M30 -160 Q90 -152 126 -112 M-138 -60 Q-120 -110 -86 -124" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".14"/><path d="M-40 -96 Q-30 -66 -48 -50 M60 -100 Q74 -76 62 -56" stroke="#000" stroke-width="6" fill="none" stroke-linecap="round" opacity=".18"/><path d="M142 -66 Q160 0 134 86" stroke="#fff0c8" stroke-width="9" fill="none" opacity=".42" stroke-linecap="round"/>
+        <circle cx="-150" cy="10" r="24" fill="url(#${gP.id})"/><circle cx="150" cy="10" r="24" fill="url(#${gP.id})"/>
+        <path class="ojeras" d="M-92 50 Q-52 70 -14 50 M14 50 Q52 70 92 50" stroke="#a86a5e" stroke-width="6" fill="none" opacity="0"/><g class="ojos"><ellipse cx="-52" cy="10" rx="26" ry="32" fill="#fff"/><ellipse cx="52" cy="10" rx="26" ry="32" fill="#fff"/>
+          <circle class="puI" cx="-50" cy="14" r="16" fill="#2A2040"/><circle class="puD" cx="54" cy="14" r="16" fill="#2A2040"/>
+          <circle cx="-44" cy="6" r="5" fill="#fff"/><circle cx="60" cy="6" r="5" fill="#fff"/>
+          <rect class="pa" x="-90" y="-26" width="180" height="0" fill="url(#${gP.id})"/></g>
+        <path class="ceI" d="M-84 -40 L-22 -40" stroke="${pelo}" stroke-width="12" stroke-linecap="round"/><path class="ceD" d="M22 -40 L84 -40" stroke="${pelo}" stroke-width="12" stroke-linecap="round"/>
+        <path class="boca" d="M-26 78 Q0 92 26 78" fill="#8A2E2E" stroke="#7A2A2A" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="-94" cy="60" r="20" fill="#F29A8A" opacity=".45"/><circle cx="94" cy="60" r="20" fill="#F29A8A" opacity=".45"/>
+        <path class="sudor" d="M110 -70 Q100 -40 110 -30 Q122 -40 110 -70 Z" fill="#7FD3F5" opacity="0"/>
+      </g></g></g>`; };
+  // expresiones
+  const EXP = { neutral: { ce: 0, arco: 0, boca: 'M-26 78 Q0 92 26 78', pu: [0, 0], sud: 0, ojoY: 1 },
+    alegre: { ce: 0, arco: 1, boca: 'M-40 66 Q0 116 40 66 Z', pu: [0, 0], sud: 0, ojoY: 1 },
+    preocupado: { ce: 16, arco: 0, boca: 'M-30 92 Q0 74 30 92', pu: [0, -4], sud: 1, ojoY: 1.1 },
+    triste: { ce: 22, arco: 0, boca: 'M-30 96 Q0 70 30 96', pu: [0, 8], sud: 0, ojoY: 0.9 },
+    cansado: { ce: 8, arco: 0, boca: 'M-24 88 H24', pu: [0, 6], sud: 0, ojoY: 0.45 },
+    asustado: { ce: 24, arco: 0, boca: 'M-18 80 Q0 50 18 80 Q0 110 -18 80 Z', pu: [0, 0], sud: 1, ojoY: 1.2 },
+    aliviado: { ce: 0, arco: 1, boca: 'M-32 74 Q0 104 32 74', pu: [0, 0], sud: 0, ojoY: 0.8 },
+    dormido: { ce: 0, arco: 0, boca: 'M-16 84 Q0 92 16 84', pu: [0, 0], sud: 0, ojoY: 0 } };
+  const expr = (g, n, t, k = 0) => { const E = EXP[n], c = g.querySelector('.cab'); if (!c) return;
+    if (E.arco) { c.querySelector('.ceI').setAttribute('d', 'M-84 -40 Q-53 -62 -22 -44'); c.querySelector('.ceD').setAttribute('d', 'M22 -44 Q53 -62 84 -40'); }
+    else { c.querySelector('.ceI').setAttribute('d', `M-84 ${(-40 + E.ce * 0.25).toFixed(1)} L-22 ${(-40 - E.ce).toFixed(1)}`); c.querySelector('.ceD').setAttribute('d', `M22 ${(-40 - E.ce).toFixed(1)} L84 ${(-40 + E.ce * 0.25).toFixed(1)}`); }
+    c.querySelector('.boca').setAttribute('d', E.boca);
+    const mira = 6 * Math.sin(t * 0.7 + k);
+    c.querySelector('.puI').setAttribute('transform', `translate(${(E.pu[0] + mira).toFixed(1)} ${E.pu[1]})`); c.querySelector('.puD').setAttribute('transform', `translate(${(E.pu[0] + mira).toFixed(1)} ${E.pu[1]})`);
+    const parp = ((t + k * 1.3) % 3.4) < 0.12 ? 0 : E.ojoY; c.querySelector('.pa').setAttribute('height', (68 * (1 - X.limita(parp))).toFixed(1));
+    c.querySelector('.ojeras').setAttribute('opacity', ['cansado', 'preocupado', 'asustado', 'triste'].includes(n) ? '0.5' : '0');
+    const sd = c.querySelector('.sudor'); sd.setAttribute('opacity', E.sud ? '0.95' : '0'); sd.setAttribute('transform', `translate(0 ${(E.sud ? 30 * ((t * 0.8 + k) % 1) : 0).toFixed(1)})`);
+    c.setAttribute('transform', `translate(0 ${(-810 + 4 * Math.sin(t * 2 + k)).toFixed(1)}) rotate(${(3 * Math.sin(t * 1.3 + k) + (n === 'triste' ? 6 : 0)).toFixed(2)})`); };
+  // gestos: ángulos [hombro, codo] por brazo
+  const GES = { reposo: [[6, 4], [-6, -4]], cabeza: [[6, 4], [168, 34]], cruzados: [[-40, -95], [40, 95]], señala: [[6, 4], [-100, -10]], hablar: [[-30, -60], [30, 60]],
+    micro: [[6, 4], [-60, -110]], frasco: [[-20, -70], [-6, -4]], pecho: [[-35, -100], [-6, -4]], saluda: [[6, 4], [-160, 30]], manos: [[-25, -70], [25, 70]], juntas: [[-28, -52], [28, 52]], empuja: [[6, 4], [-80, -6]], celebra: [[150, 30], [-150, -30]], jarras: [[-30, 120], [30, -120]], pensativo: [[-30, -60], [-40, -150]] };
+  const ges = (g, n, t, k = 0, mez = 1, prev = 'reposo') => { const a = GES[prev], b = GES[n], w = 6 * Math.sin(t * 2.4 + k);
+    ['I', 'D'].forEach((L, i) => { const br = g.querySelector('.br' + L), an = br.querySelector('.an' + L);
+      const h = X.lerp(a[i][0], b[i][0], mez) + (n === 'hablar' || n === 'manos' ? w * (i ? -1 : 1) : w * 0.3), c = X.lerp(a[i][1], b[i][1], mez) + (n === 'hablar' ? w : 0);
+      br.setAttribute('transform', `translate(${L === 'I' ? -96 : 96} -585) rotate(${h.toFixed(1)})`); an.setAttribute('transform', `translate(0 150) rotate(${c.toFixed(1)})`); }); };
+  const respira = (g, t, k = 0) => { const c = g.querySelector('.cuerpo'); c.setAttribute('transform', `translate(0 ${(3 * Math.sin(t * 1.6 + k)).toFixed(1)}) scale(1 ${(1 + 0.008 * Math.sin(t * 1.6 + k)).toFixed(4)})`); };
+  const pon = (padre, html, x, y, s = 1) => { const g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `translate(${x} ${y}) scale(${s})`); g.innerHTML = html; padre.appendChild(g); return g; };
+
+  // ---------- objetos con sombra ----------
+  const frasco = (txt = 'Rx', s = 1) => `<g filter="url(#sombraS)" transform="scale(${s})"><rect x="-60" y="-150" width="120" height="150" rx="16" fill="url(#gFrasco)" opacity=".95"/><rect x="-68" y="-196" width="136" height="54" rx="12" fill="#F4F4F4"/>
+    <rect x="-48" y="-118" width="96" height="70" rx="6" fill="#FFF8EC"/><text y="-74" text-anchor="middle" class="tx" font-size="${txt.length > 4 ? 18 : 34}" fill="#2A2040">${txt}</text></g>`;
+  const pastilla = () => `<g filter="url(#sombraS)"><rect x="-44" y="-20" width="88" height="40" rx="20" fill="#fff"/><path d="M0 -20 H24 A20 20 0 0 1 24 20 H0 Z" fill="#8FD3F5"/></g>`;
+  const cinta = (id, l1, l2, col = '#E8322F', y = 1660) => { hud.insertAdjacentHTML('beforeend', `<g transform="translate(540 ${y})"><g id="${id}" class="cinta" style="opacity:0">
+    <rect x="-490" y="${l2 ? -92 : -70}" width="980" height="${l2 ? 184 : 140}" rx="32" fill="${col}" stroke="#1E1830" stroke-width="7" filter="url(#sombra)"/>
+    ${l2 ? `<text y="-16" text-anchor="middle" font-size="40" style="fill:#FFE9A8">${l1}</text><text y="50" text-anchor="middle" font-size="58">${l2}</text>` : `<text y="18" text-anchor="middle" font-size="${l1.length > 26 ? 44 : 56}">${l1}</text>`}</g></g>`); };
+  const ficha = (id, nombre, desc, fuente) => { hud.insertAdjacentHTML('beforeend', `<g transform="translate(540 330)"><g id="${id}" class="ficha" style="opacity:0" filter="url(#sombra)">
+    <rect x="-480" y="-120" width="960" height="240" rx="28" fill="#FFFFFF"/><rect x="-480" y="-120" width="200" height="240" rx="28" fill="#E8322F"/><rect x="-310" y="-120" width="30" height="240" fill="#E8322F"/>
+    <text x="-380" y="-26" text-anchor="middle" font-size="34" fill="#fff" class="tx">CASO</text><text x="-380" y="22" text-anchor="middle" font-size="34" fill="#fff" class="tx">REAL</text>
+    <circle cx="-380" cy="68" r="12" fill="#fff"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle>
+    <text x="-250" y="-30" font-size="62" fill="#1E1830" class="tx">${nombre}</text><text x="-250" y="28" font-size="31" fill="#4A4560" class="tx">${desc}</text>
+    <text x="-250" y="84" font-size="24" fill="#8A85A0" class="tx">Fuente: ${fuente}</text></g></g>`); };
+
+  const hab = ({ noche = false, ventana = true, vx = 600, lampara = true, lx = 900, planta = true, px = 120, cuadros = true, alfombra = true, clinica = false }) => {
+    let h = `<rect x="-200" y="-200" width="1480" height="1700" fill="url(#papelP)"/><rect x="-200" y="1440" width="1480" height="60" fill="#000" opacity=".18"/><rect x="-200" y="1440" width="1480" height="7" fill="#fff" opacity=".12"/>`;
+    if (ventana) { const cx = vx, cy = 330; h += `<g filter="url(#sombra)"><rect x="${cx}" y="${cy}" width="420" height="540" rx="14" fill="${noche ? '#2a2360' : '#f4efe6'}"/></g><rect x="${cx + 22}" y="${cy + 22}" width="376" height="496" fill="url(#${noche ? 'cieloN' : 'cieloD'})"/>`;
+      if (noche) { for (let i = 0; i < 26; i++) h += `<circle cx="${(cx + 30 + r() * 360).toFixed(0)}" cy="${(cy + 30 + r() * 300).toFixed(0)}" r="${(1 + r() * 2.4).toFixed(1)}" fill="#fff" opacity="${(.4 + r() * .6).toFixed(2)}"/>`;
+        h += `<circle cx="${cx + 280}" cy="${cy + 140}" r="150" fill="url(#halo)"/><circle cx="${cx + 280}" cy="${cy + 140}" r="52" fill="#fff6d8"/>`;
+        let x = cx + 22; while (x < cx + 398) { const w = 26 + r() * 44, hh = 50 + r() * 130; h += `<rect x="${x.toFixed(0)}" y="${(cy + 518 - hh).toFixed(0)}" width="${w.toFixed(0)}" height="${hh.toFixed(0)}" fill="#1b1640"/>`;
+          for (let yy = cy + 518 - hh + 10; yy < cy + 508; yy += 16) for (let xx = x + 5; xx < x + w - 7; xx += 13) if (r() > .55) h += `<rect x="${xx.toFixed(0)}" y="${yy.toFixed(0)}" width="6" height="7" fill="#ffd98a" opacity=".85"/>`; x += w + 3; } }
+      else { h += `<circle cx="${cx + 300}" cy="${cy + 120}" r="120" fill="url(#halo)"/><ellipse cx="${cx + 120}" cy="${cy + 160}" rx="80" ry="22" fill="#fff" opacity=".8"/><ellipse cx="${cx + 260}" cy="${cy + 260}" rx="60" ry="16" fill="#fff" opacity=".7"/><path d="M${cx + 22} ${cy + 518} Q${cx + 120} ${cy + 430} ${cx + 220} ${cy + 470} Q${cx + 320} ${cy + 420} ${cx + 398} ${cy + 470} V${cy + 518} Z" fill="#7cc48a"/>`; }
+      h += `<path d="M${cx + 210} ${cy + 22} V${cy + 518} M${cx + 22} ${cy + 270} H${cx + 398}" stroke="${noche ? '#2a2360' : '#f4efe6'}" stroke-width="14"/>
+        <path d="M${cx - 40} ${cy - 30} Q${cx} ${cy + 250} ${cx - 20} ${cy + 580} L${cx + 44} ${cy + 580} Q${cx + 34} ${cy + 260} ${cx + 52} ${cy - 30} Z" fill="#c9566e"/><path d="M${cx + 460} ${cy - 30} Q${cx + 420} ${cy + 250} ${cx + 440} ${cy + 580} L${cx + 376} ${cy + 580} Q${cx + 386} ${cy + 260} ${cx + 368} ${cy - 30} Z" fill="#c9566e"/>
+        <rect x="${cx - 60}" y="${cy - 48}" width="540" height="20" rx="9" fill="#6e4a35"/>`; }
+    if (cuadros) h += `<g filter="url(#sombraS)" transform="rotate(-3 200 520)"><rect x="80" y="430" width="200" height="150" rx="8" fill="#7a5238"/><rect x="94" y="444" width="172" height="122" fill="#8ed1f2"/><path d="M94 566 L150 500 L190 534 L230 490 L266 526 L266 566 Z" fill="#3e9c6b"/><circle cx="232" cy="470" r="13" fill="#ffd27a"/></g>
+      <g filter="url(#sombraS)"><rect x="310" y="470" width="120" height="150" rx="8" fill="#e8e2f5"/><rect x="322" y="482" width="96" height="126" fill="${clinica ? '#4fa6e8' : '#e8746a'}"/>${clinica ? '<path d="M370 515 V575 M340 545 H400" stroke="#fff" stroke-width="16"/>' : '<circle cx="370" cy="545" r="30" fill="#ffd27a"/>'}</g>`;
+    if (alfombra) h += `<ellipse cx="540" cy="1720" rx="460" ry="120" fill="#7a3a5c" opacity=".6"/><ellipse cx="540" cy="1720" rx="410" ry="96" fill="none" stroke="#c9566e" stroke-width="7" stroke-dasharray="20 14" opacity=".8"/>`;
+    if (planta) h += `<g filter="url(#sombra)" transform="translate(${px} 1440)"><path d="M-62 0 L62 0 L46 110 L-46 110 Z" fill="#d9774a"/><rect x="-70" y="-12" width="140" height="22" rx="8" fill="#e8895a"/>
+      <path d="M0 -10 Q-72 -110 -36 -240 Q10 -140 0 -10 Z" fill="url(#plantaG)"/><path d="M0 -10 Q64 -128 110 -200 Q82 -84 0 -10 Z" fill="url(#plantaG)"/><path d="M0 -10 Q-110 -56 -136 -146 Q-54 -100 0 -10 Z" fill="#3f9a66"/><path d="M0 -10 Q36 -184 18 -290 Q-8 -166 0 -10 Z" fill="#5cc28a"/></g>`;
+    if (lampara) h += `<circle cx="${lx}" cy="1110" r="220" fill="url(#lampHalo)"/><g filter="url(#sombra)"><rect x="${lx - 110}" y="1230" width="220" height="270" rx="14" fill="#7a4f38"/><rect x="${lx - 110}" y="1230" width="220" height="28" rx="10" fill="#8a5e44"/><rect x="${lx - 88}" y="1300" width="176" height="66" rx="8" fill="#5a3826"/><circle cx="${lx}" cy="1333" r="8" fill="#e0b070"/></g>
+      <g filter="url(#sombraS)" transform="translate(${lx} 1230)"><rect x="-8" y="-140" width="16" height="130" fill="#3a2a22"/><ellipse cx="0" cy="-6" rx="44" ry="10" fill="#3a2a22"/><path d="M-58 -140 L58 -140 L38 -216 L-38 -216 Z" fill="#ffe2a8"/></g>`;
+    return h; };
+  const viste = (id, o) => { const cam = $(id); const fondo = cam.firstElementChild; const g = document.createElementNS(NS, 'g'); g.innerHTML = hab(o); fondo.after(g); };
+  // ===== contador de días (HUD) =====
+  hud.insertAdjacentHTML('beforeend', `<g id="cont" transform="translate(70 200)" style="opacity:0"><g filter="url(#sombra)">
+    <text x="0" y="0" class="tx" font-size="64" fill="#fff" stroke="#1E1830" stroke-width="12" paint-order="stroke">DÍA</text>
+    <text id="cNum" x="0" y="150" class="tx" font-size="190" fill="#FFD43B" stroke="#1E1830" stroke-width="16" paint-order="stroke" style="letter-spacing:-6px">1</text>
+    <text id="cTot" x="200" y="150" class="tx" font-size="64" fill="#fff" stroke="#1E1830" stroke-width="10" paint-order="stroke">/30</text></g></g>`);
+  const chip = (id, txt, col, x, y) => hud.insertAdjacentHTML('beforeend', `<g transform="translate(${x} ${y})"><g id="${id}" style="opacity:0" filter="url(#sombra)"><rect x="-${txt.length * 15 + 40}" y="-44" width="${txt.length * 30 + 80}" height="88" rx="44" fill="${col}" stroke="#1E1830" stroke-width="5"/><text y="16" text-anchor="middle" class="tx" font-size="44" fill="#fff">${txt}</text></g></g>`);
+
+  // ===== E1 · gancho: deja la copa =====
+  capa('e1', `<g id="cam1"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#gCalido)"/>
+    <path d="M700 300 L1000 300 L820 1500 L300 1500 Z" fill="url(#gLuzVent)"/>
+    <rect x="-200" y="1500" width="1480" height="620" fill="url(#gMadera)"/>
+    <g id="pjA1"></g>
+    <g filter="url(#sombra)"><rect x="560" y="1240" width="480" height="40" rx="12" fill="#7A4E34"/><rect x="600" y="1280" width="26" height="230" fill="#5A3E2B"/><rect x="980" y="1280" width="26" height="230" fill="#5A3E2B"/></g>
+    <g id="copa1" filter="url(#sombraS)"><path d="M-50 -170 L50 -170 L40 -20 Q0 0 -40 -20 Z" fill="#F2B544" opacity=".9"/><path d="M-50 -170 L50 -170" stroke="#fff" stroke-width="20" stroke-linecap="round"/><rect x="-46" y="-176" width="92" height="22" rx="10" fill="#FFF8EC"/>
+      <path d="M-50 -170 L50 -170 L40 -20 Q0 0 -40 -20 Z" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/></g>
+    <g id="no1" style="opacity:0"><circle r="120" fill="none" stroke="#E8322F" stroke-width="22"/><path d="M-84 84 L84 -84" stroke="#E8322F" stroke-width="22" stroke-linecap="round"/></g></g>`);
+  const pA1 = pon($('pjA1'), pj({ ropa: '#2F9C9A', ropaO: '#237A78', pant: '#2E3550' }), 330, 1530, 0.95);
+  hud.insertAdjacentHTML('beforeend', `<g transform="translate(540 330)"><g id="tit" class="cinta" style="opacity:0"><rect x="-480" y="-120" width="960" height="240" rx="40" fill="#fff" stroke="#1E1830" stroke-width="8" filter="url(#sombra)"/>
+    <text y="-18" text-anchor="middle" font-size="96" style="fill:#E8322F">30 DÍAS</text><text y="72" text-anchor="middle" font-size="64" style="fill:#1E1830">SIN ALCOHOL</text></g></g>`);
+
+  // ===== E2 · día 1: abstinencia inicial =====
+  capa('e2', `<g id="cam2"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#gNoche)"/>
+    <g filter="url(#sombra)"><rect x="600" y="520" width="380" height="440" rx="12" fill="#3B3570"/><rect x="620" y="540" width="340" height="400" fill="#1A1740"/></g>
+    <circle cx="860" cy="660" r="56" fill="#FFF3C9" filter="url(#brillo)"/><path d="M790 540 V940 M620 740 H960" stroke="#3B3570" stroke-width="14"/>
+    <rect x="-200" y="1520" width="1480" height="600" fill="#3A2E5A"/>
+    <g filter="url(#sombra)"><rect x="-40" y="1260" width="760" height="120" rx="30" fill="#F4F1EA"/><rect x="-40" y="1370" width="760" height="70" rx="16" fill="#7A4E34"/><path d="M-40 1290 Q200 1230 420 1290 Q560 1250 720 1300 L720 1380 L-40 1380 Z" fill="#4F7FB8"/></g>
+    <g id="pjA2"></g>
+    <g id="temb2" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8" fill="none"><path d="M200 900 q-20 30 0 60 q20 30 0 60"/><path d="M620 900 q20 30 0 60 q-20 30 0 60"/></g>
+    <g id="nube2" transform="translate(760 860)" style="opacity:0" filter="url(#sombraS)"><ellipse cx="0" cy="0" rx="150" ry="110" fill="#fff"/><circle cx="-150" cy="140" r="26" fill="#fff"/><circle cx="-190" cy="190" r="14" fill="#fff"/>
+      <g transform="translate(0 30) scale(.55)"><path d="M-60 -130 L60 -130 L50 40 Q0 60 -50 40 Z" fill="#F2B544"/><rect x="-66" y="-150" width="132" height="34" rx="14" fill="#FFF8EC"/><path d="M60 -90 Q110 -80 100 -20 Q95 10 55 10" fill="none" stroke="#F2B544" stroke-width="16"/></g></g></g>`);
+  const pA2 = pon($('pjA2'), pj({ ropa: '#2F9C9A', ropaO: '#237A78', pant: '#2E3550', sentado: true }), 400, 1520, 0.92);
+  chip('ch1', 'TEMBLORES', '#E8322F', 800, 1000); chip('ch2', 'SUDOR', '#4FA6E8', 800, 1100); chip('ch3', 'ANSIEDAD', '#8A6BB3', 800, 1000); chip('ch4', 'ANTOJO', '#F28C28', 760, 1100);
+
+  // ===== E3 · día 2: pico =====
+  capa('e3', `<g id="cam3"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#gEsc)"/>
+    <rect x="-200" y="1520" width="1480" height="600" fill="#2A1E40"/>
+    <g id="pjA3"></g>
+    <g id="cor3" transform="translate(800 700)" filter="url(#sombra)"><path d="M0 70 C-120 -10 -130 -100 -70 -125 C-30 -140 -5 -110 0 -90 C5 -110 30 -140 70 -125 C130 -100 120 -10 0 70 Z" fill="#E8322F"/><ellipse cx="-50" cy="-80" rx="26" ry="16" fill="#fff" opacity=".35"/></g>
+    <g transform="translate(800 900)" filter="url(#sombraS)"><rect x="-150" y="-50" width="300" height="100" rx="20" fill="#1E1830"/><text id="bpm3" y="22" text-anchor="middle" class="tx" font-size="64" fill="#3BE38B">80</text><text x="110" y="24" class="tx" font-size="24" fill="#3BE38B">lpm</text></g>
+    <g id="pres3" transform="translate(800 1170)" filter="url(#sombra)" style="opacity:0"><circle r="130" fill="#fff" stroke="#1E1830" stroke-width="8"/><path d="M-100 20 A100 100 0 0 1 100 20" fill="none" stroke="#3BB36C" stroke-width="22"/><path d="M40 -80 A100 100 0 0 1 100 20" fill="none" stroke="#E8322F" stroke-width="22"/>
+      <line id="aguja3" y2="-90" stroke="#1E1830" stroke-width="10" stroke-linecap="round"/><circle r="14" fill="#1E1830"/><text y="80" text-anchor="middle" class="tx" font-size="30" fill="#1E1830">PRESIÓN</text></g>
+    <g transform="translate(160 520)" filter="url(#sombraS)"><circle r="90" fill="#E8322F"/><circle r="72" fill="#FFF8EC"/><line y2="-40" stroke="#2A2040" stroke-width="8" stroke-linecap="round"/><line id="min3" y2="-58" stroke="#2A2040" stroke-width="6" stroke-linecap="round"/><text y="50" text-anchor="middle" class="tx" font-size="24" fill="#2A2040">3:00</text></g></g>`);
+  const pA3 = pon($('pjA3'), pj({ ropa: '#2F9C9A', ropaO: '#237A78', pant: '#2E3550' }), 330, 1530, 0.92);
+  hud.insertAdjacentHTML('beforeend', `<g transform="translate(540 1660)"><g id="alerta3" style="opacity:0" filter="url(#sombra)"><rect x="-490" y="-96" width="980" height="192" rx="32" fill="#FFD43B" stroke="#1E1830" stroke-width="7"/>
+    <text y="-18" text-anchor="middle" class="tx" font-size="42" fill="#1E1830">⚠ CASOS GRAVES: CONVULSIONES</text><text y="48" text-anchor="middle" class="tx" font-size="40" fill="#B5302F">ES UNA URGENCIA MÉDICA</text></g></g>`);
+
+  // ===== E4 · día 5: alivio, pero las ganas siguen =====
+  capa('e4', `<g id="cam4"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#gPared)"/>
+    <path d="M700 300 L1000 300 L820 1500 L300 1500 Z" fill="url(#gLuzVent)"/>
+    <rect x="-200" y="1500" width="1480" height="620" fill="url(#gMadera)"/>
+    <g id="pjA4"></g>
+    <g id="nube4" transform="translate(330 820)" style="opacity:0" filter="url(#sombraS)"><ellipse rx="150" ry="110" fill="#fff"/><circle cx="-150" cy="140" r="26" fill="#fff"/><circle cx="-190" cy="190" r="14" fill="#fff"/>
+      <g transform="translate(0 30) scale(.55)"><path d="M-60 -130 L60 -130 L50 40 Q0 60 -50 40 Z" fill="#F2B544"/><rect x="-66" y="-150" width="132" height="34" rx="14" fill="#FFF8EC"/><path d="M60 -90 Q110 -80 100 -20 Q95 10 55 10" fill="none" stroke="#F2B544" stroke-width="16"/></g></g></g>`);
+  const pA4 = pon($('pjA4'), pj({ ropa: '#2F9C9A', ropaO: '#237A78', pant: '#2E3550' }), 720, 1530, 0.95);
+  chip('ch5', 'TEMBLORES ✓', '#3BB36C', 300, 560); chip('ch6', 'SUDOR ✓', '#3BB36C', 300, 670); chip('ch7', 'GANAS DE BEBER', '#F28C28', 360, 1100);
+
+  // ===== E5 · hígado: semana, 15 y 20 días =====
+  capa('e5', `<g id="cam5"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#gMalv)"/>
+    <g id="higado5" transform="translate(540 980)" filter="url(#sombra)"><path id="hig5" d="M-330 -60 C-300 -200 40 -210 260 -170 C330 -150 340 -60 280 0 C160 110 -40 210 -200 190 C-320 170 -360 40 -330 -60 Z" fill="#E0A84E"/>
+      <path d="M-120 -170 C-90 -60 -110 60 -60 180" fill="none" stroke="#fff" stroke-width="10" opacity=".35"/><ellipse cx="-150" cy="-110" rx="90" ry="34" fill="#fff" opacity=".25"/><g id="gotas5"></g></g>
+    <g id="flecha5" transform="translate(880 700)" style="opacity:0"><path d="M0 -90 V60" stroke="#3BB36C" stroke-width="30" stroke-linecap="round"/><path d="M-60 20 L0 90 L60 20" fill="none" stroke="#3BB36C" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="bril5" style="opacity:0">${[[-260, -120], [220, -150], [300, 40], [-280, 120]].map(([x, y]) => `<path transform="translate(${540 + x} ${980 + y})" d="M0 -40 L10 -10 L40 0 L10 10 L0 40 L-10 10 L-40 0 L-10 -10 Z" fill="#FFF3B0"/>`).join('')}</g></g>`);
+  $('todo').querySelector('defs').insertAdjacentHTML('beforeend', '<linearGradient id="gMalv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E2F6E"/><stop offset="1" stop-color="#8A5A9E"/></linearGradient>');
+  for (let i = 0; i < 16; i++) $('gotas5').insertAdjacentHTML('beforeend', `<circle class="go" cx="${(-260 + r() * 500).toFixed(0)}" cy="${(-140 + r() * 260).toFixed(0)}" r="${(14 + r() * 20).toFixed(0)}" fill="#FFE27A" stroke="#E0B84E" stroke-width="3"/>`);
+  chip('ch8', 'GRASA E INFLAMACIÓN ↓', '#3BB36C', 540, 1560); chip('ch9', 'SE RECUPERA', '#3BB36C', 540, 1560); chip('ch10', 'SE REGENERA', '#3BB36C', 540, 1560);
+
+  // ===== E6 · día 30 =====
+  capa('e6', `<g id="cam6"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#gCalido)"/>
+    <g id="rayos6"></g>
+    <rect x="-200" y="1500" width="1480" height="620" fill="url(#gMadera)"/>
+    <g id="pjA6"></g>
+    <g id="tens6" transform="translate(780 640)" filter="url(#sombra)" style="opacity:0"><rect x="-190" y="-170" width="380" height="340" rx="28" fill="#fff" stroke="#1E1830" stroke-width="7"/>
+      <text y="-110" text-anchor="middle" class="tx" font-size="34" fill="#1E1830">PRESIÓN ARTERIAL</text><text id="pv6" y="20" text-anchor="middle" class="tx" font-size="120" fill="#3BB36C">0%</text>
+      <path d="M-60 80 L0 140 L60 80" fill="none" stroke="#3BB36C" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="ins6" transform="translate(780 1060)" filter="url(#sombra)" style="opacity:0"><rect x="-190" y="-170" width="380" height="340" rx="28" fill="#fff" stroke="#1E1830" stroke-width="7"/>
+      <text y="-110" text-anchor="middle" class="tx" font-size="30" fill="#1E1830">RESIST. A LA INSULINA</text><text id="iv6" y="20" text-anchor="middle" class="tx" font-size="120" fill="#3BB36C">0%</text>
+      <path d="M-60 80 L0 140 L60 80" fill="none" stroke="#3BB36C" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="conf6"></g></g>`);
+  for (let i = 0; i < 16; i++) $('rayos6').insertAdjacentHTML('beforeend', `<path d="M300 900 L${(300 + 1300 * Math.cos(i / 16 * 6.283)).toFixed(0)} ${(900 + 1300 * Math.sin(i / 16 * 6.283)).toFixed(0)} L${(300 + 1300 * Math.cos((i + .45) / 16 * 6.283)).toFixed(0)} ${(900 + 1300 * Math.sin((i + .45) / 16 * 6.283)).toFixed(0)} Z" fill="#FFB36B" opacity=".25"/>`);
+  for (let i = 0; i < 60; i++) $('conf6').insertAdjacentHTML('beforeend', `<rect class="cf" data-x="${(r() * 1080).toFixed(0)}" data-v="${(300 + r() * 380).toFixed(0)}" data-d="${(r() * .8).toFixed(2)}" data-w="${(r() * 6).toFixed(2)}" width="${(14 + r() * 12).toFixed(0)}" height="${(22 + r() * 16).toFixed(0)}" fill="${['#E8322F', '#FFD43B', '#3BB36C', '#4FA6E8'][i % 4]}"/>`);
+  const pA6 = pon($('pjA6'), pj({ ropa: '#2F9C9A', ropaO: '#237A78', pant: '#2E3550' }), 300, 1530, 0.95);
+
+  // ===== E7 · cierre =====
+  capa('e7', `<g id="cam7"><rect x="-200" y="-200" width="1480" height="2320" fill="url(#gPared2)"/>
+    <rect x="-200" y="1500" width="1480" height="620" fill="#9FB6C4"/>
+    <g id="pjA7"></g><g id="pjD7"></g></g>`);
+  const pA7 = pon($('pjA7'), pj({ ropa: '#2F9C9A', ropaO: '#237A78', pant: '#2E3550' }), 330, 1530, 0.92);
+  const pD7 = pon($('pjD7'), pj({ ropa: '#FFFFFF', ropaO: '#D7DEE6', piel: '#D9A27A', pielO: '#B98058', pelo: '#1E1714', pant: '#3A4566', bata: true }), 760, 1530, 0.92);
+  // médico con rasgos de la referencia: pelo corto con volumen arriba, barba corta perfilada, sonrisa amplia
+  (() => { const cab = pD7.firstElementChild.querySelector('.cab');
+    cab.querySelector('path[d^="M-150 -20"]').setAttribute('d', 'M-146 -30 Q-150 -120 -100 -150 Q-60 -196 10 -192 Q80 -200 120 -160 Q160 -120 146 -30 Q136 -96 96 -112 Q60 -140 0 -136 Q-60 -134 -100 -110 Q-136 -90 -146 -30 Z');
+    cab.querySelector('path[d^="M-146 -30"]').insertAdjacentHTML('afterend', `<path d="M-90 -150 Q-40 -214 30 -200 Q90 -200 120 -160 Q60 -186 0 -176 Q-50 -172 -90 -150 Z" fill="#2C221C"/>`);
+    cab.querySelector('.boca').insertAdjacentHTML('beforebegin', `<path d="M-138 20 Q-132 128 -60 156 Q0 176 60 156 Q132 128 138 20 Q120 70 100 96 Q60 128 0 132 Q-60 128 -100 96 Q-120 70 -138 20 Z" fill="#2A201A" opacity=".55"/>
+      <path d="M-46 62 Q0 46 46 62 Q24 70 0 66 Q-24 70 -46 62 Z" fill="#2A201A" opacity=".8"/><path d="M-14 134 Q0 150 14 134 L10 156 Q0 164 -10 156 Z" fill="#2A201A" opacity=".8"/>`);
+    cab.querySelectorAll('.ceI,.ceD').forEach((p) => p.setAttribute('stroke-width', '15'));
+    cab.querySelector('.boca').insertAdjacentHTML('afterend', `<path d="M-36 70 Q0 80 36 70 L32 84 Q0 92 -32 84 Z" fill="#FFFFFF"/>`); })();
+  cinta('cno', 'SI TE CUESTA, NO LO HAGAS SOLO', '', '#1E1830'); cinta('cbu', 'BUSCA AYUDA PROFESIONAL', '', '#E8322F');
+
+  viste('cam1', { ventana: true, vx: 560, lampara: false, planta: true, px: 110, cuadros: false });
+  viste('cam2', { noche: true, ventana: false, lampara: true, lx: 900, planta: true, px: 110, cuadros: false, alfombra: true });
+  viste('cam3', { noche: true, ventana: false, lampara: false, planta: false, cuadros: false, alfombra: false });
+  viste('cam4', { ventana: true, vx: 560, lampara: false, planta: true, px: 140, cuadros: true });
+  viste('cam6', { ventana: false, lampara: false, planta: true, px: 960, cuadros: false });
+  viste('cam7', { ventana: true, vx: 600, lampara: false, planta: true, px: 120, cuadros: true, clinica: true });
+  // partículas de polvo globales
+  const PZ = Array.from({ length: 50 }, () => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', (1.5 + r() * 4).toFixed(1)); c.setAttribute('fill', '#eef3ff'); if (r() > .7) c.setAttribute('filter', 'url(#bl3)'); $('polvoG').appendChild(c); return [r() * 1080, 600 + r() * 1200, r() * 6]; });
+  const grC = $('grano').getContext('2d'), GT = Array.from({ length: 4 }, (_, k) => { const im = grC.createImageData(540, 960), rr = X.azar(k + 3); for (let i = 0; i < im.data.length; i += 4) { const v = rr() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } return im; });
+  // ---------- subtítulos ----------
+  const P = X.TL.palabras, trozos = []; let cur = [];
+  P.forEach((p, i) => { cur.push(p); const sig = P[i + 1]; if (/[.,;:!?…]$/.test(p.w) || !sig || sig.s - p.e > 0.35 || cur.length >= 4) { trozos.push(cur); cur = []; } });
+  for (let i = trozos.length - 1; i > 0; i--) if (trozos[i].length === 1 && trozos[i - 1].length <= 4 && !/[.!?:]$/.test(trozos[i - 1][trozos[i - 1].length - 1].w)) { trozos[i - 1].push(...trozos[i]); trozos.splice(i, 1); }
+  const CL = new Set(['treinta','uno:','dos:','cinco:','semana:','quince','veinte:','treinta:','convulsiones.','seis','veintiséis.','profesional.','temblores,','antojo.','hígado']);
+  const caja = $('caja'); let ultT = -2, tIni = 0;
+  const subs = (t) => { const i = trozos.findIndex((tr, j) => t >= tr[0].s - 0.05 && t < (trozos[j + 1] ? trozos[j + 1][0].s - 0.05 : tr[tr.length - 1].e + 0.8));
+    if (i !== ultT) { ultT = i; tIni = i >= 0 ? trozos[i][0].s - 0.05 : 0; caja.innerHTML = i < 0 ? '' : trozos[i].map((p) => `<span data-s="${p.s}" class="${CL.has(p.w.toLowerCase()) ? 'cl' : ''}">${p.w.replace(/[,;…]$/, '')}</span>`).join(''); }
+    caja.style.display = i < 0 ? 'none' : 'inline-block';
+    const u = X.C.blando(X.seg(t, tIni, tIni + 0.3)); caja.style.transform = `scale(${(0.7 + 0.3 * u).toFixed(3)}) rotate(${((1 - u) * -3).toFixed(2)}deg)`;
+    caja.querySelectorAll('span').forEach((s) => { const a = +s.dataset.s, on = t >= a - 0.03; s.classList.toggle('ya', on);
+      const k = X.C.blando(X.seg(t, a - 0.03, a + 0.25)); s.style.transform = on && k < 0.999 ? `translateY(${(-10 * (1 - k)).toFixed(1)}px) scale(${(1 + 0.08 * (1 - k)).toFixed(3)})` : ''; }); };
+  const zoom = (el, t, a, b, z0, z1, cx = 540, cy = 960, dx = 0) => { const u = X.C.inOut(X.seg(t, a, b)), z = X.lerp(z0, z1, u);
+    el.setAttribute('transform', `translate(${cx + dx * u} ${cy}) scale(${z.toFixed(4)}) translate(${-cx} ${-cy})`); };
+  const plano = (el, t, keys) => { let k = 0; keys.forEach((q, i) => { if (t >= q[0]) k = i; });
+    const [t0, cx, cy, z] = keys[k], u = X.seg(t, t0, keys[k + 1] ? keys[k + 1][0] : t0 + 4), zz = z * (1 + 0.05 * X.C.inOut(u)), dx = 14 * Math.sin(t * 0.5), dy = 8 * Math.sin(t * 0.4);
+    el.setAttribute('transform', `translate(540 960) scale(${zz.toFixed(4)}) translate(${(-cx + dx).toFixed(1)} ${(-cy + dy).toFixed(1)})`);
+    return t0; };
+  const entra = (id, t, a, b, desde) => X.anima($(id), t, { entra: a, dur: 0.4, sale: b, durSale: 0.25, desde: desde || { y: 50, s: 0.8, blur: 12 }, curva: 'blando' });
+
+  return (t) => {
+    ES.forEach(([id, a, b]) => { $(id).style.display = t >= a && t < b ? 'inline' : 'none'; });
+    const ult = cortes.filter((c) => c <= t + 0.04).pop();
+    $('velo').style.opacity = ult != null && t - ult < 0.18 ? (0.5 * (1 - (t - ult) / 0.18)).toFixed(2) : '0';
+    // contador
+    const hitos = [[A.dia1, 1], [A.dia2, 2], [A.dia5, 5], [A.semana, 7], [A.quince, 15], [A.veinte, 20], [A.treinta, 30]];
+    let n = 0, tn = 0; hitos.forEach(([a, v]) => { if (t >= a - 0.1) { n = v; tn = a - 0.1; } });
+    X.anima($('cont'), t, { entra: A.dia1 - 0.1, dur: 0.4, sale: A.cuesta - 0.3, durSale: 0.25, desde: { x: -200, blur: 10 }, curva: 'blando' });
+    $('cNum').textContent = n; const pop = X.C.blando(X.seg(t, tn, tn + 0.35)); $('cNum').setAttribute('transform', `translate(${n >= 10 ? 0 : 20} 0) scale(${(1.35 - 0.35 * pop).toFixed(3)})`); $('cNum').style.transformOrigin = '60px 100px';
+    $('cTot').setAttribute('x', n >= 10 ? 230 : 140); $('cNum').setAttribute('fill', n >= 30 ? '#3BB36C' : '#FFD43B');
+
+    // E1
+    plano($('cam1'), t, [[0, 560, 1050, 1.0], [1.05, 820, 1180, 1.9], [2.2, 330, 780, 2.1], [3.3, 560, 1000, 1.05]]);
+    const g1 = pA1.firstElementChild; respira(g1, t); expr(g1, t > 2 ? 'alegre' : 'neutral', t); ges(g1, t > 2.2 ? 'jarras' : 'empuja', t, 0, X.C.blando(X.seg(t, t > 2.2 ? 2.2 : 0.6, t > 2.2 ? 2.6 : 1.1)), t > 2.2 ? 'empuja' : 'reposo');
+    const ec = X.C.inOut(X.seg(t, 0.8, 2.2)); $('copa1').setAttribute('transform', `translate(${X.lerp(760, 880, ec).toFixed(0)} 1240) rotate(${(-10 * ec).toFixed(1)})`);
+    X.anima($('no1'), t, { entra: 2.1, dur: 0.35, desde: { s: 0.2 }, curva: 'blando' }); $('no1').setAttribute('transform', 'translate(880 1150)');
+    X.anima($('tit'), t, { entra: 0, dur: 0.5, sale: A.dia1 - 0.3, desde: { s: 0.4, r: -6, blur: 14 }, curva: 'blando' });
+
+    // E2 · día 1
+    plano($('cam2'), t, [[A.dia1 - 0.1, 520, 1050, 1.0], [e('temblores') - 0.1, 400, 880, 1.9], [e('sudor') - 0.1, 400, 760, 2.6], [e('ansiedad') - 0.1, 470, 1000, 1.25], [A.sino - 0.1, 600, 900, 1.5]]);
+    const g2 = pA2.firstElementChild; respira(g2, t, 1); expr(g2, t > A.sino ? 'cansado' : 'preocupado', t, 1); ges(g2, 'cruzados', t, 1);
+    g2.setAttribute('transform', `translate(${(t < A.sino ? 5 * Math.sin(t * 40) : 0).toFixed(1)} 0)`);
+    $('temb2').style.opacity = t > A.dia1 + 0.5 && t < A.sino ? (0.5 + 0.5 * Math.sin(t * 20)).toFixed(2) : '0';
+    const ent = (id, a, b, x) => X.anima($(id), t, { entra: a, dur: 0.35, sale: b, durSale: 0.2, desde: { x: x || -200, blur: 10 }, curva: 'blando' });
+    ent('ch1', e('temblores') - 0.1, e('ansiedad') - 0.25); ent('ch2', e('sudor') - 0.1, A.sino - 0.2); ent('ch3', e('ansiedad') - 0.1, A.sino - 0.2); ent('ch4', A.antojo - 0.1, A.dia2 - 0.2, 200);
+    X.anima($('nube2'), t, { entra: A.sino + 0.3, dur: 0.4, desde: { s: 0.3 }, curva: 'blando' });
+
+    // E3 · día 2
+    plano($('cam3'), t, [[A.dia2 - 0.1, 330, 780, 2.3], [A.corazon - 0.1, 800, 840, 1.8], [A.presion - 0.1, 800, 1150, 2.2], [A.dormir - 0.3, 260, 700, 1.7], [A.graves - 0.1, 540, 980, 1.0]]);
+    const g3 = pA3.firstElementChild; respira(g3, t, 3); expr(g3, t > A.graves ? 'asustado' : 'preocupado', t, 3); ges(g3, t > A.dormir ? 'cabeza' : 'pecho', t, 3, X.C.blando(X.seg(t, A.dormir, A.dormir + 0.4)), 'pecho');
+    const ac = X.seg(t, A.corazon, A.corazon + 1.5), lat = 4 + 6 * ac; $('cor3').setAttribute('transform', `translate(800 700) scale(${(1 + 0.08 * Math.max(0, Math.sin(t * lat))).toFixed(3)})`);
+    $('bpm3').textContent = Math.round(80 + 45 * ac + 3 * Math.sin(t * 5));
+    X.anima($('pres3'), t, { entra: A.presion - 0.2, dur: 0.4, desde: { s: 0.3 }, curva: 'blando' });
+    $('aguja3').setAttribute('transform', `rotate(${(-70 + 120 * X.C.natural(X.seg(t, A.presion, A.presion + 0.8)) + 3 * Math.sin(t * 9)).toFixed(1)})`);
+    $('min3').setAttribute('transform', `rotate(${(t * 90).toFixed(0)})`); $('min3').parentNode.style.opacity = t > A.dormir - 0.35 ? '1' : '0';
+    X.anima($('alerta3'), t, { entra: A.graves - 0.1, dur: 0.4, sale: A.dia5 - 0.3, desde: { s: 0.5, blur: 12 }, curva: 'blando' });
+
+    // E4 · día 5
+    plano($('cam4'), t, [[A.dia5 - 0.1, 540, 1050, 1.0], [e('temblores', 2) - 0.1, 600, 800, 1.6], [A.ganas - 0.1, 720, 760, 2.3], [e('seguir') - 0.1, 520, 900, 1.35]]);
+    const g4 = pA4.firstElementChild; respira(g4, t, 4); expr(g4, t > A.ganas ? 'preocupado' : 'aliviado', t, 4); ges(g4, t > A.ganas ? 'pensativo' : 'pecho', t, 4, X.C.blando(X.seg(t, A.ganas - 0.2, A.ganas + 0.3)), 'pecho');
+    ent('ch5', e('temblores', 2) - 0.1, A.ganas - 0.3); ent('ch6', e('sudor', 2) - 0.1, A.ganas - 0.3); ent('ch7', A.ganas - 0.1, A.semana - 0.4, 200);
+    X.anima($('nube4'), t, { entra: A.ganas, dur: 0.4, desde: { s: 0.3 }, curva: 'blando' });
+
+    // E5 · hígado
+    plano($('cam5'), t, [[A.semana - 0.2, 540, 980, 1.0], [A.grasa - 0.1, 380, 930, 1.8], [A.quince - 0.1, 600, 1000, 1.3], [A.recuperarse - 0.2, 700, 940, 1.9], [A.veinte - 0.1, 540, 980, 1.15], [A.regenerarse - 0.2, 470, 950, 1.6]]);
+    const h = X.seg(t, A.semana, A.regenerarse + 0.5), c0 = [224, 168, 78], c1 = [214, 104, 120];
+    $('hig5').setAttribute('fill', `rgb(${c0.map((v, i) => Math.round(X.lerp(v, c1[i], X.C.inOut(h)))).join(',')})`);
+    document.querySelectorAll('.go').forEach((g, i) => { const k = X.limita(h * 1.4 - i * 0.05); g.setAttribute('opacity', (1 - k).toFixed(2)); g.setAttribute('transform', `translate(0 ${(-40 * k).toFixed(0)})`); });
+    $('higado5').setAttribute('transform', `translate(540 980) scale(${(1 + 0.015 * Math.sin(t * 2)).toFixed(3)})`);
+    X.anima($('flecha5'), t, { entra: A.grasa, dur: 0.35, sale: A.quince - 0.2, desde: { y: -60 }, curva: 'blando' });
+    $('bril5').style.opacity = t > A.regenerarse - 0.2 ? (0.5 + 0.5 * Math.sin(t * 6)).toFixed(2) : '0';
+    ent('ch8', A.grasa - 0.1, A.quince - 0.2); ent('ch9', A.recuperarse - 0.3, A.veinte - 0.2); ent('ch10', A.regenerarse - 0.2, A.treinta - 0.3);
+
+    // E6 · día 30
+    $('rayos6').setAttribute('transform', `rotate(${(t * 8).toFixed(1)} 300 900)`);
+    plano($('cam6'), t, [[A.treinta - 0.1, 300, 760, 2.4], [A.seis - 0.7, 600, 900, 1.15], [A.insulina - 0.3, 680, 900, 1.3], [A.veintiseis + 0.3, 540, 980, 1.0]]);
+    const g6 = pA6.firstElementChild; respira(g6, t, 6); expr(g6, 'alegre', t, 6); ges(g6, 'celebra', t, 6, X.C.blando(X.seg(t, A.treinta, A.treinta + 0.5)));
+    X.anima($('tens6'), t, { entra: A.seis - 0.6, dur: 0.4, desde: { x: 300, blur: 12 }, curva: 'blando' });
+    X.anima($('ins6'), t, { entra: A.insulina - 0.3, dur: 0.4, desde: { x: 300, blur: 12 }, curva: 'blando' });
+    $('pv6').textContent = '−' + Math.round(6 * X.C.out(X.seg(t, A.seis - 0.4, A.seis + 0.4))) + '%';
+    $('iv6').textContent = '−' + Math.round(26 * X.C.out(X.seg(t, A.veintiseis - 0.6, A.veintiseis + 0.4))) + '%';
+    document.querySelectorAll('.cf').forEach((c) => { const tt = t - A.treinta - +c.dataset.d, w = +c.dataset.w;
+      c.setAttribute('opacity', tt > 0 ? '1' : '0'); c.setAttribute('transform', `translate(${(+c.dataset.x + 40 * Math.sin(tt * 3 + w)).toFixed(1)} ${(-80 + tt * +c.dataset.v).toFixed(1)}) rotate(${(tt * 220 + w * 60).toFixed(0)})`); });
+
+    // E7 · cierre
+    plano($('cam7'), t, [[A.cuesta - 0.1, 330, 780, 2.1], [A.busca - 0.3, 560, 1080, 1.0], [e('profesional') + 0.3, 760, 820, 1.9]]);
+    const g7 = pA7.firstElementChild, d7 = pD7.firstElementChild; respira(g7, t, 7); respira(d7, t, 8);
+    expr(g7, t > A.busca ? 'aliviado' : 'preocupado', t, 7); ges(g7, 'reposo', t, 7); expr(d7, 'alegre', t, 8); ges(d7, 'manos', t, 8, X.C.blando(X.seg(t, A.busca, A.busca + 0.4)));
+    X.anima($('pjD7'), t, { entra: A.busca - 0.3, dur: 0.5, desde: { x: 300, blur: 12 }, curva: 'firme' });
+    X.anima($('cno'), t, { entra: A.cuesta, dur: 0.35, sale: A.busca - 0.2, durSale: 0.2, desde: { x: -500, r: -5, blur: 12 }, curva: 'blando' });
+    X.anima($('cbu'), t, { entra: A.busca, dur: 0.35, desde: { x: -500, r: -5, blur: 12 }, curva: 'blando' });
+
+    PZ.forEach(([x, y, f], i) => { const c = $('polvoG').children[i]; c.setAttribute('cx', (x + 30 * Math.sin(t * .5 + f)).toFixed(1)); c.setAttribute('cy', (y - (t * 18 + f * 50) % 400).toFixed(1)); c.setAttribute('opacity', (0.12 + 0.2 * Math.abs(Math.sin(t * .8 + f))).toFixed(2)); });
+    grC.putImageData(GT[Math.floor(t * 24) % 4], 0, 0);
+    subs(t);
+  };
+});
+</script></body></html>

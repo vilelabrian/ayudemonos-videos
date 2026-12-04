@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Perú en el Mundial de Natación</title>
+<link rel="stylesheet" href="motor/explica.css">
+<script src="voz/timeline.js"></script>
+<script src="motor/explica.js"></script>
+<style>
+  :root { --rojo: #E8322F; --acento: #E8322F; }
+  #lienzo { background: #1B1530; }
+  .esc { position: absolute; inset: 0; width: 1080px; height: 1920px; display: none; }
+  .t { font-family: 'Figtree'; font-weight: 700; }
+  .cinta text { font-family: 'Figtree'; font-weight: 700; fill: #fff; letter-spacing: 1px; }
+  #kara { position: absolute; left: 50px; right: 50px; top: 95px; text-align: center; z-index: 40; font-family: 'Figtree'; font-weight: 700;
+    font-size: 82px; line-height: 1.08; letter-spacing: -1px; text-shadow: 0 4px 18px rgba(0,0,0,.45); }
+  #kara span { color: #B4B2C4; }
+  #kara .placa { display: inline; padding: 6px 18px; border-radius: 22px; background: rgba(27,21,48,.72); box-decoration-break: clone; -webkit-box-decoration-break: clone; line-height: 1.32; }
+  #kara span.ya { color: #fff; }
+  #kara span.cl.ya { color: #FFD43B; }
+  #clip { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 12px 26px; border-radius: 999px; background: #fff; color: #111;
+    font-family: 'Mono'; font-weight: 700; font-size: 30px; letter-spacing: 3px; z-index: 30; }
+  .chip i { width: 20px; height: 20px; border-radius: 50%; background: var(--rojo); display: inline-block; }
+  #iaRot { position: absolute; top: 1830px; left: 0; right: 0; text-align: center; font-family: 'Figtree'; font-weight: 700; font-size: 22px; letter-spacing: 5px; color: rgba(255,255,255,.8); z-index: 30; }
+</style></head>
+<body><div id="lienzo">
+
+<svg id="e1" class="esc" viewBox="0 0 1080 1920"><defs>
+  <linearGradient id="agua1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FD6F2"/><stop offset="1" stop-color="#138DC6"/></linearGradient>
+  <linearGradient id="borde1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6F1EA"/><stop offset="1" stop-color="#DCD4C8"/></linearGradient>
+  <radialGradient id="luz1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6D0" stop-opacity=".55"/><stop offset="1" stop-color="#FFF6D0" stop-opacity="0"/></radialGradient>
+</defs>
+  <g id="cam1">
+  <rect x="-300" y="-300" width="1680" height="2520" fill="url(#borde1)"/>
+  <g id="baldosas1"></g>
+  <rect x="60" y="-300" width="960" height="2520" fill="url(#agua1)"/>
+  <g id="caus1"></g>
+  <g id="lineas1"></g>
+  <g id="corch1"></g>
+  <ellipse cx="300" cy="420" rx="320" ry="220" fill="url(#luz1)"/><ellipse cx="800" cy="1500" rx="360" ry="240" fill="url(#luz1)"/>
+  <g id="estela1"></g>
+  <g id="n1a"></g><g id="n1b"></g>
+  </g>
+  <g id="vivo" transform="translate(540 1600)"><rect x="-250" y="-42" width="500" height="84" rx="42" fill="#fff"/><circle id="punto" cx="-200" cy="0" r="14" fill="#E8322F"/>
+    <text x="20" y="12" text-anchor="middle" style="font-family:Mono;font-weight:700;font-size:30px;letter-spacing:3px;fill:#111">EN VIVO · PEKÍN 2026</text></g>
+  <g id="peru1" transform="translate(540 1440)"><rect x="-380" y="-78" width="760" height="156" rx="34" fill="#E8322F" stroke="#1B1530" stroke-width="7"/>
+    <text x="-70" y="26" text-anchor="middle" style="font-family:Figtree;font-weight:700;font-size:74px;fill:#fff">2 PERUANOS</text><g transform="translate(220 -36)"><rect width="108" height="72" fill="#fff" stroke="#1B1530" stroke-width="4"/><rect width="36" height="72" fill="#D91023"/><rect x="72" width="36" height="72" fill="#D91023"/><rect width="108" height="72" fill="none" stroke="#1B1530" stroke-width="4"/></g></g>
+</svg>
+
+<svg id="e2" class="esc" viewBox="0 0 1080 1920"><defs>
+  <linearGradient id="pared2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3B98A"/><stop offset="1" stop-color="#E6976A"/></linearGradient>
+  <linearGradient id="vent" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC8F5"/><stop offset=".7" stop-color="#E9F6FF"/><stop offset="1" stop-color="#FFE7A8"/></linearGradient>
+  <linearGradient id="haz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".55"/><stop offset="1" stop-color="#FFF6D8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="agua2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FC3E6"/><stop offset="1" stop-color="#127FB8"/></linearGradient>
+  <linearGradient id="piso2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F1EA"/><stop offset="1" stop-color="#D9D2C8"/></linearGradient>
+</defs>
+  <g id="cam2">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#pared2)"/>
+  <rect x="600" y="300" width="400" height="520" rx="10" fill="#FFFFFF"/><rect x="620" y="320" width="360" height="480" fill="url(#vent)"/>
+  <circle cx="900" cy="700" r="70" fill="#FFF2B8" opacity=".9"/>
+  <path d="M800 320 V800 M620 560 H980" stroke="#FFFFFF" stroke-width="16"/>
+  <path id="haz2" d="M620 330 L980 330 L640 1500 L-150 1500 Z" fill="url(#haz)"/>
+  <rect x="120" y="360" width="250" height="190" rx="8" fill="#6B4A35"/><rect x="138" y="378" width="214" height="154" fill="#9AD3F0"/>
+  <path d="M138 532 L210 450 L270 500 L320 440 L352 480 L352 532 Z" fill="#3E9C6B"/>
+  <g transform="translate(470 470)"><circle r="78" fill="#E8322F"/><circle r="62" fill="#FFF8EC"/><line id="aguja2" x1="0" y1="0" x2="0" y2="-46" stroke="#222" stroke-width="7" stroke-linecap="round"/><line x1="0" y1="0" x2="30" y2="0" stroke="#222" stroke-width="7" stroke-linecap="round"/></g>
+  <path d="M-20 230 Q540 330 1100 230" fill="none" stroke="#8A5A3C" stroke-width="5"/>
+  <g id="banderines"></g>
+  <rect x="-200" y="1180" width="1480" height="140" fill="url(#piso2)"/>
+  <rect x="-200" y="1320" width="1480" height="800" fill="url(#agua2)"/>
+  <path id="ola2" fill="#7ADDF2" opacity=".6"/>
+  <g id="corch2"></g>
+  <g transform="translate(300 1180)"><rect x="-90" y="-90" width="180" height="90" rx="10" fill="#FFFFFF"/><rect x="-96" y="-104" width="192" height="22" rx="8" fill="#E8322F"/><text x="0" y="-30" text-anchor="middle" class="t" font-size="44" fill="#1A3550">4</text></g>
+  <g transform="translate(780 1180)"><rect x="-90" y="-90" width="180" height="90" rx="10" fill="#FFFFFF"/><rect x="-96" y="-104" width="192" height="22" rx="8" fill="#E8322F"/><text x="0" y="-30" text-anchor="middle" class="t" font-size="44" fill="#1A3550">5</text></g>
+  <g id="pR"></g><g id="pJ"></g>
+  </g>
+  <g id="cintaR" class="cinta" transform="translate(540 1560)"><rect x="-470" y="-70" width="940" height="140" rx="30" fill="#E8322F" stroke="#1B1530" stroke-width="6"/><text y="22" text-anchor="middle" font-size="66">RAFAELA FERNANDINI</text></g>
+  <g id="cintaJ" class="cinta" transform="translate(540 1720)"><rect x="-470" y="-70" width="940" height="140" rx="30" fill="#1B1530" stroke="#fff" stroke-width="6"/><text y="22" text-anchor="middle" font-size="66">JOAQUÍN VARGAS</text></g>
+</svg>
+
+<svg id="e3" class="esc" viewBox="0 0 1080 1920"><defs>
+  <linearGradient id="noche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D1A3D"/><stop offset=".6" stop-color="#4B3A6E"/><stop offset="1" stop-color="#C9737A"/></linearGradient>
+  <linearGradient id="cuboG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE9FF"/><stop offset="1" stop-color="#4FA6E8"/></linearGradient>
+  <filter id="glow3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="clipCubo"><path d="M150 1050 L540 960 L930 1050 L930 1420 L540 1520 L150 1420 Z"/></clipPath>
+</defs>
+  <g id="cam3">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#noche)"/>
+  <g id="estrellas"></g>
+  <circle cx="830" cy="520" r="60" fill="#FFF3C9" opacity=".95"/>
+  <path id="ruta3" d="M-60 760 Q420 520 760 690" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="6 18" stroke-linecap="round" opacity=".8"/>
+  <g id="avion"><path d="M-30 0 L30 0 M0 -6 L-16 -30 M0 6 L-16 30 M-26 -2 L-36 -14 M-26 2 L-36 14" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>
+  <g id="sky3"></g>
+  <g filter="url(#glow3)"><path d="M150 1050 L540 960 L930 1050 L930 1420 L540 1520 L150 1420 Z" fill="url(#cuboG)"/></g>
+  <g clip-path="url(#clipCubo)"><g id="burbujas3"></g></g>
+  <path d="M150 1050 L540 960 L930 1050 L540 1140 Z" fill="#E6F7FF" opacity=".9"/>
+  <path d="M540 1140 L540 1520" stroke="#2F7FC0" stroke-width="5" opacity=".6"/>
+  <rect x="-200" y="1480" width="1480" height="640" fill="#2A2340"/>
+  <path d="M-200 1500 L1280 1500" stroke="#FFD27A" stroke-width="6" stroke-dasharray="40 30" opacity=".6"/>
+  <g id="farolas3"></g>
+  </g>
+  <g id="cinta3" class="cinta" transform="translate(540 1690)"><rect x="-490" y="-100" width="980" height="200" rx="34" fill="#E8322F" stroke="#1B1530" stroke-width="6"/>
+    <text y="-12" text-anchor="middle" font-size="56">MUNDIAL · PISCINA CORTA</text><text y="62" text-anchor="middle" font-size="48" style="fill:#FFE9A8">1–6 DIC · PEKÍN, CHINA</text></g>
+</svg>
+
+<svg id="e4" class="esc" viewBox="0 0 1080 1920"><defs>
+  <linearGradient id="estadio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B5E9E"/><stop offset="1" stop-color="#173763"/></linearGradient>
+  <linearGradient id="agua4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#42D0EE"/><stop offset="1" stop-color="#1690C8"/></linearGradient>
+</defs>
+  <g id="cam4">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#estadio)"/>
+  <g id="focos4"></g>
+  <g id="publico"></g>
+  <rect x="-200" y="1330" width="1480" height="50" fill="#F2EDE6"/>
+  <rect x="-200" y="1380" width="1480" height="740" fill="url(#agua4)"/>
+  <g id="carr4"></g>
+  </g>
+  <g id="cont1" class="cinta" transform="translate(540 760)"><rect x="-420" y="-120" width="840" height="240" rx="36" fill="#E8322F" stroke="#1B1530" stroke-width="6"/>
+    <text id="n1" y="20" text-anchor="middle" font-size="130">+0</text><text y="88" text-anchor="middle" font-size="40" style="fill:#FFE9A8">NADADORES</text></g>
+  <g id="cont2" class="cinta" transform="translate(540 1080)"><rect x="-340" y="-110" width="680" height="220" rx="36" fill="#FFFFFF" stroke="#1B1530" stroke-width="6"/>
+    <text id="n2" y="18" text-anchor="middle" font-size="120" style="fill:#1B1530">~0</text><text y="80" text-anchor="middle" font-size="40" style="fill:#E8322F">PAÍSES</text></g>
+</svg>
+
+<svg id="e5" class="esc" viewBox="0 0 1080 1920"><defs>
+  <linearGradient id="bajo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FDBF5"/><stop offset=".45" stop-color="#1E9FD6"/><stop offset="1" stop-color="#0B5C99"/></linearGradient>
+</defs>
+  <g id="cam5">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#bajo)"/>
+  <g id="rayos5"></g>
+  <path id="sup5" fill="#BFF3FF" opacity=".55"/>
+  <rect x="-200" y="1650" width="1480" height="470" fill="#0E6BA8"/>
+  <g id="baldosas5"></g>
+  <rect x="-200" y="1700" width="1480" height="34" fill="#0A3A6B"/>
+  <g id="burb5"></g>
+  <g id="nadR"></g>
+  </g>
+  <g id="pizR" transform="translate(540 1180)">
+    <g id="pr1" class="cinta"><rect x="-430" y="-170" width="860" height="140" rx="26" fill="#E8322F" stroke="#1B1530" stroke-width="6"/><text x="-400" y="-78" font-size="64">100 m LIBRE</text><text x="400" y="-78" text-anchor="end" font-size="52" style="fill:#FFE9A8">1 DIC</text></g>
+    <g id="pr2" class="cinta"><rect x="-430" y="30" width="860" height="140" rx="26" fill="#1B1530" stroke="#fff" stroke-width="6"/><text x="-400" y="122" font-size="64">50 m LIBRE</text><text x="400" y="122" text-anchor="end" font-size="52" style="fill:#FFD43B">4 DIC</text></g></g>
+  <g class="cinta" id="tagR" transform="translate(540 900)"><rect x="-300" y="-56" width="600" height="112" rx="56" fill="#fff"/><text y="20" text-anchor="middle" font-size="52" style="fill:#E8322F">RAFAELA</text></g>
+</svg>
+
+<svg id="e6" class="esc" viewBox="0 0 1080 1920"><defs>
+  <linearGradient id="cielo6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB36B"/><stop offset=".55" stop-color="#FF7A6B"/><stop offset="1" stop-color="#C9507A"/></linearGradient>
+  <linearGradient id="agua6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40CDEB"/><stop offset="1" stop-color="#1580BC"/></linearGradient>
+</defs>
+  <g id="cam6">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#cielo6)"/>
+  <circle cx="540" cy="760" r="300" fill="#FFE3A3" opacity=".55"/>
+  <rect x="-200" y="1250" width="1480" height="60" fill="#F4EEE6"/>
+  <rect x="-200" y="1310" width="1480" height="810" fill="url(#agua6)"/>
+  <path id="ola6" fill="#8BE4F5" opacity=".55"/>
+  <g transform="translate(230 1250)"><rect x="-80" y="-80" width="160" height="80" rx="10" fill="#fff"/><rect x="-86" y="-92" width="172" height="20" rx="8" fill="#E8322F"/></g>
+  <g id="salpic6"></g>
+  <g id="nadJ"></g>
+  </g>
+  <g id="med1" transform="translate(210 560)"><circle r="118" fill="#FFD43B" stroke="#1B1530" stroke-width="8"/><circle r="88" fill="none" stroke="#E0A800" stroke-width="6"/>
+    <text y="-4" text-anchor="middle" class="t" font-size="54" fill="#1B1530">2020</text><text y="44" text-anchor="middle" class="t" font-size="40" fill="#1B1530">TOKIO</text></g>
+  <g id="med2" transform="translate(870 560)"><circle r="118" fill="#FFD43B" stroke="#1B1530" stroke-width="8"/><circle r="88" fill="none" stroke="#E0A800" stroke-width="6"/>
+    <text y="-4" text-anchor="middle" class="t" font-size="54" fill="#1B1530">2024</text><text y="44" text-anchor="middle" class="t" font-size="40" fill="#1B1530">PARÍS</text></g>
+  <g id="olimp" class="cinta" transform="translate(540 820)"><rect x="-330" y="-56" width="660" height="112" rx="56" fill="#1B1530"/><text y="20" text-anchor="middle" font-size="46">2 VECES OLÍMPICO</text></g>
+  <g id="pizJ" transform="translate(540 1650)">
+    <g id="pj1" class="cinta"><rect x="-470" y="-170" width="940" height="140" rx="26" fill="#E8322F" stroke="#1B1530" stroke-width="6"/><text x="-430" y="-78" font-size="64">100 m LIBRE</text><text x="430" y="-78" text-anchor="end" font-size="52" style="fill:#FFE9A8">1 DIC</text></g>
+    <g id="pj2" class="cinta"><rect x="-470" y="10" width="940" height="140" rx="26" fill="#1B1530" stroke="#fff" stroke-width="6"/><text x="-430" y="102" font-size="64">400 m LIBRE</text><text x="430" y="102" text-anchor="end" font-size="52" style="fill:#FFD43B">2 DIC</text></g></g>
+  <g class="cinta" id="tagJ" transform="translate(540 1100)"><rect x="-300" y="-56" width="600" height="112" rx="56" fill="#fff"/><text y="20" text-anchor="middle" font-size="52" style="fill:#E8322F">JOAQUÍN</text></g>
+</svg>
+
+<svg id="e7" class="esc" viewBox="0 0 1080 1920"><defs>
+  <linearGradient id="fondo7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4E6"/><stop offset="1" stop-color="#FFD9C2"/></linearGradient>
+  <linearGradient id="hucha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8FA3"/><stop offset="1" stop-color="#E5566F"/></linearGradient>
+</defs>
+  <g id="cam7">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#fondo7)"/>
+  <g id="rayos7"></g>
+  <circle cx="540" cy="620" r="250" fill="#FFFFFF"/>
+  <image id="logo7" href="img/logo-ipd.png" x="390" y="500" width="300" height="240"/>
+  <g id="huchaG" transform="translate(280 1380)">
+    <ellipse cx="0" cy="0" rx="150" ry="115" fill="url(#hucha)"/><circle cx="-110" cy="-20" r="28" fill="#E5566F"/><ellipse cx="-138" cy="-14" rx="26" ry="20" fill="#FF8FA3"/>
+    <circle cx="-70" cy="-50" r="10" fill="#1B1530"/><rect x="-30" y="-118" width="70" height="14" rx="7" fill="#9E2A40"/>
+    <path d="M-80 100 v40 M60 100 v40" stroke="#E5566F" stroke-width="30" stroke-linecap="round"/>
+    <g id="monedas"></g>
+    <text y="220" text-anchor="middle" class="t" font-size="40" fill="#1B1530">SUBVENCIONES</text></g>
+  <g id="tecG" transform="translate(800 1380)">
+    <rect x="-120" y="-150" width="240" height="300" rx="18" fill="#8A6A4A"/><rect x="-100" y="-130" width="200" height="260" rx="8" fill="#FFFDF7"/>
+    <rect x="-40" y="-164" width="80" height="34" rx="10" fill="#9AA3B2"/>
+    <path id="chk1" d="M-70 -60 l20 22 l40 -46" fill="none" stroke="#3BB36C" stroke-width="12" stroke-linecap="round"/>
+    <path id="chk2" d="M-70 20 l20 22 l40 -46" fill="none" stroke="#3BB36C" stroke-width="12" stroke-linecap="round"/>
+    <rect x="10" y="-60" width="70" height="10" rx="5" fill="#C9BFAF"/><rect x="10" y="20" width="70" height="10" rx="5" fill="#C9BFAF"/>
+    <g transform="translate(110 110)"><circle r="62" fill="#E8322F"/><circle r="48" fill="#fff"/><line id="crono" x1="0" y1="0" x2="0" y2="-38" stroke="#1B1530" stroke-width="7" stroke-linecap="round"/><rect x="-10" y="-80" width="20" height="18" rx="4" fill="#E8322F"/></g>
+    <text y="220" text-anchor="middle" class="t" font-size="40" fill="#1B1530">APOYO TÉCNICO</text></g>
+  </g>
+  <g id="cinta7" class="cinta" transform="translate(540 960)"><rect x="-470" y="-90" width="940" height="180" rx="32" fill="#E8322F" stroke="#1B1530" stroke-width="6"/>
+    <text y="-10" text-anchor="middle" font-size="52">PROGRAMA DE APOYO</text><text y="56" text-anchor="middle" font-size="52">AL DEPORTISTA · PAD</text></g>
+  <g id="c270" class="cinta" transform="translate(540 1135)"><rect x="-360" y="-70" width="720" height="140" rx="70" fill="#1B1530"/>
+    <text id="n3" x="-20" y="30" text-anchor="end" font-size="84" style="fill:#FFD43B">+0</text><text x="10" y="20" text-anchor="start" font-size="40">DEPORTISTAS</text></g>
+</svg>
+
+<svg id="e8" class="esc" viewBox="0 0 1080 1920"><defs>
+  <linearGradient id="amanecer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B3E8C"/><stop offset=".45" stop-color="#F0707A"/><stop offset=".8" stop-color="#FFC27A"/><stop offset="1" stop-color="#FFE3A3"/></linearGradient>
+  <linearGradient id="banP" x1="0" x2="1"><stop offset=".333" stop-color="#D91023"/><stop offset=".333" stop-color="#fff"/><stop offset=".666" stop-color="#fff"/><stop offset=".666" stop-color="#D91023"/></linearGradient>
+</defs>
+  <g id="cam8">
+  <rect x="-200" y="-200" width="1480" height="2320" fill="url(#amanecer)"/>
+  <circle id="sol8" cx="540" cy="1180" r="200" fill="#FFF1B8"/>
+  <g id="lima8"></g>
+  <path d="M540 1330 L1200 2000 L-120 2000 Z" fill="#2FB8E0"/>
+  <path d="M540 1330 L880 2000 M540 1330 L200 2000" stroke="#fff" stroke-width="10" stroke-dasharray="30 26" opacity=".85"/>
+  <path d="M540 1330 L560 2000 M540 1330 L520 2000" stroke="#E8322F" stroke-width="8"/>
+  <rect x="606" y="300" width="14" height="1040" rx="6" fill="#7A5A3E"/><circle cx="613" cy="296" r="16" fill="#FFD43B"/>
+  <path id="bandera8" fill="url(#banP)"/>
+  <g id="confeti8"></g>
+  </g>
+  <g id="lima27" transform="translate(540 760)"><text y="0" text-anchor="middle" class="t" font-size="70" fill="#fff" style="letter-spacing:4px">RUMBO A</text>
+    <text y="160" text-anchor="middle" class="t" font-size="190" fill="#fff" style="letter-spacing:-4px;paint-order:stroke;stroke:#1B1530;stroke-width:14">LIMA 2027</text></g>
+  <g id="vamos" class="cinta" transform="translate(540 1560)"><rect x="-420" y="-90" width="840" height="180" rx="40" fill="#E8322F" stroke="#1B1530" stroke-width="8"/><text y="30" text-anchor="middle" font-size="96">¡VAMOS, PERÚ!</text></g>
+  <g id="logo8"><rect x="230" y="1690" width="620" height="200" rx="34" fill="#1B1530" opacity=".85"/><image href="img/logo-ipd-completo-blanco.png" x="270" y="1708" width="540" height="164"/></g>
+</svg>
+
+<div id="velo" style="position:absolute;inset:0;background:#fff;z-index:35;pointer-events:none;opacity:0"></div>
+<div id="kara"></div>
+</div>
+<script>
+X.listo(async () => {
+  const $ = (id) => document.getElementById(id);
+  const e = (w, n) => X.debe(X.en(w, n || 1), w);
+  const A = {
+    china: e('China'), rafaela: e('Rafaela Fernandini'), joaquin: e('Joaquín Vargas'), mundial: e('Mundial de Natación'), pekin: e('Pekín'),
+    alli: e('Allí'), mil: e('mil'), paises: e('países'), rNada: e('Rafaela nada'), cincuenta: e('50'), jDos: e('Joaquín, dos'), olimp: e('olímpico'),
+    cuatro: e('400'), rForma: e('Rafaela forma'), programa: e('Programa'), n270: e('270'), subv: e('subvenciones'), tecnico: e('técnico'),
+    yeste: e('Y este Mundial'), lima: e('Lima'), vamos: e('Vamos'),
+  };
+  const ES = [['e1', 0, A.rafaela - 0.1], ['e2', A.rafaela - 0.1, A.mundial - 0.1], ['e3', A.mundial - 0.1, A.alli - 0.05], ['e4', A.alli - 0.05, A.rNada - 0.1],
+    ['e5', A.rNada - 0.1, A.jDos - 0.1], ['e6', A.jDos - 0.1, A.rForma - 0.1], ['e7', A.rForma - 0.1, A.yeste - 0.1], ['e8', A.yeste - 0.1, 99]];
+  const cortes = ES.slice(1).map((s) => s[1]);
+  cortes.forEach((t) => X.sonido(t - 0.12, 'swoosh', 0.7));
+  X.sonido(0, 'whoosh', 1);
+  [A.rafaela, A.joaquin, A.cincuenta, A.cuatro, A.olimp, A.n270, A.subv, A.tecnico, A.lima].forEach((t) => X.sonido(t, 'pop', 0.5));
+  X.sonido(A.vamos, 'feedback', 0.6);
+  const r = X.azar(12);
+  const NSv = 'http://www.w3.org/2000/svg';
+  ['cintaR', 'cintaJ', 'cinta3', 'cont1', 'cont2', 'tagR', 'pizR', 'tagJ', 'med1', 'med2', 'olimp', 'pizJ', 'cinta7', 'c270', 'huchaG', 'tecG', 'lima27', 'vamos', 'peru1', 'vivo'].forEach((id) => {
+    const el = $(id); if (!el || !el.getAttribute('transform')) return;
+    const w = document.createElementNS(NSv, 'g'); w.setAttribute('transform', el.getAttribute('transform')); el.removeAttribute('transform');
+    el.parentNode.insertBefore(w, el); w.appendChild(el); });
+  const add = (id, html) => { $(id).insertAdjacentHTML('beforeend', html); };
+
+
+  for (let i = 0; i < 40; i++) add('baldosas1', `<path d="M${-300 + i * 60} -300 V2220" stroke="#CFC6B8" stroke-width="2"/><path d="M-300 ${-300 + i * 64} H1380" stroke="#CFC6B8" stroke-width="2"/>`);
+  for (let i = 0; i < 26; i++) { const x = 80 + r() * 920, y = -200 + r() * 2300, w = 60 + r() * 120;
+    add('caus1', `<path d="M${x} ${y} q${w / 2} ${-w / 3} ${w} 0 q${-w / 4} ${w / 3} ${-w} 0" fill="none" stroke="#E9FBFF" stroke-width="6" stroke-linecap="round"/>`); }
+  [180, 420, 660, 900].forEach((x) => add('lineas1', `<rect x="${x - 10}" y="-300" width="20" height="2520" fill="#0B4F8A" opacity=".55"/><rect x="${x - 50}" y="1780" width="100" height="20" fill="#0B4F8A" opacity=".55"/>`));
+  [300, 540, 780].forEach((x) => { for (let i = 0; i < 64; i++) add('corch1', `<circle cx="${x}" cy="${-300 + i * 40}" r="15" fill="${Math.floor(i / 3) % 2 ? '#fff' : '#E8322F'}" stroke="#1B1530" stroke-width="2"/>`); });
+  const nadArriba = (traje, franja) => `<g>
+      <g class="ba1"><path d="M-46 -40 L-46 -170" stroke="#F2B48C" stroke-width="30" stroke-linecap="round"/></g>
+      <g class="ba2"><path d="M46 -40 L46 -170" stroke="#F2B48C" stroke-width="30" stroke-linecap="round"/></g>
+      <path class="pa1" d="M-22 120 L-30 230" stroke="${traje}" stroke-width="34" stroke-linecap="round"/>
+      <path class="pa2" d="M22 120 L30 230" stroke="${traje}" stroke-width="34" stroke-linecap="round"/>
+      <path d="M-30 228 l-10 30 M30 228 l10 30" stroke="#F2B48C" stroke-width="22" stroke-linecap="round"/>
+      <ellipse cx="0" cy="40" rx="62" ry="110" fill="${traje}" stroke="#1B1530" stroke-width="5"/>
+      <path d="M0 -60 V150" stroke="${franja}" stroke-width="18"/>
+      <circle cx="0" cy="-80" r="44" fill="#E8322F" stroke="#1B1530" stroke-width="5"/><path d="M-40 -66 H40" stroke="#1B1530" stroke-width="7"/>
+    </g>`;
+  add('n1a', nadArriba('#E8322F', '#FFFFFF')); add('n1b', nadArriba('#FFFFFF', '#E8322F'));
+  const arriba = (g, t, x, y) => { g.setAttribute('transform', `translate(${x} ${y.toFixed(1)}) rotate(${(5 * Math.sin(t * 4.4)).toFixed(1)})`);
+    const f = t * 4.4; g.querySelector('.ba1').setAttribute('transform', `scale(1 ${Math.cos(f).toFixed(3)}) translate(0 ${(Math.cos(f) < 0 ? 80 : 0)})`);
+    g.querySelector('.ba2').setAttribute('transform', `scale(1 ${Math.cos(f + Math.PI).toFixed(3)}) translate(0 ${(Math.cos(f + Math.PI) < 0 ? 80 : 0)})`);
+    g.querySelector('.pa1').setAttribute('transform', `rotate(${(8 * Math.sin(f * 3)).toFixed(1)} -22 120)`); g.querySelector('.pa2').setAttribute('transform', `rotate(${(-8 * Math.sin(f * 3)).toFixed(1)} 22 120)`); };
+  const nadador = (traje, gorro, fem, piel) => `
+    <g class="cuerpo">
+      <path d="M-26 150 L-30 300" stroke="${piel}" stroke-width="40" stroke-linecap="round"/>
+      <path d="M26 150 L30 300" stroke="${piel}" stroke-width="40" stroke-linecap="round"/>
+      <path d="M-62 -10 Q0 -40 62 -10 L56 150 Q0 170 -56 150 Z" fill="${fem ? traje : piel}"/>
+      ${fem ? '' : `<path d="M-58 100 L58 100 L56 160 Q0 175 -56 160 Z" fill="${traje}"/>`}
+      ${fem ? `<path d="M-30 -22 L-26 30 M30 -22 L26 30" stroke="${traje}" stroke-width="10"/>` : ''}
+      <g class="brazoI" transform="translate(-62 0)"><path d="M0 0 L-14 150" stroke="${piel}" stroke-width="34" stroke-linecap="round"/></g>
+      <g class="brazoD" transform="translate(62 0)"><path d="M0 0 L14 150" stroke="${piel}" stroke-width="34" stroke-linecap="round"/></g>
+      <rect x="-16" y="-48" width="32" height="40" fill="${piel}"/>
+      <g class="cabeza" transform="translate(0 -110)">
+        <circle r="72" fill="${piel}"/>
+        <path d="M-74 -6 Q-70 -84 0 -86 Q70 -84 74 -6 Q0 -22 -74 -6 Z" fill="${gorro}"/>
+        ${fem ? `<circle cx="-62" cy="-40" r="22" fill="${gorro}"/>` : ''}
+        <path d="M-74 4 L74 4" stroke="#1B1530" stroke-width="8"/>
+        <rect x="-50" y="-8" width="40" height="26" rx="12" fill="#2EC4F1" stroke="#1B1530" stroke-width="6"/><rect x="10" y="-8" width="40" height="26" rx="12" fill="#2EC4F1" stroke="#1B1530" stroke-width="6"/>
+        <path d="M-22 40 Q0 58 22 40" fill="none" stroke="#7A3B2E" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="-44" cy="30" r="11" fill="#F29A8A" opacity=".7"/><circle cx="44" cy="30" r="11" fill="#F29A8A" opacity=".7"/>
+      </g>
+    </g>`;
+  add('pR', `<g transform="translate(300 790) scale(1.05)">${nadador('#F0328C', '#E8322F', true, '#F2B48C')}</g>`);
+  add('pJ', `<g transform="translate(780 770) scale(1.1)">${nadador('#232A4F', '#FFFFFF', false, '#C98A62')}</g>`);
+  for (let i = 0; i < 14; i++) { const x = 20 + i * 76, y = 236 + 95 * Math.sin((x / 1080) * Math.PI);
+    add('banderines', `<path class="bdn" data-x="${x}" data-y="${y.toFixed(0)}" d="M${x} ${y.toFixed(0)} l30 0 l-15 58 z" fill="${i % 2 ? '#fff' : '#E8322F'}"/>`); }
+  for (let k = 0; k < 3; k++) for (let i = 0; i < 30; i++) add('corch2', `<circle cx="${-40 + i * 40}" cy="${1420 + k * 200}" r="14" fill="${Math.floor(i / 3) % 2 ? '#fff' : '#E8322F'}"/>`);
+
+  for (let i = 0; i < 70; i++) add('estrellas', `<circle class="st" cx="${(r() * 1080).toFixed(0)}" cy="${(r() * 900).toFixed(0)}" r="${(2 + r() * 4).toFixed(1)}" fill="#fff"/>`);
+  const colsEd = ['#E89A6B', '#8FB8D9', '#E3796B', '#F0C27A', '#B49ACB', '#E8A3B4'];
+  let xe = -40; while (xe < 1100) { const w = 110 + r() * 90, h = 260 + r() * 320, c = colsEd[Math.floor(r() * colsEd.length)];
+    let win = ''; for (let yy = 1480 - h + 40; yy < 1440; yy += 62) for (let xx = xe + 20; xx < xe + w - 30; xx += 46) win += `<rect x="${xx.toFixed(0)}" y="${yy.toFixed(0)}" width="26" height="34" rx="3" fill="${r() > .35 ? '#FFE08A' : '#2E2750'}"/>`;
+    add('sky3', `<rect x="${xe.toFixed(0)}" y="${(1480 - h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${c}" stroke="#1B1530" stroke-width="5"/>${win}`); xe += w + 6; }
+  for (let i = 0; i < 46; i++) { const x = 140 + r() * 800, y = 980 + r() * 520, rr = 30 + r() * 40;
+    add('burbujas3', `<circle class="bu" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${rr.toFixed(0)}" fill="#E9F8FF" stroke="#7CC4F0" stroke-width="5" opacity=".75"/>`); }
+  for (let i = 0; i < 9; i++) add('farolas3', `<rect x="${60 + i * 120}" y="1530" width="8" height="120" fill="#5A4F72"/><circle cx="${64 + i * 120}" cy="1526" r="16" fill="#FFE08A"/>`);
+
+  const colPub = ['#E8322F', '#FFFFFF', '#FFD43B', '#4FA6E8', '#5BE49B', '#B49ACB', '#F29A8A', '#FF8A3D'];
+  for (let f = 0; f < 11; f++) { const y = 380 + f * 88; add('publico', `<rect x="-200" y="${y + 40}" width="1480" height="48" fill="${f % 2 ? '#24508A' : '#2A5C9C'}"/>`);
+    for (let i = 0; i < 16; i++) { const x = -20 + i * 72 + (f % 2) * 36, c = colPub[Math.floor(r() * colPub.length)], piel = ['#F2B48C', '#C98A62', '#8D5A3B', '#F5D0B0'][Math.floor(r() * 4)];
+      add('publico', `<g class="fan" data-k="${r().toFixed(3)}" data-x="${x}" data-y="${y}" transform="translate(${x} ${y})"><rect x="-24" y="10" width="48" height="40" rx="14" fill="${c}"/><circle cy="0" r="20" fill="${piel}"/>${r() > .8 ? `<rect x="18" y="-40" width="34" height="24" fill="${r() > .5 ? '#E8322F' : '#FFD43B'}"/><path d="M18 -40 V20" stroke="#333" stroke-width="3"/>` : ''}</g>`); } }
+  for (let i = 0; i < 5; i++) add('focos4', `<path class="foco" d="M${100 + i * 220} -50 L${40 + i * 220} 1330 L${200 + i * 220} 1330 Z" fill="#FFFFFF" opacity=".07"/><circle cx="${100 + i * 220}" cy="-10" r="40" fill="#FFF4C8"/>`);
+  for (let k = 0; k < 4; k++) for (let i = 0; i < 30; i++) add('carr4', `<circle cx="${-40 + i * 40}" cy="${1480 + k * 160}" r="12" fill="${Math.floor(i / 3) % 2 ? '#fff' : '#E8322F'}"/>`);
+
+  for (let i = 0; i < 6; i++) add('rayos5', `<path class="ray" d="M${80 + i * 190} -100 L${20 + i * 190} 1700 L${140 + i * 190} 1700 Z" fill="#fff" opacity=".08"/>`);
+  for (let i = 0; i < 28; i++) add('baldosas5', `<path d="M${-200 + i * 60} 1650 V2000" stroke="#0A5A92" stroke-width="3"/>`);
+  for (let i = 0; i < 40; i++) add('burb5', `<circle class="bb" data-x="${(r() * 1080).toFixed(0)}" data-v="${(80 + r() * 160).toFixed(0)}" data-f="${r().toFixed(3)}" r="${(5 + r() * 12).toFixed(1)}" fill="none" stroke="#E9FBFF" stroke-width="4" opacity=".8"/>`);
+  const nadandoH = (traje, gorro, piel, fem) => `
+    <g class="nad">
+      <path class="pk1" d="M-150 10 L-290 0" stroke="${piel}" stroke-width="36" stroke-linecap="round"/><path class="pk2" d="M-150 30 L-290 40" stroke="${piel}" stroke-width="36" stroke-linecap="round"/>
+      <ellipse cx="-40" cy="20" rx="140" ry="52" fill="${fem ? traje : piel}"/>${fem ? '' : `<ellipse cx="-140" cy="20" rx="48" ry="46" fill="${traje}"/>`}
+      <g class="br1" transform="translate(40 0)"><path d="M0 0 L150 0" stroke="${piel}" stroke-width="30" stroke-linecap="round"/></g>
+      <g class="br2" transform="translate(40 30)"><path d="M0 0 L150 0" stroke="${piel}" stroke-width="30" stroke-linecap="round" opacity=".85"/></g>
+      <g transform="translate(140 -4)"><circle r="56" fill="${piel}"/><path d="M-50 -30 Q0 -70 52 -24 Q20 -10 -50 -30 Z" fill="${gorro}" transform="rotate(25)"/>
+        <rect x="14" y="-10" width="34" height="22" rx="10" fill="#2EC4F1" stroke="#1B1530" stroke-width="5"/></g>
+    </g>`;
+  add('nadR', nadandoH('#F0328C', '#E8322F', '#F2B48C', true));
+  add('nadJ', `<g id="jSalto">${nadandoH('#232A4F', '#FFFFFF', '#C98A62', false)}</g>`);
+
+  for (let i = 0; i < 16; i++) add('rayos7', `<path d="M540 620 L${(540 + 900 * Math.cos(i / 16 * 6.283)).toFixed(0)} ${(620 + 900 * Math.sin(i / 16 * 6.283)).toFixed(0)} L${(540 + 900 * Math.cos((i + .45) / 16 * 6.283)).toFixed(0)} ${(620 + 900 * Math.sin((i + .45) / 16 * 6.283)).toFixed(0)} Z" fill="#FFB38A" opacity=".2"/>`);
+  for (let i = 0; i < 6; i++) add('monedas', `<g class="mon" data-i="${i}"><ellipse rx="30" ry="30" fill="#FFD43B" stroke="#C99400" stroke-width="6"/><text y="11" text-anchor="middle" class="t" font-size="30" fill="#C99400">S/</text></g>`);
+
+  let xl = -60; while (xl < 1120) { const w = 80 + r() * 90, h = 120 + r() * 200; add('lima8', `<rect x="${xl.toFixed(0)}" y="${(1330 - h).toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="#7C4A86" opacity=".85"/>`); xl += w + 4; }
+  for (let i = 0; i < 80; i++) add('confeti8', `<rect class="cf" data-x="${(r() * 1080).toFixed(0)}" data-v="${(300 + r() * 400).toFixed(0)}" data-d="${(r() * .8).toFixed(2)}" data-w="${(r() * 6).toFixed(2)}" width="${(16 + r() * 14).toFixed(0)}" height="${(26 + r() * 18).toFixed(0)}" fill="${['#E8322F', '#FFFFFF', '#FFD43B', '#2FB8E0'][i % 4]}"/>`);
+
+  // subtítulos karaoke arriba
+  const P = X.TL.palabras, trozos = []; let cur = [];
+  P.forEach((p, i) => { cur.push(p); const sig = P[i + 1]; if (/[.,;:!?…]$/.test(p.w) || !sig || sig.s - p.e > 0.35 || cur.length >= 5) { trozos.push(cur); cur = []; } });
+  for (let i = trozos.length - 1; i > 0; i--) if (trozos[i].length === 1 && trozos[i - 1].length <= 6 && !/[.!?]$/.test(trozos[i - 1][trozos[i - 1].length - 1].w)) { trozos[i - 1].push(...trozos[i]); trozos.splice(i, 1); }
+  const CL = new Set(['china!', 'pekín.', 'mil', '200', '100', '50', '400.', 'olímpico,', 'ipd,', '270', 'lima', '2027.', 'perú!']);
+  let ultT = -2; const kara = $('kara');
+  const dibujaKara = (t) => {
+    const i = trozos.findIndex((tr, j) => t >= tr[0].s - 0.05 && t < (trozos[j + 1] ? trozos[j + 1][0].s - 0.05 : tr[tr.length - 1].e + 0.8));
+    if (i !== ultT) { ultT = i; kara.innerHTML = i < 0 ? '' : '<span class="placa">' + trozos[i].map((p) => `<span data-s="${p.s}" class="${CL.has(p.w.toLowerCase()) ? 'cl' : ''}">${p.w.replace(/[,;:…]$/, '')}</span>`).join(' ') + '</span>'; }
+    kara.querySelectorAll('span[data-s]').forEach((s) => s.classList.toggle('ya', t >= +s.dataset.s - 0.03));
+  };
+  const cuenta = (el, t, t0, dur, hasta, pre) => { el.textContent = pre + String(Math.round(hasta * X.C.out(X.seg(t, t0, t0 + dur)))).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  const zoom = (el, t, a, b, z0, z1, cx = 540, cy = 960) => { const z = X.lerp(z0, z1, X.C.inOut(X.seg(t, a, b)));
+    el.setAttribute('transform', `translate(${cx} ${cy}) scale(${z.toFixed(4)}) translate(${-cx} ${-cy})`); };
+  const anim = (g, t, x, y, fase, esc = 1) => { g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${esc})`);
+    g.querySelector('.br1').setAttribute('transform', `translate(40 0) rotate(${((t * 260 + fase) % 360).toFixed(1)})`);
+    g.querySelector('.br2').setAttribute('transform', `translate(40 30) rotate(${((t * 260 + fase + 180) % 360).toFixed(1)})`);
+    g.querySelector('.pk1').setAttribute('transform', `rotate(${(10 * Math.sin(t * 14)).toFixed(1)} -150 10)`);
+    g.querySelector('.pk2').setAttribute('transform', `rotate(${(-10 * Math.sin(t * 14)).toFixed(1)} -150 30)`); };
+
+  return (t) => {
+    ES.forEach(([id, a, b]) => { $(id).style.display = t >= a && t < b ? 'block' : 'none'; });
+    const ult = cortes.filter((c) => c <= t + 0.04).pop();
+    $('velo').style.opacity = ult != null && t - ult < 0.2 ? (0.6 * (1 - (t - ult) / 0.2)).toFixed(2) : '0';
+
+    // E1 · piscina cenital ilustrada
+    zoom($('cam1'), t, 0, A.rafaela, 1.18, 1.0, 540, 960);
+    $('cam1').setAttribute('transform', $('cam1').getAttribute('transform') + ` rotate(${(4 * X.seg(t, 0, A.rafaela)).toFixed(2)} 540 960)`);
+    document.querySelectorAll('#caus1 path').forEach((p, i) => { p.setAttribute('transform', `translate(${(14 * Math.sin(t * 1.3 + i)).toFixed(1)} ${(10 * Math.cos(t * 1.1 + i * 0.7)).toFixed(1)})`); p.setAttribute('opacity', (0.25 + 0.2 * Math.sin(t * 2 + i)).toFixed(2)); });
+    [['n1a', 420, 0], ['n1b', 660, 0.35]].forEach(([id, x, d]) => { const y = 1500 - (t + d) * 230; arriba($(id).firstElementChild, t + d, x, y); });
+    $('estela1').innerHTML = [[420, 0], [660, 0.35]].map(([x, d]) => Array.from({ length: 7 }, (_, k) => { const y = 1500 - (t + d) * 230 + 150 + k * 46; return `<ellipse cx="${(x + 14 * Math.sin(t * 9 + k)).toFixed(0)}" cy="${y.toFixed(0)}" rx="${(30 - k * 3).toFixed(0)}" ry="14" fill="#E9FBFF" opacity="${(0.7 - k * 0.09).toFixed(2)}"/>`; }).join('')).join('');
+    $('punto').setAttribute('opacity', Math.sin(t * 9) > 0 ? '1' : '.3');
+    X.anima($('vivo'), t, { entra: 0.15, dur: 0.4, desde: { y: 40 }, curva: 'blando' });
+    X.anima($('peru1'), t, { entra: A.china - 1.9, dur: 0.45, desde: { s: 0.4, r: -6, blur: 12 }, curva: 'blando' });
+
+    zoom($('cam2'), t, A.rafaela - 0.1, A.mundial, 1.12, 1.0, 540, 1000);
+    $('aguja2').setAttribute('transform', `rotate(${(t * 40).toFixed(1)})`);
+    $('haz2').setAttribute('opacity', (0.75 + 0.25 * Math.sin(t * 1.3)).toFixed(2));
+    document.querySelectorAll('#banderines .bdn').forEach((b, i) => b.setAttribute('transform', `rotate(${(8 * Math.sin(t * 3 + i)).toFixed(1)} ${+b.dataset.x + 15} ${b.dataset.y})`));
+    $('ola2').setAttribute('d', X.ola(-200, 1280, 1330, 2000, t, { amp: 10, largo: 120, vel: 2.4 }));
+    [['pR', A.rafaela], ['pJ', A.joaquin]].forEach(([id, a], k) => { const g = $(id); X.anima(g, t, { entra: a - 0.15, dur: 0.5, desde: { y: 160, blur: 14 }, curva: 'blando' });
+      g.querySelector('.cabeza').setAttribute('transform', `translate(0 -110) rotate(${(4 * Math.sin(t * 2 + k)).toFixed(1)})`);
+      g.querySelector('.brazoI').setAttribute('transform', `translate(-62 0) rotate(${(10 * Math.sin(t * 3 + k)).toFixed(1)})`);
+      g.querySelector('.brazoD').setAttribute('transform', `translate(62 0) rotate(${(-10 * Math.sin(t * 3 + k)).toFixed(1)})`); });
+    X.anima($('cintaR'), t, { entra: A.rafaela, dur: 0.4, desde: { x: -400, r: -6, blur: 12 }, curva: 'blando' });
+    X.anima($('cintaJ'), t, { entra: A.joaquin, dur: 0.4, desde: { x: 400, r: 6, blur: 12 }, curva: 'blando' });
+
+    zoom($('cam3'), t, A.mundial - 0.1, A.alli, 1.0, 1.12, 540, 1250);
+    document.querySelectorAll('#estrellas .st').forEach((s, i) => s.setAttribute('opacity', (0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i))).toFixed(2)));
+    document.querySelectorAll('#burbujas3 .bu').forEach((b, i) => b.setAttribute('opacity', (0.45 + 0.4 * Math.abs(Math.sin(t * 1.5 + i * 0.7))).toFixed(2)));
+    const ru = $('ruta3'), L = ru.getTotalLength(), ua = X.C.inOut(X.seg(t, A.mundial, A.pekin + 0.3)), pt = ru.getPointAtLength(L * ua), pt2 = ru.getPointAtLength(Math.min(L, L * ua + 2));
+    $('avion').setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) rotate(${(Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 57.3).toFixed(1)})`);
+    X.traza(ru, t, A.mundial, A.pekin + 0.3 - A.mundial, 'inOut');
+    X.anima($('cinta3'), t, { entra: A.mundial + 0.3, dur: 0.45, desde: { y: 120, blur: 12 }, curva: 'blando' });
+
+    zoom($('cam4'), t, A.alli, A.rNada, 1.08, 1.0, 540, 900);
+    document.querySelectorAll('#publico .fan').forEach((f) => { const sal = Math.max(0, Math.sin(t * 7 + +f.dataset.k * 20)) * 14;
+      f.setAttribute('transform', `translate(${f.dataset.x} ${(+f.dataset.y - sal).toFixed(1)})`); });
+    document.querySelectorAll('.foco').forEach((f, i) => f.setAttribute('opacity', (0.05 + 0.05 * Math.sin(t * 2 + i)).toFixed(3)));
+    X.anima($('cont1'), t, { entra: A.mil - 0.3, dur: 0.4, desde: { s: 0.5, blur: 14 }, curva: 'blando' }); cuenta($('n1'), t, A.mil - 0.3, 0.9, 1000, '+');
+    X.anima($('cont2'), t, { entra: A.paises - 0.6, dur: 0.4, desde: { s: 0.5, blur: 14 }, curva: 'blando' }); cuenta($('n2'), t, A.paises - 0.6, 0.8, 200, '~');
+
+    $('sup5').setAttribute('d', X.ola(-200, 1280, 120, -200, t, { amp: 14, largo: 140, vel: 2 }));
+    document.querySelectorAll('.ray').forEach((p, i) => p.setAttribute('opacity', (0.05 + 0.06 * Math.abs(Math.sin(t * 1.2 + i))).toFixed(3)));
+    anim($('nadR').firstElementChild, t, X.lerp(-300, 1400, X.seg(t, A.rNada - 0.1, A.jDos)), 640 + 10 * Math.sin(t * 4), 0, 1.5);
+    document.querySelectorAll('#burb5 .bb').forEach((b) => { const v = +b.dataset.v, f = +b.dataset.f, y = 1650 - ((t * v + f * 1700) % 1700);
+      b.setAttribute('cx', (+b.dataset.x + 12 * Math.sin(t * 3 + f * 10)).toFixed(1)); b.setAttribute('cy', y.toFixed(1)); });
+    X.anima($('tagR'), t, { entra: A.rNada, dur: 0.35, desde: { s: 0.4 }, curva: 'blando' });
+    X.anima($('pizR'), t, { entra: A.rNada + 0.3, dur: 0.45, desde: { y: 120, blur: 12 }, curva: 'firme' });
+    X.anima($('pr1'), t, { entra: A.rNada + 0.5, dur: 0.4, desde: { x: -300, blur: 12 }, curva: 'blando' });
+    X.anima($('pr2'), t, { entra: A.cincuenta - 0.05, dur: 0.4, desde: { x: 300, blur: 12 }, curva: 'blando' });
+
+    $('ola6').setAttribute('d', X.ola(-200, 1280, 1320, 2000, t, { amp: 10, largo: 120, vel: 2.4 }));
+    const us = X.seg(t, A.jDos, A.jDos + 1.2), js = $('jSalto');
+    if (us < 1) { const x = X.lerp(260, 620, us), y = 1080 - 360 * Math.sin(us * Math.PI) + 260 * us; js.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(-20 + 60 * us).toFixed(1)}) scale(1.05)`);
+      js.querySelector('.br1').setAttribute('transform', 'translate(40 0) rotate(-10)'); js.querySelector('.br2').setAttribute('transform', 'translate(40 30) rotate(-4)'); }
+    else anim(js, t, X.lerp(620, 1300, X.seg(t, A.jDos + 1.2, A.rForma)), 1370 + 8 * Math.sin(t * 4), 90, 1.05);
+    const sp = X.seg(t, A.jDos + 1.1, A.jDos + 1.8);
+    $('salpic6').innerHTML = sp > 0 && sp < 1 ? Array.from({ length: 10 }, (_, i) => { const a = -Math.PI * (0.15 + 0.7 * i / 9), d = 40 + 160 * sp; return `<circle cx="${(640 + Math.cos(a) * d).toFixed(0)}" cy="${(1320 + Math.sin(a) * d * 1.2 + 200 * sp * sp).toFixed(0)}" r="${(16 * (1 - sp) + 4).toFixed(1)}" fill="#E9FBFF"/>`; }).join('') : '';
+    X.anima($('tagJ'), t, { entra: A.jDos, dur: 0.35, desde: { s: 0.4 }, curva: 'blando' });
+    X.anima($('med1'), t, { entra: A.olimp - 0.45, dur: 0.4, desde: { s: 0.2, r: -60 }, curva: 'blando' });
+    X.anima($('med2'), t, { entra: A.olimp - 0.2, dur: 0.4, desde: { s: 0.2, r: 60 }, curva: 'blando' });
+    X.anima($('olimp'), t, { entra: A.olimp, dur: 0.35, desde: { y: 40, blur: 10 } });
+    X.anima($('pj1'), t, { entra: A.cuatro - 0.7, dur: 0.4, desde: { x: -300, blur: 12 }, curva: 'blando' });
+    X.anima($('pj2'), t, { entra: A.cuatro - 0.05, dur: 0.4, desde: { x: 300, blur: 12 }, curva: 'blando' });
+
+    $('rayos7').setAttribute('transform', `rotate(${(t * 8).toFixed(1)} 540 620)`);
+    X.anima($('logo7'), t, { entra: A.rForma, dur: 0.5, desde: { s: 0.4, blur: 14 }, curva: 'blando' });
+    X.anima($('cinta7'), t, { entra: A.programa - 0.1, dur: 0.45, desde: { x: -500, r: -5, blur: 12 }, curva: 'blando' });
+    X.anima($('c270'), t, { entra: A.n270 - 0.6, dur: 0.4, desde: { s: 0.4, blur: 12 }, curva: 'blando' }); cuenta($('n3'), t, A.n270 - 0.6, 0.9, 270, '+');
+    X.anima($('huchaG'), t, { entra: A.programa + 0.6, dur: 0.45, desde: { y: 200, blur: 12 }, curva: 'blando' });
+    document.querySelectorAll('.mon').forEach((m) => { const i = +m.dataset.i, tt = t - A.subv - i * 0.18, u = ((tt % 1.1) + 1.1) % 1.1;
+      m.setAttribute('transform', tt < 0 ? 'translate(0 -400) scale(0)' : `translate(${(20 * Math.sin(i)).toFixed(0)} ${(-320 + 220 * u * u / 1.21).toFixed(1)}) scale(${(1 - 0.5 * X.seg(u, 0.85, 1.1)).toFixed(2)})`); });
+    X.anima($('tecG'), t, { entra: A.programa + 1.3, dur: 0.45, desde: { y: 200, blur: 12 }, curva: 'blando' });
+    X.traza($('chk1'), t, A.tecnico - 0.3, 0.3); X.traza($('chk2'), t, A.tecnico, 0.3);
+    $('crono').setAttribute('transform', `rotate(${(t * 360 % 360).toFixed(0)})`);
+
+    zoom($('cam8'), t, A.yeste - 0.1, X.dur, 1.08, 1.0, 540, 1200);
+    $('sol8').setAttribute('cy', (1260 - 120 * X.C.out(X.seg(t, A.yeste, A.vamos))).toFixed(1));
+    let d = 'M620 310'; for (let i = 0; i <= 12; i++) d += ` L${620 + i * 25} ${(310 + 14 * Math.sin(i * 0.6 - t * 6) * (i / 12)).toFixed(1)}`;
+    for (let i = 12; i >= 0; i--) d += ` L${620 + i * 25} ${(510 + 14 * Math.sin(i * 0.6 - t * 6) * (i / 12)).toFixed(1)}`;
+    $('bandera8').setAttribute('d', d + ' Z');
+    X.anima($('lima27'), t, { entra: A.yeste + 0.25, dur: 0.5, desde: { s: 1.6, blur: 20 }, curva: 'firme' });
+    X.anima($('vamos'), t, { entra: A.vamos - 0.05, dur: 0.4, desde: { s: 0.4, r: -8 }, curva: 'blando' });
+    X.anima($('logo8'), t, { entra: A.vamos + 0.6, dur: 0.5, desde: { y: 40, blur: 10 } });
+    document.querySelectorAll('.cf').forEach((c) => { const tt = t - A.lima - +c.dataset.d, w = +c.dataset.w;
+      c.setAttribute('opacity', tt > 0 ? '1' : '0'); c.setAttribute('transform', `translate(${(+c.dataset.x + 40 * Math.sin(tt * 3 + w)).toFixed(1)} ${(-80 + tt * +c.dataset.v).toFixed(1)}) rotate(${(tt * 220 + w * 60).toFixed(0)})`); });
+
+    dibujaKara(t);
+  };
+});
+</script></body></html>

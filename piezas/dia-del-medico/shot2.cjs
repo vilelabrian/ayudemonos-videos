@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});await p.goto('file://'+__dirname+'/pieza2.html');await p.waitForTimeout(500);await p.screenshot({path:'dia-del-medico-2.png'});await b.close();})();

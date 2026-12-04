@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1080px;height:1350px;overflow:hidden;font-family:'Inter';}
+.cielo{position:absolute;inset:0;background:linear-gradient(180deg,#1a2a8a 0%,#143d77 30%,#1d668a 55%,#2a8a8a 100%)}
+.bg{position:absolute;left:0;bottom:0;width:1080px;height:1120px;background:url(foto.png) center top/cover;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 300px)}
+.arco{position:absolute;inset:0;background:radial-gradient(ellipse 900px 500px at 80% 30%,rgba(255,255,255,.08),transparent 70%)}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,34,120,.55) 0%,rgba(26,34,120,.15) 30%,rgba(0,0,0,0) 45%);}
+.fecha{position:absolute;top:50px;left:50%;transform:translateX(-50%);background:#132a5c;padding:14px 46px;color:#fff;font-size:40px;white-space:nowrap}
+.fecha b{font-weight:800;font-size:46px;margin-right:6px}
+h1{position:absolute;top:150px;left:0;right:0;margin:0;text-align:center;color:#fff;font-family:'Caladea',serif;font-weight:400;line-height:1.0;text-shadow:0 6px 24px rgba(0,20,60,.45)}
+h1 .a{font-size:88px;display:block}h1 .c{font-size:80px;display:block;margin:-6px 0}h1 .b{font-size:150px;display:block;letter-spacing:1px}
+.fx{position:absolute;inset:0;width:1080px;height:1350px;pointer-events:none}
+.pie{position:absolute;left:0;right:0;bottom:0;height:135px;background:#fff;border-radius:30px 30px 0 0;display:flex;align-items:center;justify-content:center;gap:26px;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.pie img{height:88px}
+.sep{width:2px;height:90px;background:#6A6BAA}
+.lema{color:#6A6BAA;font-style:italic;font-size:31px;line-height:1.15;font-family:'Inter'}
+</style></head><body>
+<div class="cielo"></div><div class="bg"></div><div class="arco"></div><div class="sh"></div>
+<div class="fecha"><b>3</b> de diciembre</div>
+<h1><span class="a">Día Internacional</span><span class="c">del</span><span class="b">Médico</span></h1>
+<svg class="fx" viewBox="0 0 1080 1350">
+ <defs>
+  <radialGradient id="gl"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".25" stop-color="#d9fff4" stop-opacity=".8"/><stop offset="1" stop-color="#7fffd8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gh"><stop offset="0" stop-color="#fff3e0"/><stop offset=".3" stop-color="#ff9a7a" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a6a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="tr" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#bfffe9" stop-opacity="0"/><stop offset="1" stop-color="#eafff8" stop-opacity=".95"/></linearGradient>
+  <linearGradient id="hoja" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f9e44"/><stop offset="1" stop-color="#a8f06a"/></linearGradient>
+  <filter id="bl"><feGaussianBlur stdDeviation="6"/></filter><filter id="bl2"><feGaussianBlur stdDeviation="2"/></filter>
+ </defs>
+ <g fill="none" stroke="#fff" stroke-width="1.6" opacity=".22">
+  <path d="M-50 700 Q300 420 760 470 T1150 300"/><path d="M-40 520 Q200 380 420 430"/>
+ </g>
+ <!-- estela de luz desde el estetoscopio hacia la hoja -->
+ <path d="M384 1092 C440 930 520 760 650 640" stroke="url(#tr)" stroke-width="10" fill="none" filter="url(#bl)" opacity=".8"/>
+ <path d="M384 1092 C440 930 520 760 650 640" stroke="url(#tr)" stroke-width="3" fill="none"/>
+ <circle cx="660" cy="632" r="70" fill="url(#gl)" opacity=".75"/>
+ <g transform="translate(662 628) rotate(-28)"><path d="M0 0 C30 -40 90 -42 118 -20 C88 12 32 22 0 0 Z" fill="url(#hoja)"/><path d="M2 0 C40 -14 80 -20 116 -20" stroke="#e6ffd0" stroke-width="2.5" fill="none" opacity=".8"/></g>
+ <!-- brillo cálido con corazón en el estetoscopio -->
+ <circle cx="382" cy="1104" r="70" fill="url(#gh)" opacity=".7"/>
+ <path transform="translate(382 1098) scale(.75)" d="M0 14 C-22 -2 -24 -20 -12 -26 C-4 -30 0 -22 0 -18 C0 -22 4 -30 12 -26 C24 -20 22 -2 0 14 Z" fill="#fff" opacity=".95" filter="url(#bl2)"/>
+ <path transform="translate(382 1098) scale(.75)" d="M0 14 C-22 -2 -24 -20 -12 -26 C-4 -30 0 -22 0 -18 C0 -22 4 -30 12 -26 C24 -20 22 -2 0 14 Z" fill="#fff"/>
+ <g fill="#fff">
+  <circle cx="560" cy="760" r="3" opacity=".9"/><circle cx="610" cy="700" r="2" opacity=".8"/><circle cx="700" cy="600" r="2.5" opacity=".7"/><circle cx="480" cy="880" r="2" opacity=".7"/><circle cx="740" cy="660" r="1.8" opacity=".6"/>
+ </g>
+</svg>
+<div class="pie"><img src="logo-c.png"><div class="sep"></div><div class="lema">Comunidad terapéutica líder<br>en tratamiento de adicciones</div></div>
+</body></html>
