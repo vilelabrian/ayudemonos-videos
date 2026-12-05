@@ -79,14 +79,16 @@ X.listo(async () => {
   const $ = (id) => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
   const e = (w, n) => X.debe(X.en(w, n || 1), w);
   // ======== anclas ========
-  const A = { tij: e('Tijuana'), ninos: e('niños'), hosp: e('hospital'), uni: e('Universidad'), fotos: e('fotos'), gusta: e('gusta'), se: e('se activó'), circ: e('circuito'), cereb: e('cerebro'),
+  const A = { tij: e('Tijuana'), ninos: e('niños', 2), hosp: e('hospital'), uni: e('Universidad'), fotos: e('fotos'), gusta: e('gusta'), se: e('se activó'), circ: e('circuito'), cereb: e('cerebro'),
     segun: e('Según'), enc: e('encuesta'), eeuu: e('Estados'), n205: e('205'), dia: e('día'), casi: e('Casi'), mitad: e('mitad'), tiempo: e('tiempo'), dos: e('Dos'), vibrar: e('vibrar'), sin: e('sin que'),
     ya: e('Ya'), sientes: e('sientes'), busca: e('busca'), te: e('Te lo') };
+  const H = X.debe(X.en('¿Cuántas'), '¿Cuántas');
   const ES = [['e1', 0, A.tij - 0.25], ['e2', A.tij - 0.25, A.hosp - 0.35], ['e3', A.hosp - 0.35, A.uni - 0.3], ['e4', A.uni - 0.3, A.se - 0.15], ['e5', A.se - 0.15, A.segun - 0.2],
     ['e6', A.segun - 0.2, A.casi - 0.2], ['e7', A.casi - 0.2, A.dos - 0.2], ['e8', A.dos - 0.2, A.ya - 0.2], ['e9', A.ya - 0.2, A.te - 0.25], ['e10', A.te - 0.25, 99]];
   const cortes = ES.slice(1).map((s) => s[1]);
   // ---- sonido ----
-  X.sonido(0, 'whoosh', 1); [0.35, 1.0, 1.7, 2.5, 3.3].forEach((t, i) => X.sonido(t, 'notificacion', 0.45 + 0.05 * (i % 2)));
+  X.sonido(0, 'whoosh', 1); X.sonido(0.05, 'feedback', 0.5); X.sonido(0.32, 'pop', 0.6); X.sonido(2.0, 'pop', 0.6); X.sonido(H - 0.3, 'whoosh', 0.7); X.sonido(H - 0.12, 'swoosh', 0.7);
+  [0.35, 1.0, 1.7].forEach((t, i) => X.sonido(H + t, 'notificacion', 0.45 + 0.05 * (i % 2)));
   cortes.forEach((t) => { X.sonido(t - 0.12, 'swoosh', 0.7); X.sonido(t - 0.3, 'whoosh', 0.6); });
   X.sonido(A.tij, 'pop', 0.6); X.sonido(A.tij + 1.4, 'click', 0.6); X.sonido(A.ninos + 0.6, 'pop', 0.55);
   X.sonido(A.hosp, 'teclado', 0.3); X.sonido(A.hosp + 1.6, 'feedback', 0.4);
@@ -234,7 +236,7 @@ X.listo(async () => {
       <rect x="-200" y="-380" width="400" height="760" rx="56" fill="#16122C" stroke="#6A6BAA" stroke-width="6"/>
       <rect x="-176" y="-350" width="352" height="700" rx="40" fill="#0B0A1F"/><rect x="-176" y="-350" width="352" height="700" rx="40" fill="url(#gPant)" opacity=".18"/>
       <rect x="-50" y="-340" width="100" height="22" rx="11" fill="#16122C"/>
-      <g id="notis1">${[['❤', 'Nuevo «me gusta»', '#FF4F8B'], ['💬', 'Tienes 3 mensajes', '#26AEA0'], ['▶', 'Video recomendado', '#F28C28'], ['🔔', 'Te mencionaron', '#6A6BAA'], ['❤', '+12 «me gusta»', '#FF4F8B']].map(([ic, tx, c], i) => `<g class="nt" data-i="${i}" style="opacity:0"><rect x="-160" y="-30" width="320" height="86" rx="20" fill="#fff"/><circle cx="-116" cy="13" r="26" fill="${c}"/><text x="-116" y="24" text-anchor="middle" font-size="28" fill="#fff">${ic}</text><text x="-78" y="22" class="tx" font-size="24" fill="#1E1830">${tx}</text></g>`).join('')}</g>
+      <g id="notis1">${[['❤', 'Nuevo «me gusta»', '#FF4F8B'], ['💬', 'Tienes 3 mensajes', '#26AEA0'], ['▶', 'Video recomendado', '#F28C28'], ['🔔', 'Te mencionaron', '#6A6BAA'], ['❤', '+12 «me gusta»', '#FF4F8B']].map(([ic, tx, c], i) => `<g class="nt" data-i="${i}" style="opacity:0"><rect x="-160" y="-30" width="320" height="86" rx="20" fill="#fff"/><circle cx="-116" cy="13" r="26" fill="${c}"/><text x="-116" y="24" text-anchor="middle" font-size="28" fill="#fff">${ic}</text><text x="-80" y="22" class="tx" font-size="21" fill="#1E1830">${tx}</text></g>`).join('')}</g>
       <rect x="-70" y="340" width="140" height="8" rx="4" fill="#fff" opacity=".5"/></g>
       <g id="ondas1" fill="none" stroke="#7FE3FF" stroke-width="8" stroke-linecap="round"><path d="M-240 -120 q-30 60 0 120"/><path d="M-280 -150 q-44 90 0 180"/><path d="M240 -120 q30 60 0 120"/><path d="M280 -150 q44 90 0 180"/></g></g></g>`);
   hud.insertAdjacentHTML('beforeend', `<g transform="translate(540 300)"><g class="fl"><g id="tit" class="cinta" style="opacity:0"><rect x="-480" y="-130" width="960" height="260" rx="40" fill="#fff" stroke="#1E1830" stroke-width="8" filter="url(#sombra)"/>${brillo(-480, -130, 960, 260, 40)}
@@ -332,7 +334,7 @@ X.listo(async () => {
   hud.insertAdjacentHTML('beforeend', `<g transform="translate(540 330)"><g class="fl"><g id="bar7" style="opacity:0" filter="url(#sombra)"><rect x="-470" y="-140" width="940" height="280" rx="30" fill="#fff" stroke="#1E1830" stroke-width="6"/>${brillo(-470, -140, 940, 280, 30)}
     <text x="-420" y="-64" class="tx" font-size="36" fill="#1E1830">ADOLESCENTES CONECTADOS</text><text x="-420" y="-22" class="tx" font-size="36" fill="#6A6BAA">«CASI TODO EL TIEMPO»</text>
     <rect x="-420" y="10" width="640" height="70" rx="35" fill="#E7E5F2"/><rect id="bf7" x="-420" y="10" width="0" height="70" rx="35" fill="url(#tVerde)"/>
-    <text id="p7" x="380" y="72" text-anchor="middle" class="tx" font-size="96" fill="url(#tVerde)" stroke="#1E1830" stroke-width="8" paint-order="stroke" filter="url(#duro)">0%</text>
+    <text id="p7" x="342" y="70" text-anchor="middle" class="tx" font-size="80" fill="url(#tVerde)" stroke="#1E1830" stroke-width="8" paint-order="stroke" filter="url(#duro)">0%</text>
     <text x="-420" y="118" class="ficha" font-size="24" fill="#8A85A0">Fuente: Pew Research Center, EE. UU., 2024</text></g></g></g>`);
 
   // ===== E8 · 2 de cada 3: vibración fantasma =====
@@ -392,6 +394,23 @@ X.listo(async () => {
   // partículas de polvo globales
   const PZ = Array.from({ length: 50 }, () => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', (1.5 + r() * 4).toFixed(1)); c.setAttribute('fill', '#eef3ff'); if (r() > .7) c.setAttribute('filter', 'url(#bl3)'); $('polvoG').appendChild(c); return [r() * 1080, 600 + r() * 1200, r() * 6]; });
   const grC = $('grano').getContext('2d'), GT = Array.from({ length: 4 }, (_, k) => { const im = grC.createImageData(540, 960), rr = X.azar(k + 3); for (let i = 0; i < im.data.length; i += 4) { const v = rr() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } return im; });
+
+  // ===== E0 · GANCHO (primer cuadro ya con mensaje) =====
+  def(`<linearGradient id="gAlerta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A0B22"/><stop offset=".55" stop-color="#3B1450"/><stop offset="1" stop-color="#1A1440"/></linearGradient>`);
+  capa('e0', `<g id="cam0"><rect x="-300" y="-300" width="1680" height="2520" fill="url(#gAlerta)"/>
+    <circle id="sirR" cx="180" cy="900" r="420" fill="#E8322F" opacity=".35" filter="url(#bl20)"/><circle id="sirA" cx="900" cy="900" r="420" fill="#3F6BFF" opacity=".15" filter="url(#bl20)"/>
+    <g transform="translate(540 1170) scale(.72)" filter="url(#sombra)"><rect x="-420" y="-560" width="840" height="560" fill="#E9F1F7"/><rect x="-140" y="-760" width="280" height="200" fill="#F7FBFF"/>
+      <path d="M-40 -700 H40 M0 -740 V-660" stroke="#E8322F" stroke-width="22" stroke-linecap="round"/>
+      ${[-1, 0, 1].map((f) => [-3, -2, -1, 1, 2, 3].map((c) => `<rect x="${c * 110 - 40}" y="${-500 + (f + 1) * 140}" width="80" height="90" rx="8" fill="#FFD98A"/>`).join('')).join('')}
+      <rect x="-90" y="-140" width="180" height="140" fill="#7FB8E0"/><rect x="-420" y="-600" width="840" height="44" fill="#26AEA0"/></g>
+    <g fill="none" stroke="#7FE3FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#brillo)" opacity=".9">${HOSP.replace('id="hos3" transform="translate(540 1200) scale(.82)"', 'transform="translate(540 1170) scale(.72)"')}</g>
+    <rect x="-300" y="1170" width="1680" height="1200" fill="#140F30"/>
+    <g id="tel0" transform="translate(540 1640)"><g transform="rotate(-8)" filter="url(#sombra)"><rect x="-120" y="-220" width="240" height="440" rx="36" fill="#16122C" stroke="#6A6BAA" stroke-width="6"/><rect x="-104" y="-200" width="208" height="400" rx="26" fill="url(#gPant)" opacity=".5"/>
+      <circle cx="100" cy="-200" r="46" fill="#E8322F" stroke="#fff" stroke-width="6"/><text x="100" y="-182" text-anchor="middle" class="tx" font-size="54" fill="#fff">!</text></g></g>
+    <g id="card0" transform="translate(540 420)"><g filter="url(#sombra)"><rect x="-480" y="-170" width="960" height="340" rx="40" fill="#fff" stroke="#1E1830" stroke-width="8"/>
+      <rect x="-200" y="-200" width="400" height="64" rx="32" fill="#E8322F" stroke="#1E1830" stroke-width="5"/><text y="-156" text-anchor="middle" class="tx" font-size="32" fill="#fff" style="letter-spacing:5px">CASO REAL</text>
+      <text y="-14" text-anchor="middle" font-size="86" filter="url(#duro)" style="fill:url(#tRojo);font-family:'Inter Display';font-weight:900">NIÑOS INTERNADOS</text>
+      <text y="100" text-anchor="middle" font-size="80" filter="url(#duro)" style="fill:url(#gMorado);font-family:'Inter Display';font-weight:900">POR EL CELULAR</text></g></g></g>`);
   // ---------- subtítulos ----------
   const P = X.TL.palabras, trozos = []; let cur = [];
   P.forEach((p, i) => { cur.push(p); const sig = P[i + 1]; if (/[.,;:!?…]$/.test(p.w) || !sig || sig.s - p.e > 0.35 || cur.length >= 4 || (sig && cur.reduce((n, q) => n + q.w.length + 1, 0) + sig.w.length > 17)) { trozos.push(cur); cur = []; } });
@@ -427,8 +446,14 @@ X.listo(async () => {
     const ent = (id, a, b, x) => X.anima($(id), t, { entra: a, dur: 0.45, sale: b, durSale: 0.35, desde: { x: x || -200, blur: 10 }, curva: 'blando' });
     const pop = (id, a, b, s = 0.4) => X.anima($(id), t, { entra: a, dur: 0.45, sale: b, durSale: 0.35, desde: { s, blur: 12 }, curva: 'blando' });
 
+    // E0 · gancho
+    { const o = 1 - X.C.inOut(X.seg(t, H - 0.35, H)); const el = $('e0'); el.style.display = o > 0 ? 'inline' : 'none'; el.style.opacity = o.toFixed(3); el.style.filter = o < 1 ? `blur(${(8 * (1 - o)).toFixed(1)}px)` : '';
+      if (o > 0) { const on = Math.sin(t * 9) > 0; $('sirR').setAttribute('opacity', on ? '.45' : '.12'); $('sirA').setAttribute('opacity', on ? '.1' : '.4');
+        $('card0').setAttribute('transform', `translate(540 420) scale(${(1.0 + 0.04 * X.C.inOut(X.seg(t, 0, H))).toFixed(4)})`);
+        $('cam0').setAttribute('transform', `translate(540 960) scale(${(1 + 0.06 * X.seg(t, 0, H)).toFixed(4)}) translate(-540 -960)`);
+        const vb = Math.sin(t * 60) * 7 * (Math.sin(t * 4) > 0 ? 1 : 0.15); $('tel0').setAttribute('transform', `translate(${(540 + vb).toFixed(1)} 1640)`); } }
     // E1 · gancho
-    {
+    { const t1 = t; { const t = Math.max(0, t1 - H);
       plano($('cam1'), t, [[0, 540, 960, 1.0], [2.4, 540, 1000, 1.18]]);
       const vb = t < 4.6 ? Math.sin(t * 60) * 6 * (Math.sin(t * 3) > 0 ? 1 : 0.2) : 0;
       $('telv1').setAttribute('transform', `translate(${vb.toFixed(1)} 0) rotate(${(vb * 0.3).toFixed(2)})`);
@@ -440,9 +465,8 @@ X.listo(async () => {
       $('cer1').setAttribute('transform', `translate(220 ${(470 + 10 * Math.sin(t * 1.5)).toFixed(1)}) scale(${(1 + 0.05 * Math.sin(t * 4)).toFixed(3)})`);
       document.querySelectorAll('#flot1 .fh').forEach((h) => { const i = +h.dataset.i, y = 1900 - ((t * (120 + i * 14) + i * 170) % 2100), x = 80 + (i * 83) % 940 + 30 * Math.sin(t + i);
         h.setAttribute('transform', `translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(12 * Math.sin(t * 2 + i)).toFixed(1)})`); h.setAttribute('opacity', '.55'); });
-      pop('tit', 0, 2.5, 0.4); pop('cnt1', 2.6, ES[0][2] - 0.2, 0.5);
-      const k = X.seg(t, 2.6, 4.3); $('cN1').textContent = k < 1 ? Math.floor(3 + 140 * X.C.inOut(k) + (k > 0 ? (t * 97) % 9 : 0)) : '¿?';
-    }
+      X.anima($('tit'), t1, { entra: H, dur: 0.45, sale: ES[0][2] - 0.2, durSale: 0.35, desde: { s: 0.4, blur: 12 }, curva: 'blando' });
+    } }
     // E2 · mapa
     {
       const z = X.C.inOut(X.seg(t, A.tij + 0.5, A.tij + 2.3)), Z = X.lerp(1, 4.2, z), TX = MAPA.tj[0] + 10, TY = MAPA.tj[1] + 640;

@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style></head><body>
+<svg id="s" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+<script>
+const V = new URLSearchParams(location.search).get('v') || 'A';
+const R = (() => { let a = 7; return () => (a = (a * 16807) % 2147483647) / 2147483647; })();
+const CX = 540, CY = 1010, S = 0.98, TY = 0.74, TZ = 0.62;
+const P = (x, y, z) => [CX + x * S, CY + (y * TY - z * TZ) * S];
+const oct = (W, H, c) => [[-W + c, -H], [W - c, -H], [W, -H + c], [W, H - c], [W - c, H], [-W + c, H], [-W, H - c], [-W, -H + c]];
+const per = (pts, t) => { const L = pts.map((p, i) => Math.hypot(pts[(i + 1) % 8][0] - p[0], pts[(i + 1) % 8][1] - p[1])), T = L.reduce((a, b) => a + b); let d = (t % 1) * T, i = 0; while (d > L[i]) { d -= L[i]; i++; } const a = pts[i], b = pts[(i + 1) % 8], u = d / L[i]; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]; };
+const poly = (pts, z, at = '') => `<polygon points="${pts.map(([x, y]) => P(x, y, z).join(',')).join(' ')}" ${at}/>`;
+const lerpO = (A, B, k) => A.map((p, i) => [p[0] + (B[i][0] - p[0]) * k, p[1] + (B[i][1] - p[1]) * k]);
+const O0 = oct(285, 200, 70), O1 = oct(440, 335, 150), O2 = oct(468, 362, 160), O3 = oct(490, 380, 168);
+const night = V === 'C', gold = V === 'B';
+const C = { crema: night ? '#CFC3A6' : '#EFE3C8', cremaO: night ? '#A99D82' : '#D9CBAA', granate: '#8E2134', vidrio: '#2F9C9A' };
+let s = '';
+// ---------- cielo y suelo ----------
+if (V !== 'D') {
+  s += `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">${night ? '<stop offset="0" stop-color="#050818"/><stop offset=".5" stop-color="#101a3e"/><stop offset="1" stop-color="#1d2650"/>' : gold ? '<stop offset="0" stop-color="#5E7FB8"/><stop offset=".45" stop-color="#F4B37A"/><stop offset="1" stop-color="#F7D9A8"/>' : '<stop offset="0" stop-color="#6FB3E8"/><stop offset=".6" stop-color="#BFE2F7"/><stop offset="1" stop-color="#EAF5FB"/>'}</linearGradient>
+    <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night ? '#1A1D2E' : gold ? '#C9A77E' : '#CDBFA6'}"/><stop offset="1" stop-color="${night ? '#0E0F1A' : gold ? '#A8865E' : '#B3A68D'}"/></linearGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#FFF6D8" stop-opacity=".95"/><stop offset=".3" stop-color="#FFE7A8" stop-opacity=".35"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cesped" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${night ? '#3FB35A' : '#3E9E4C'}"/><stop offset="1" stop-color="${night ? '#2E8A45' : '#2F8A3E'}"/></linearGradient>
+    <filter id="bl"><feGaussianBlur stdDeviation="14"/></filter><filter id="bl4"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="som"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".35"/></filter></defs>
+    <rect width="1080" height="1920" fill="url(#sky)"/><rect y="560" width="1080" height="1360" fill="url(#gr)"/>`;
+  if (gold) s += `<circle cx="140" cy="430" r="360" fill="url(#halo)"/><circle cx="140" cy="430" r="70" fill="#FFF1C8"/>`;
+  if (night) for (let i = 0; i < 70; i++) s += `<circle cx="${(R() * 1080).toFixed(0)}" cy="${(R() * 520).toFixed(0)}" r="${(0.8 + R() * 1.8).toFixed(1)}" fill="#fff" opacity="${(0.3 + R() * 0.6).toFixed(2)}"/>`;
+  // explanada, pistas y canchas auxiliares (sin cerros)
+  s += `<g opacity="${night ? .5 : .9}"><path d="M0 700 L1080 640" stroke="${night ? '#2a2d40' : '#9C9384'}" stroke-width="70"/><path d="M0 700 L1080 640" stroke="#fff" stroke-width="3" stroke-dasharray="30 26" opacity=".5"/>
+    ${Array.from({ length: 26 }, (_, i) => `<path d="M${40 + i * 40} 1560 l-20 70" stroke="#fff" stroke-width="3" opacity=".35"/>`).join('')}<path d="M0 1520 H1080" stroke="${night ? '#2a2d40' : '#9C9384'}" stroke-width="40" opacity=".6"/></g>`;
+  // sombra del estadio
+  s += `<g filter="url(#bl)" opacity="${gold ? .45 : .3}">${poly(O3.map(([x, y]) => [x + (gold ? 120 : 20), y + (gold ? 110 : 40)]), 0, 'fill="#000"')}</g>`;
+  // ---------- techo / borde superior ----------
+  s += `<g filter="url(#som)">${poly(O3, 215, `fill="${C.cremaO}"`)}`;
+  // fachada lejana visible por encima? (no) — anillo de palcos
+  s += poly(O3, 210, `fill="${C.crema}"`) + poly(O2, 205, `fill="${night ? '#8F8470' : '#D2C29F'}"`);
+  // palcos: franja interior con filas rojas (butacas)
+  s += poly(O2, 202, `fill="${C.crema}"`);
+  // muro de palcos (lados lejanos): pisos con ventanas y butacas rojas finas
+  [[0, 1], [7, 0], [1, 2], [6, 7], [2, 3], [5, 6]].forEach(([i, j]) => { const a = O1[i], b = O1[j];
+    s += `<polygon points="${[P(a[0], a[1], 202), P(b[0], b[1], 202), P(b[0], b[1], 92), P(a[0], a[1], 92)].map((q) => q.join(',')).join(' ')}" fill="${night ? '#B9AD92' : '#E6D8B8'}"/>`;
+    for (let f = 0; f < 6; f++) { const z1 = 194 - f * 17; s += `<polygon points="${[P(a[0], a[1], z1), P(b[0], b[1], z1), P(b[0], b[1], z1 - 7), P(a[0], a[1], z1 - 7)].map((q) => q.join(',')).join(' ')}" fill="${night ? (f % 2 ? '#FFD98A' : '#3a3446') : (f % 2 ? '#B5405A' : '#6B5E52')}" opacity=".8"/>`; } });
+  s += poly(O1, 92, `fill="${C.crema}"`);
+  // tribuna baja: filas y escaleras
+  const rows = 22; for (let k = 0; k <= rows; k++) { const o = lerpO(O1, O0, k / rows); s += poly(o, 92 - 92 * k / rows, `fill="${k % 2 ? C.crema : C.cremaO}" opacity="${k === 0 ? 1 : .55}"`); }
+  for (let i = 0; i < 64; i++) { const t = i / 64, a = per(O1, t), b = per(O0, t); s += `<line x1="${P(a[0], a[1], 92)[0]}" y1="${P(a[0], a[1], 92)[1]}" x2="${P(b[0], b[1], 0)[0]}" y2="${P(b[0], b[1], 0)[1]}" stroke="${night ? '#7d725d' : '#C8B994'}" stroke-width="3"/>`; }
+  // público: mosaico crema / blanco / granate (franjas diagonales), sector visitante rojo pequeño
+  if (V !== 'A' || true) { const dens = night ? 4200 : 2600; for (let i = 0; i < dens; i++) { const t = R(), k = R(), a = per(O1, t), b = per(O0, t), x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k, z = 92 * (1 - k), [X, Y] = P(x, y, z);
+      if (Y > CY + 150) continue; const vis = t > 0.62 && t < 0.70; const stripe = Math.floor((x * 0.6 + y) / 70) % 4 === 0;
+      const col = vis ? '#D7262E' : stripe ? C.granate : (R() > 0.35 ? '#FFFFFF' : '#F1E4C4');
+      s += `<rect x="${X.toFixed(1)}" y="${Y.toFixed(1)}" width="3.4" height="3.4" fill="${col}" opacity="${night ? .95 : .9}"/>`;
+      if (night && R() > 0.985) s += `<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="3" fill="#fff"/><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="9" fill="#fff" opacity=".25"/>`; } }
+  // cancha
+  s += poly(O0, 0, `fill="${night ? '#2c7a3e' : '#2F7F3B'}"`);
+  const PW = 250, PH = 165; s += poly([[-PW, -PH], [PW, -PH], [PW, PH], [-PW, PH]], 0, 'fill="url(#cesped)"');
+  for (let i = 0; i < 12; i++) { const x0 = -PW + i * 2 * PW / 12; if (i % 2) s += poly([[x0, -PH], [x0 + 2 * PW / 12, -PH], [x0 + 2 * PW / 12, PH], [x0, PH]], 0, 'fill="#fff" opacity=".07"'); }
+  const ln = (pts, cl = true) => `<polyline points="${pts.map(([x, y]) => P(x, y, 0).join(',')).join(' ')}${cl ? ' ' + P(pts[0][0], pts[0][1], 0).join(',') : ''}" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>`;
+  s += ln([[-PW + 8, -PH + 8], [PW - 8, -PH + 8], [PW - 8, PH - 8], [-PW + 8, PH - 8]]) + ln([[0, -PH + 8], [0, PH - 8]], false);
+  s += ln(Array.from({ length: 24 }, (_, i) => [40 * Math.cos(i / 24 * 6.283), 40 * Math.sin(i / 24 * 6.283)]));
+  [-1, 1].forEach((d) => { s += ln([[d * (PW - 8), -70], [d * (PW - 70), -70], [d * (PW - 70), 70], [d * (PW - 8), 70]], false) + ln([[d * (PW - 8), -32], [d * (PW - 30), -32], [d * (PW - 30), 32], [d * (PW - 8), 32]], false); });
+  // fachada cercana (pisos de palcos + pilares granate en diagonal + torres)
+  const near = [[O3[4], O3[5]], [O3[3], O3[4]], [O3[5], O3[6]]];
+  near.forEach(([a, b]) => { s += `<polygon points="${[P(a[0], a[1], 215), P(b[0], b[1], 215), P(b[0], b[1], -10), P(a[0], a[1], -10)].map((p) => p.join(',')).join(' ')}" fill="${C.crema}"/>`;
+    for (let f = 0; f < 7; f++) { const z1 = 196 - f * 28, z2 = z1 - 12; s += `<polygon points="${[P(a[0], a[1], z1), P(b[0], b[1], z1), P(b[0], b[1], z2), P(a[0], a[1], z2)].map((p) => p.join(',')).join(' ')}" fill="${night ? (f % 2 ? '#FFD98A' : '#3a3446') : '#5B5048'}" opacity="${night ? .85 : .75}"/>`; }
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(2, Math.round(L / 70));
+    for (let i = 0; i <= n; i++) { const u = i / n, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, [X1, Y1] = P(x, y, -10), [X2, Y2] = P(x + (b[0] - a[0]) / L * 34, y + 30, 245);
+      s += `<line x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="${C.granate}" stroke-width="13" stroke-linecap="round"/><line x1="${X1 + 3}" y1="${Y1}" x2="${X2 + 3}" y2="${Y2}" stroke="#B5405A" stroke-width="4" stroke-linecap="round"/>`; }
+    s += `<line x1="${P(a[0], a[1], 215)[0]}" y1="${P(a[0], a[1], 215)[1]}" x2="${P(b[0], b[1], 215)[0]}" y2="${P(b[0], b[1], 215)[1]}" stroke="${C.granate}" stroke-width="7"/>`; });
+  [O3[4], O3[5], [O3[4][0] - 330, O3[4][1]], [O3[5][0] + 330, O3[5][1]]].forEach(([x, y]) => { const [X, Y] = P(x, y + 14, 240), [, Y2] = P(x, y + 14, -12);
+    s += `<rect x="${X - 20}" y="${Y}" width="40" height="${Y2 - Y}" rx="20" fill="${C.cremaO}"/>${Array.from({ length: 6 }, (_, i) => `<rect x="${X - 20}" y="${Y + 14 + i * (Y2 - Y - 20) / 6}" width="40" height="8" fill="${C.granate}" opacity=".85"/>`).join('')}`; });
+  s += `</g>`;
+  if (night) { // torres de luz + haces + fuegos artificiales y papel picado
+    [[-560, -420], [560, -420], [-560, 420], [560, 420]].forEach(([x, y]) => { const [X, Y] = P(x, y, 330), [, Yb] = P(x, y, 0);
+      s += `<line x1="${X}" y1="${Y}" x2="${X}" y2="${Yb}" stroke="#2a2d40" stroke-width="8"/><rect x="${X - 34}" y="${Y - 22}" width="68" height="30" rx="4" fill="#FFF6D8"/><circle cx="${X}" cy="${Y}" r="200" fill="url(#halo)"/>
+        <polygon points="${X - 30},${Y} ${X + 30},${Y} ${CX + (X - CX) * 0.2 + 120},${CY + 40} ${CX + (X - CX) * 0.2 - 120},${CY + 40}" fill="#FFF6D8" opacity=".06"/>`; });
+    [[230, 300, '#F1E4C4'], [820, 260, '#C55565'], [540, 180, '#FFFFFF']].forEach(([x, y, c]) => { for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283, r = 60 + R() * 50; s += `<line x1="${x + Math.cos(a) * 14}" y1="${y + Math.sin(a) * 14}" x2="${x + Math.cos(a) * r}" y2="${y + Math.sin(a) * r}" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".9"/><circle cx="${x + Math.cos(a) * r}" cy="${y + Math.sin(a) * r}" r="3.5" fill="${c}"/>`; } s += `<circle cx="${x}" cy="${y}" r="90" fill="${c}" opacity=".12" filter="url(#bl)"/>`; });
+    for (let i = 0; i < 160; i++) s += `<rect x="${(R() * 1080).toFixed(0)}" y="${(R() * 1500).toFixed(0)}" width="${6 + R() * 6}" height="${3 + R() * 4}" fill="${R() > .5 ? '#F1E4C4' : '#C55565'}" transform="rotate(${(R() * 180).toFixed(0)})" opacity=".8"/>`; }
+  if (gold) s += `<rect width="1080" height="1920" fill="#FFB060" opacity=".12"/><circle cx="140" cy="430" r="900" fill="url(#halo)" opacity=".35"/>`;
+} else {
+  // ---------- D: fachada principal, contrapicado ----------
+  s += `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E8BD8"/><stop offset="1" stop-color="#BFE2F7"/></linearGradient><linearGradient id="vid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FC2B5"/><stop offset="1" stop-color="#1E7F78"/></linearGradient>
+    <linearGradient id="cil" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E1626"/><stop offset=".45" stop-color="#B5405A"/><stop offset="1" stop-color="#6E1626"/></linearGradient><filter id="som"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".3"/></filter><filter id="bl"><feGaussianBlur stdDeviation="10"/></filter></defs>
+    <rect width="1080" height="1920" fill="url(#sky)"/>`;
+  for (let i = 0; i < 9; i++) { const x = R() * 1080, y = 120 + R() * 500, r = 60 + R() * 90; s += `<g opacity=".9" filter="url(#bl)"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x + r}" cy="${y + 10}" r="${r * .8}" fill="#fff"/><circle cx="${x - r}" cy="${y + 16}" r="${r * .7}" fill="#fff"/></g>`; }
+  s += `<g filter="url(#som)"><rect x="-40" y="980" width="1160" height="560" fill="#EFE3C8"/>${Array.from({ length: 5 }, (_, f) => `<rect x="-40" y="${1010 + f * 104}" width="1160" height="30" fill="#5B5048" opacity=".55"/>`).join('')}
+    ${Array.from({ length: 16 }, (_, i) => `<text x="${-10 + i * 74}" y="1000" font-size="34" fill="#8E2134">★</text>`).join('')}
+    <rect x="270" y="640" width="540" height="900" fill="#F4EAD3"/><rect x="270" y="640" width="540" height="22" fill="#D9CBAA"/>
+    <rect x="390" y="840" width="300" height="70" fill="url(#vid)"/><rect x="390" y="930" width="300" height="70" fill="url(#vid)"/>
+    ${[300, 690].map((x) => `<g><rect x="${x}" y="760" width="90" height="300" rx="10" fill="#E6D9BC"/>${[0, 1, 2].map((k) => `<rect x="${x - 10}" y="${780 + k * 100}" width="110" height="46" rx="22" fill="url(#cil)"/>`).join('')}</g>`).join('')}
+    <rect x="180" y="1180" width="720" height="110" fill="url(#vid)" opacity=".95"/><rect x="180" y="1180" width="720" height="14" fill="#D9CBAA"/>
+    ${[120, 420, 660, 960].map((x) => `<rect x="${x}" y="1300" width="44" height="300" fill="#B5302F"/>`).join('')}
+    ${[-60, 1040].map((x, i) => `<line x1="${x}" y1="1540" x2="${x + (i ? -120 : 120)}" y2="900" stroke="#8E2134" stroke-width="30" stroke-linecap="round"/>`).join('')}</g>
+    <rect x="0" y="1540" width="1080" height="380" fill="#C9C2B4"/><path d="M0 1600 H1080" stroke="#E8C547" stroke-width="10"/>${Array.from({ length: 14 }, (_, i) => `<path d="M${i * 80} 1600 V1680" stroke="#E8C547" stroke-width="8"/>`).join('')}<path d="M0 1680 H1080" stroke="#E8C547" stroke-width="10"/>
+    ${[460, 540, 620].map((x, i) => `<line x1="${x}" y1="640" x2="${x}" y2="${430 - i % 2 * 30}" stroke="#ddd" stroke-width="6"/><path d="M${x} ${432 - i % 2 * 30} q40 -14 80 6 q-36 30 -80 36 Z" fill="${i % 2 ? '#8E2134' : '#F4EAD3'}" stroke="#8E2134" stroke-width="3"/>`).join('')}`;
+  for (let i = 0; i < 18; i++) { const x = 40 + i * 58 + R() * 20, y = 1760 + R() * 60, c = R() > .3 ? '#F4EAD3' : '#8E2134'; s += `<g transform="translate(${x} ${y})"><rect x="-16" y="-60" width="32" height="64" rx="12" fill="${c}"/><circle cy="-76" r="15" fill="#7A4A2E"/><rect x="-14" y="4" width="11" height="50" fill="#2E3550"/><rect x="3" y="4" width="11" height="50" fill="#2E3550"/></g>`; }
+}
+document.getElementById('s').innerHTML = s;
+</script></body></html>
