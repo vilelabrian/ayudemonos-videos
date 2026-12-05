@@ -1,0 +1,185 @@
+{
+ "dur": 43.199999999999996,
+ "eventos": [
+  {
+   "t": 0.15,
+   "tipo": "click",
+   "ganancia": 0.8
+  },
+  {
+   "t": 0.2,
+   "tipo": "whoosh",
+   "ganancia": 0.7
+  },
+  {
+   "t": 0.62,
+   "tipo": "feedback",
+   "ganancia": 0.6
+  },
+  {
+   "t": 0.65,
+   "tipo": "pop",
+   "ganancia": 0.8
+  },
+  {
+   "t": 1.14,
+   "tipo": "pop",
+   "ganancia": 1
+  },
+  {
+   "t": 1.79,
+   "tipo": "click",
+   "ganancia": 0.7
+  },
+  {
+   "t": 3.52,
+   "tipo": "feedback",
+   "ganancia": 0.4
+  },
+  {
+   "t": 4.28,
+   "tipo": "swoosh",
+   "ganancia": 0.7
+  },
+  {
+   "t": 4.1,
+   "tipo": "whoosh",
+   "ganancia": 0.6
+  },
+  {
+   "t": 8.96,
+   "tipo": "swoosh",
+   "ganancia": 0.7
+  },
+  {
+   "t": 8.78,
+   "tipo": "whoosh",
+   "ganancia": 0.6
+  },
+  {
+   "t": 14.44,
+   "tipo": "swoosh",
+   "ganancia": 0.7
+  },
+  {
+   "t": 14.26,
+   "tipo": "whoosh",
+   "ganancia": 0.6
+  },
+  {
+   "t": 20.66,
+   "tipo": "swoosh",
+   "ganancia": 0.7
+  },
+  {
+   "t": 20.48,
+   "tipo": "whoosh",
+   "ganancia": 0.6
+  },
+  {
+   "t": 25.06,
+   "tipo": "swoosh",
+   "ganancia": 0.7
+  },
+  {
+   "t": 24.88,
+   "tipo": "whoosh",
+   "ganancia": 0.6
+  },
+  {
+   "t": 30.44,
+   "tipo": "swoosh",
+   "ganancia": 0.7
+  },
+  {
+   "t": 30.26,
+   "tipo": "whoosh",
+   "ganancia": 0.6
+  },
+  {
+   "t": 34.2,
+   "tipo": "swoosh",
+   "ganancia": 0.7
+  },
+  {
+   "t": 34.02,
+   "tipo": "whoosh",
+   "ganancia": 0.6
+  },
+  {
+   "t": 38.81,
+   "tipo": "swoosh",
+   "ganancia": 0.7
+  },
+  {
+   "t": 38.63,
+   "tipo": "whoosh",
+   "ganancia": 0.6
+  },
+  {
+   "t": 5.58,
+   "tipo": "pop",
+   "ganancia": 0.55
+  },
+  {
+   "t": 10.42,
+   "tipo": "pop",
+   "ganancia": 0.55
+  },
+  {
+   "t": 17.92,
+   "tipo": "pop",
+   "ganancia": 0.55
+  },
+  {
+   "t": 22.64,
+   "tipo": "pop",
+   "ganancia": 0.55
+  },
+  {
+   "t": 27.14,
+   "tipo": "pop",
+   "ganancia": 0.55
+  },
+  {
+   "t": 31.76,
+   "tipo": "pop",
+   "ganancia": 0.55
+  },
+  {
+   "t": 8.06,
+   "tipo": "feedback",
+   "ganancia": 0.4
+  },
+  {
+   "t": 13.12,
+   "tipo": "pop",
+   "ganancia": 0.5
+  },
+  {
+   "t": 20.08,
+   "tipo": "click",
+   "ganancia": 0.5
+  },
+  {
+   "t": 29.56,
+   "tipo": "pop",
+   "ganancia": 0.5
+  },
+  {
+   "t": 37.32,
+   "tipo": "whoosh",
+   "ganancia": 0.8
+  },
+  {
+   "t": 37.72,
+   "tipo": "pop",
+   "ganancia": 0.55
+  },
+  {
+   "t": 39.18,
+   "tipo": "feedback",
+   "ganancia": 0.45
+  }
+ ]
+}
