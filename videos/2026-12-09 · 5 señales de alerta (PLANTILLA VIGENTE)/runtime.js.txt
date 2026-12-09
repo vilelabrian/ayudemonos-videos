@@ -1,0 +1,121 @@
+  // cámara suave: cada clave llega con una curva de 0,9 s (sin saltos) + pulso de mano
+  const camS = (el, t, keys, d = 0.9) => { let [, cx, cy, z] = keys[0];
+    for (let i = 1; i < keys.length; i++) { const u = X.C.inOut(X.seg(t, keys[i][0], keys[i][0] + (keys[i][4] || d))); cx = X.lerp(cx, keys[i][1], u); cy = X.lerp(cy, keys[i][2], u); z = X.lerp(z, keys[i][3], u); }
+    const dx = 10 * Math.sin(t * 0.5), dy = 6 * Math.sin(t * 0.4), zz = z * (1 + 0.012 * Math.sin(t * 0.3));
+    el.setAttribute('transform', `translate(540 960) scale(${zz.toFixed(4)}) translate(${(-cx + dx).toFixed(1)} ${(-cy + dy).toFixed(1)})`); };
+  GES.der = [[-45, -30], [-75, -10]]; GES.izq = [[75, 10], [45, 30]];
+  const gesV = (g, L, t, k, p = 1.7, off = 0) => { const x = Math.max(0, t + off) / p, i = Math.floor(x), u = X.C.inOut(X.limita((x - i) / 0.4)); ges(g, L[(i + 1) % L.length], t, k, u, L[i % L.length]); };
+  return (t) => {
+    ES.forEach(([id, a, b], k) => { const F = 0.45, vis = t >= a - (k ? F : 0) && t < b; const el = $(id); el.style.display = vis ? 'inline' : 'none';
+      if (vis) { const u = k ? X.C.inOut(X.limita((t - (a - F)) / F)) : 1; el.style.opacity = u.toFixed(3); el.style.filter = u < 1 ? `blur(${(8 * (1 - u)).toFixed(1)}px)` : ''; } });
+    { const DI = [[ES[1][1], '1'], [ES[2][1], '2'], [ES[3][1], '3'], [ES[4][1], '4'], [ES[5][1], '5']]; let on = false;
+      DI.forEach(([c, txt]) => { const u = (t - (c - 0.28)) / 0.56; if (u >= 0 && u <= 1) { on = true; const x = -1300 + 2900 * X.C.inOut(u); $('barG').setAttribute('transform', `translate(${x.toFixed(0)} 0)`); $('barT').textContent = txt; } });
+      $('barrido').style.display = on ? 'block' : 'none'; }
+    document.querySelectorAll('.fl').forEach((g, i) => g.setAttribute('transform', `translate(${(4 * Math.sin(t * 1.1 + i)).toFixed(1)} ${(7 * Math.sin(t * 1.6 + i * 1.7)).toFixed(1)}) rotate(${(1.2 * Math.sin(t * 0.9 + i)).toFixed(2)})`));
+    document.querySelectorAll('.sh').forEach((r, i) => { const w = +r.dataset.w, u = ((t * 0.45 + i * 0.37) % 1.6) / 1.6; r.setAttribute('transform', `translate(${(u * (w + 300)).toFixed(0)} 0) skewX(-20)`); });
+    const pop = (id, a, b, s = 0.4) => X.anima($(id), t, { entra: a, dur: 0.45, sale: b, durSale: 0.35, desde: { s, blur: 12 }, curva: 'blando' });
+
+    // E0 · gancho: plano general → cara de ella (preocupada) → cara de él (ansioso) → se abre y entra el título
+    {
+      const hx = 780 + 70 * Math.sin(t * 1.3);
+      camS($('cam0'), t, [[0, 540, 1080, 1.0], [0.55, 320, 920, 2.0, 1.0], [1.75, 780, 950, 2.0, 1.0], [A.estas - 0.5, 540, 1080, 1.0, 1.1]]);
+      $('pjHi0').setAttribute('transform', `translate(${(hx - 780).toFixed(1)} 0)`);
+      const g = hi0.firstElementChild; respira(g, t * 1.8, 1); expr(g, 'ansioso', t * 1.5, 1); gesV(g, ['frota', 'cabeza', 'der', 'manos', 'izq', 'pensativo'], t, 1, 1.2);
+      g.querySelector('.cab').setAttribute('transform', `translate(0 -810) rotate(${(8 * Math.sin(t * 2.6)).toFixed(1)})`);
+      const m = ma0.firstElementChild; respira(m, t, 2); expr(m, 'preocupado', t, 2); gesV(m, ['juntas', 'pecho', 'señala', 'manos'], t, 2, 1.6, 0.4);
+      m.querySelector('.cab').querySelectorAll('.puI,.puD').forEach((p) => p.setAttribute('transform', `translate(${(14 + 6 * Math.sin(t * 1.3)).toFixed(1)} 2)`));
+      const k = X.C.inOut(X.seg(t, A.estas - 0.4, A.estas + 0.3)); $('tit0').style.opacity = k.toFixed(2);
+      [0, 1, 2, 3].forEach((i) => X.anima($('cw' + i), t, { entra: A.estas + 0.25 + i * 0.32, dur: 0.4, desde: { y: -520, s: 1.25, r: i % 2 ? 6 : -6 }, curva: 'natural' }));
+      X.anima($('card0'), t, { entra: A.estas - 0.1, dur: 0.5, sale: ES[0][2] - 0.25, durSale: 0.35, desde: { s: 0.3, blur: 14 }, curva: 'blando' });
+    }
+    // S1 · ánimo
+    {
+      camS($('cam1'), t, [[ES[1][1], 620, 860, 2.3], [A.irr - 0.55, 560, 1080, 1.0, 0.8]]);
+      { const m = ma1.firstElementChild; respira(m, t, 13); expr(m, t > A.irr ? 'asustado' : 'preocupado', t, 13); gesV(m, t > A.irr ? ['sorpresa', 'cabeza'] : ['juntas', 'pecho'], t, 13, 1.4); }
+      const g = m1.firstElementChild, gl = t > A.irr - 0.1; respira(g, t, 3); expr(g, t < A.uno + 0.7 ? 'preocupado' : t < A.uno + 1.5 ? 'asustado' : 'enojado', t, 3);
+      if (gl) ges(g, 'golpe', t, 3, X.C.blando(X.seg(t, A.irr - 0.1, A.irr + 0.2)), 'jarras'); else gesV(g, ['jarras', 'señala', 'hablar', 'izq'], t, 3, 1.3);
+      const fl = Math.sin(t * 11) > 0.6 && t > A.uno + 0.4; $('rayo1').setAttribute('opacity', fl ? '1' : '.15');
+      $('nube1').setAttribute('transform', `translate(${(600 + 20 * Math.sin(t)).toFixed(1)} ${(560 + 8 * Math.sin(t * 1.4)).toFixed(1)})`);
+      const v = X.C.out(X.seg(t, A.irr, A.irr + 0.35)); $('vaso1').setAttribute('transform', `translate(300 1300) rotate(${(-80 * v).toFixed(1)} 26 0)`);
+      pop('f1', A.uno, ES[1][2] - 0.3, 0.5);
+    }
+    // S2 · se aísla
+    {
+      camS($('cam2'), t, [[ES[2][1], 900, 1150, 1.6], [A.dos + 0.6, 560, 1040, 1.0, 0.9], [A.encierra - 0.2, 920, 1120, 1.4, 0.8], [A.fuera - 0.3, 330, 800, 2.1, 0.9]]);
+      { const m = ma2.firstElementChild; respira(m, t, 14); expr(m, 'preocupado', t, 14); gesV(m, ['señala', 'hablar', 'pecho'], t, 14, 1.0); }
+      const g = c2.firstElementChild; respira(g, t, 4); expr(g, 'triste', t, 4); gesV(g, ['cabeza', 'der', 'cruzados', 'pensativo', 'izq'], t, 4, 1.7);
+      const p = X.C.inOut(X.seg(t, A.dos + 0.2, A.encierra + 0.2)); $('pjMa2').style.opacity = (1 - X.C.inOut(X.seg(t, A.dos + 0.6, A.encierra))).toFixed(2); $('puerta2').setAttribute('transform', `translate(250 0) scale(${X.lerp(0.25, 1, p).toFixed(3)} 1) translate(-250 0)`);
+      X.anima($('cand2'), t, { entra: A.encierra + 0.1, dur: 0.4, desde: { s: 0.2, y: -60 }, curva: 'natural' });
+      $('luz2').setAttribute('opacity', (0.1 + 0.05 * Math.sin(t * 3)).toFixed(2));
+      pop('f2', A.dos, ES[2][2] - 0.3, 0.5);
+    }
+    // S3 · abandona
+    {
+      camS($('cam3'), t, [[ES[3][1], 780, 1110, 2.3], [A.trabajo + 0.1, 230, 800, 2.1, 1.0], [A.disfr + 0.1, 540, 1060, 1.0, 1.0]]);
+      document.querySelectorAll('#cae3 .pc3').forEach((c) => { const i = +c.dataset.i, u = ((t - ES[3][1]) * 0.35 + i * 0.137) % 1; c.setAttribute('cx', (500 + (i * 97) % 540 + 14 * Math.sin(t * 2 + i)).toFixed(0)); c.setAttribute('cy', (880 + 320 * u).toFixed(0)); c.setAttribute('opacity', (t > ES[3][1] ? 0.7 * Math.sin(u * Math.PI) : 0).toFixed(2)); });
+      const g = d3.firstElementChild; respira(g, t, 5); expr(g, 'cansado', t, 5); gesV(g, ['pensativo', 'reposo', 'cabeza', 'izq', 'manos'], t, 5, 1.8);
+      const pv = X.C.inOut(X.seg(t, A.tres + 0.6, A.trabajo + 0.8)); $('polvo3').setAttribute('opacity', pv.toFixed(2)); $('obj3').style.filter = `grayscale(${pv.toFixed(2)})`;
+      pop('f3', A.tres, ES[3][2] - 0.3, 0.5);
+    }
+    // S4 · dinero
+    {
+      camS($('cam4'), t, [[ES[4][1], 760, 1010, 2.5], [A.dinero + 0.2, 300, 830, 2.0, 0.9], [A.faltan - 0.3, 640, 1150, 1.15, 0.9]]);
+      { const sk = t < A.dinero + 0.2 ? Math.sin(t * 22) * 9 : 0; $('bil4').setAttribute('transform', `translate(760 ${(1030 + Math.abs(sk)).toFixed(1)}) rotate(${sk.toFixed(1)})`);
+        document.querySelectorAll('#mos4 .ms').forEach((f) => { const i = +f.dataset.i, a = ES[4][1] + 0.5 + i * 0.25, u = X.seg(t, a, a + 2.6), ang = t * 5 + i * 1.6;
+          f.style.opacity = (u > 0 && u < 1 ? 1 : 0).toFixed(2); f.setAttribute('transform', `translate(${(760 + 110 * u * Math.cos(ang)).toFixed(0)} ${(1000 - 260 * u + 50 * Math.sin(ang * 1.3)).toFixed(0)})`);
+          f.querySelectorAll('.al').forEach((w) => w.setAttribute('ry', (6 * Math.abs(Math.sin(t * 60 + i))).toFixed(1))); });
+        const m = ma4.firstElementChild; respira(m, t, 15); expr(m, t > A.faltan ? 'asustado' : 'neutral', t, 15); gesV(m, t > A.faltan ? ['cabeza', 'sorpresa'] : ['reposo', 'juntas'], t, 15, 1.3); }
+      const g = v4.firstElementChild; respira(g, t, 6); expr(g, 'preocupado', t, 6); gesV(g, ['manos', 'señala', 'der', 'hablar', 'pecho'], t, 6, 1.5);
+      document.querySelectorAll('#mon4 .mn').forEach((c) => { const i = +c.dataset.i, a = A.dinero + i * 0.12, u = X.C.out(X.seg(t, a, a + 0.9));
+        c.setAttribute('transform', `translate(${(760 + (i - 2.5) * 70 * u).toFixed(0)} ${(1030 - 260 * Math.sin(u * Math.PI) + 60 * u).toFixed(0)}) rotate(${(200 * u).toFixed(0)})`); c.style.opacity = (u > 0 && u < 1 ? 1 : 0).toFixed(2); });
+      const cj = X.C.blando(X.seg(t, A.faltan - 0.1, A.faltan + 0.4)); $('caj4').setAttribute('transform', `translate(${(-40 * cj).toFixed(1)} ${(40 * cj).toFixed(1)})`);
+      X.anima($('q4'), t, { entra: A.faltan + 0.3, dur: 0.4, desde: { s: 0.2 }, curva: 'natural' });
+      pop('f4', A.cuatro, ES[4][2] - 0.3, 0.5);
+    }
+    // S5 · puede dejarlo… pero no
+    {
+      camS($('cam5'), t, [[ES[5][1], 540, 1060, 1.0], [A.dejar - 0.3, 560, 900, 1.25, 0.8], [A.nopuede - 0.1, 880, 1250, 1.5, 0.7]]);
+      { const w = X.C.inOut(X.seg(t, A.nopuede - 0.2, A.nopuede + 0.45)), cr = X.C.inOut(X.seg(t, A.nopuede + 0.35, A.nopuede + 0.75));
+        $('pjA5').setAttribute('transform', `translate(${(460 * w).toFixed(1)} 0) translate(440 1560) scale(1 ${(1 - 0.3 * cr).toFixed(3)}) translate(-440 -1560)`);
+        $('osc5').setAttribute('opacity', (0.62 * X.C.inOut(X.seg(t, A.nopuede, A.nopuede + 0.7))).toFixed(2)); $('foco5').setAttribute('opacity', (0.35 * cr).toFixed(2)); }
+      const g = a5.firstElementChild, np = t > A.nopuede; respira(g, t, 7); expr(g, np ? 'triste' : 'alegre', t, 7); if (np) ges(g, 'cruzados', t, 7, X.C.blando(X.seg(t, A.nopuede + 0.3, A.nopuede + 0.7)), 'celebra'); else if (t > A.dejar - 0.4) ges(g, 'celebra', t, 7, X.C.blando(X.seg(t, A.dejar - 0.4, A.dejar)), 'hablar'); else gesV(g, ['hablar', 'señala', 'izq'], t, 7, 1.2);
+      X.anima($('bur5'), t, { entra: A.dejar - 0.4, dur: 0.4, sale: A.nopuede, durSale: 0.35, desde: { s: 0.3, blur: 10 }, curva: 'natural' });
+      const c = X.C.inOut(X.seg(t, A.nopuede - 0.1, A.nopuede + 0.9)); $('som5').setAttribute('opacity', c.toFixed(2));
+      document.querySelectorAll('#cad5 .es5').forEach((l, i) => l.setAttribute('opacity', (X.limita(c * 8 - i)).toFixed(2)));
+      $('cad5').querySelector('circle').setAttribute('opacity', c.toFixed(2));
+      pop('f5', A.cinco, ES[5][2] - 0.3, 0.5);
+    }
+    // E7 · balanza
+    {
+      camS($('cam7'), t, [[ES[6][1], 540, 1000, 1.0], [A.varias - 0.2, 620, 1040, 1.1, 1.2]]);
+      const n = [...document.querySelectorAll('#plD7 .pz7')]; n.forEach((p) => X.anima(p, t, { entra: A.varias + 0.18 * +p.dataset.i, dur: 0.35, desde: { y: -300, s: 0.6 }, curva: 'natural' }));
+      const pz = n.filter((p) => t >= A.varias + 0.18 * +p.dataset.i + 0.3).length, ang = X.lerp(-6, 14, pz / 5) + 1.5 * Math.sin(t * 2);
+      $('viga7').setAttribute('transform', `rotate(${ang.toFixed(2)})`); $('plI7').setAttribute('transform', `translate(-360 0) rotate(${(-ang).toFixed(2)})`); $('plD7').setAttribute('transform', `translate(360 0) rotate(${(-ang).toFixed(2)})`);
+      X.anima($('ch7a'), t, { entra: A.una, dur: 0.45, sale: A.varias - 0.3, durSale: 0.35, desde: { x: -500, blur: 12 }, curva: 'blando' });
+      X.anima($('ch7b'), t, { entra: A.habla - 0.1, dur: 0.45, sale: ES[6][2] - 0.3, durSale: 0.35, desde: { x: -500, blur: 12 }, curva: 'blando' });
+    }
+    // E9 · consulta con psicóloga
+    {
+      camS($('camT'), t, [[ES[7][1], 540, 1150, 1.0], [A.busca + 0.3, 560, 1050, 1.2, 1.2]]);
+      { const a = pP9.firstElementChild, b = pS9.firstElementChild; respira(a, t, 11); respira(b, t, 12);
+        expr(a, t > A.busca + 0.6 ? 'aliviado' : 'preocupado', t, 11); gesV(a, ['juntas', 'pensativo', 'pecho', 'manos'], t, 11, 1.7);
+        expr(b, 'alegre', t, 12); gesV(b, ['hablar', 'señala', 'manos', 'izq'], t, 12, 1.5, 0.7); }
+      X.anima($('cbu'), t, { entra: A.busca, dur: 0.4, sale: ES[7][2] - 0.3, durSale: 0.35, desde: { x: -500, r: -5, blur: 12 }, curva: 'blando' });
+    }
+    // E10 · doctor frente al edificio + contacto
+    {
+      camS($('cam9'), t, [[ES[8][1], 540, 1000, 1.05], [ES[8][1] + 0.4, 540, 900, 1.12, 1.6], [FIN - 3.7, 540, 1060, 1.0, 1.1]]);
+      const d = pD9.firstElementChild; respira(d, t, 9); expr(d, 'alegre', t, 9);
+      const gst = t < A.te + 0.8 ? ['hablar', 'reposo', ES[8][1]] : ['saluda', 'hablar', A.te + 0.8];
+      ges(d, gst[0], t, 9, X.C.blando(X.seg(t, gst[2], gst[2] + 0.45)), gst[1]);
+      X.anima($('pjD9'), t, { entra: ES[8][1], dur: 0.5, desde: { x: 260, blur: 12 }, curva: 'firme' });
+      X.anima($('cta'), t, { entra: FIN - 3.5, dur: 0.55, desde: { y: 120, s: 0.7, blur: 14 }, curva: 'blando' });
+      const pl = 1 + 0.04 * Math.max(0, Math.sin((t - FIN + 3) * 4)); $('ctaN').setAttribute('transform', `scale(${pl.toFixed(3)})`);
+    }
+    PZ.forEach(([x, y, f], i) => { const c = $('polvoG').children[i]; c.setAttribute('cx', (x + 30 * Math.sin(t * .5 + f)).toFixed(1)); c.setAttribute('cy', (y - (t * 18 + f * 50) % 400).toFixed(1)); c.setAttribute('opacity', (0.12 + 0.2 * Math.abs(Math.sin(t * .8 + f))).toFixed(2)); });
+    grC.putImageData(GT[Math.floor(t * 24) % 4], 0, 0);
+    subs(t);
+    $('subs').style.opacity = t > FIN - 3.7 ? (1 - X.limita((t - FIN + 3.7) / 0.3)).toFixed(2) : '1';
+  };
+});
+</script></body></html>

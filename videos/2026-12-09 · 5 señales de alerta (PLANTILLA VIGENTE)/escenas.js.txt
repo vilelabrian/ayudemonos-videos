@@ -1,0 +1,17 @@
+  // ======== anclas ========
+  const A = { estas: e('Estas'), adic: e('adicción'), uno: e('Uno'), irr: e('irritabilidad'), dos: e('Dos'), encierra: e('encierra'), fuera: e('fuera'), tres: e('Tres'), trabajo: e('trabajo'), disfr: e('disfrutaba'),
+    cuatro: e('Cuatro'), dinero: e('dinero'), faltan: e('faltan'), cinco: e('Cinco', 2), dejar: e('dejarlo'), nopuede: e('no puede'), una: e('Una sola'), varias: e('varias'), habla: e('habla'),
+    busca: e('busca'), te: e('Te lo') };
+  const ES = [['e0', 0, A.uno - 0.25], ['s1', A.uno - 0.25, A.dos - 0.25], ['s2', A.dos - 0.25, A.tres - 0.25], ['s3', A.tres - 0.25, A.cuatro - 0.25], ['s4', A.cuatro - 0.25, A.cinco - 0.25],
+    ['s5', A.cinco - 0.25, A.una - 0.25], ['e7', A.una - 0.25, A.busca - 0.3], ['e9', A.busca - 0.3, A.te - 0.25], ['e10', A.te - 0.25, 99]];
+  const cortes = ES.slice(1).map((s) => s[1]);
+  const FIN = X.TL.dur;
+  // ---- sonido ----
+  X.sonido(0, 'whoosh', 0.8); X.sonido(0.9, 'swoosh', 0.45); X.sonido(2.1, 'swoosh', 0.45); X.sonido(A.estas - 0.15, 'whoosh', 0.7); [0, 1, 2, 3].forEach((i) => X.sonido(A.estas + 0.6 + i * 0.32, 'pop', 0.7)); X.sonido(A.adic, 'feedback', 0.45);
+  cortes.forEach((t) => { X.sonido(t - 0.12, 'swoosh', 0.65); X.sonido(t - 0.3, 'whoosh', 0.55); });
+  [A.uno, A.dos, A.tres, A.cuatro, A.cinco].forEach((t) => X.sonido(t + 0.1, 'pop', 0.6));
+  X.sonido(A.irr - 0.1, 'click', 0.6); X.sonido(A.encierra, 'click', 0.7); X.sonido(A.fuera, 'pop', 0.5); X.sonido(A.trabajo, 'pop', 0.45); X.sonido(A.disfr, 'pop', 0.45);
+  X.sonido(A.dinero, 'dinero', 0.4); X.sonido(A.faltan, 'click', 0.55); X.sonido(A.dejar, 'pop', 0.55); X.sonido(A.nopuede, 'feedback', 0.5);
+  X.sonido(A.una + 0.1, 'pop', 0.5); [0, 0.18, 0.36, 0.54].forEach((d) => X.sonido(A.varias + d, 'click', 0.5)); X.sonido(A.habla, 'pop', 0.45);
+  X.sonido(A.busca, 'whoosh', 0.7); X.sonido(A.busca + 0.4, 'pop', 0.55); X.sonido(A.te, 'feedback', 0.45); X.sonido(FIN - 3.6, 'whoosh', 0.7); X.sonido(FIN - 3.4, 'pop', 0.65); X.sonido(FIN - 2.6, 'notificacion', 0.5);
+  const r = X.azar(41);

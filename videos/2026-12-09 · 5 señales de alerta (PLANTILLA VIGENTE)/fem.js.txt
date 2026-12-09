@@ -1,0 +1,22 @@
+  const fem = (q, tipo, color, labio = '#D9536F', arete = '#FFD43B') => { const cab = q.querySelector('.cab'), base = cab.querySelector('circle'), cu = q.querySelector('.cuerpo'); q.dataset.fem = '1';
+    // cabello largo DETRÁS del cuerpo (cae por la espalda, no tapa el pecho)
+    let atras = `<path d="M-150 -60 Q-190 120 -150 250 Q-60 290 0 280 Q60 290 150 250 Q190 120 150 -60 Z" fill="${color}"/>`;
+    if (tipo === 'trenzas') atras += `<path d="M-120 120 Q-150 260 -130 380" stroke="${color}" stroke-width="40" fill="none" stroke-linecap="round" stroke-dasharray="34 8"/><path d="M120 120 Q150 260 130 380" stroke="${color}" stroke-width="40" fill="none" stroke-linecap="round" stroke-dasharray="34 8"/><circle cx="-130" cy="392" r="15" fill="#FF6FA0"/><circle cx="130" cy="392" r="15" fill="#FF6FA0"/>`;
+    if (tipo === 'cola') atras += `<path d="M60 -140 Q220 -120 200 90 Q190 220 150 330" stroke="${color}" stroke-width="60" fill="none" stroke-linecap="round"/>`;
+    cu.insertAdjacentHTML('afterbegin', `<g class="peloAtras" transform="translate(0 -810) scale(.86)">${atras}</g>`);
+    if (tipo === 'mono') base.insertAdjacentHTML('beforebegin', `<circle cx="0" cy="-185" r="66" fill="${color}"/>`);
+    if (tipo === 'cola') base.insertAdjacentHTML('beforebegin', `<circle cx="96" cy="-150" r="20" fill="#FF6FA0"/>`);
+    // flequillo y laterales que enmarcan la cara (hasta la mandíbula)
+    cab.querySelector('path[d^="M-150 -20"]').setAttribute('d', 'M-158 60 Q-172 -172 0 -178 Q160 -174 160 50 Q150 -60 120 -100 Q60 -150 -20 -122 Q-110 -96 -130 0 Q-134 40 -158 60 Z');
+    // cuerpo femenino: hombros estrechos, cintura, cadera; escote en V; brazos finos
+    const tor = [...cu.querySelectorAll('path')].find((p) => (p.getAttribute('d') || '').startsWith('M-120 -560'));
+    if (tor) tor.setAttribute('d', 'M-102 -570 Q-106 -630 0 -638 Q106 -630 102 -570 Q98 -480 88 -420 Q106 -350 108 -290 Q0 -266 -108 -290 Q-106 -350 -88 -420 Q-98 -480 -102 -570 Z');
+    cu.querySelectorAll('path').forEach((p) => { const d = p.getAttribute('d') || ''; if (d.startsWith('M-26 -610') || d.startsWith('M-50 -630') || d.startsWith('M-70 -420') || d.startsWith('M-80 -520') || d.startsWith('M114 -590')) p.remove(); });
+    tor && tor.insertAdjacentHTML('afterend', `<path d="M-46 -628 L0 -560 L46 -628 Z" fill="${'#F2C9A4'}" opacity="0"/><path d="M-48 -628 Q0 -540 48 -628" stroke="#fff" stroke-width="6" fill="none" opacity=".45"/><path d="M-64 -420 Q0 -404 64 -420" stroke="#000" stroke-width="6" fill="none" opacity=".12"/>`);
+    q.querySelectorAll('.brI > path, .brD > path').forEach((p) => p.setAttribute('stroke-width', '44')); q.querySelectorAll('.anI > path, .anD > path').forEach((p) => p.setAttribute('stroke-width', '40'));
+    q.querySelectorAll('.brI, .brD').forEach((b) => b.dataset.x = '82');
+    // pestañas, chapitas, labios y aretes pequeños
+    cab.querySelector('.ojos').insertAdjacentHTML('afterend', `<path d="M-80 -6 l-18 -12 M-74 -16 l-10 -16 M80 -6 l18 -12 M74 -16 l10 -16" stroke="#1E1830" stroke-width="6" stroke-linecap="round"/>`);
+    cab.querySelectorAll('circle[fill="#F29A8A"]').forEach((c) => { c.setAttribute('fill', '#FF7F9A'); c.setAttribute('opacity', '.7'); c.setAttribute('r', '26'); });
+    cab.querySelector('.boca').setAttribute('fill', labio); cab.querySelector('.boca').setAttribute('stroke', labio);
+    cab.insertAdjacentHTML('beforeend', `<circle cx="-150" cy="40" r="8" fill="${arete}"/><circle cx="150" cy="40" r="8" fill="${arete}"/>`); return q; };

@@ -26,3 +26,12 @@ Plantilla base: /root/Documentos/Videos explicativos/2026-12-03 · El celular es
 - Cierre de voz permitido: "Ya sabes: si sientes que ya no lo controlas, busca ayuda profesional. Te lo recomiendan tus amigos del Programa Ayudémonos."
 - Datos de otros países: no usar "nosotros" (público peruano/LatAm); decir "en Estados Unidos las personas…".
 - Voz: velocidad natural, ~49 s, pausas ~0,4–0,6 s; revisar cada empalme antes de enviar.
+
+## ACTUALIZACIÓN APROBADA (2026-12-09, «5 señales de alerta de una adicción») — ESTA ES LA LÍNEA VIGENTE
+Plantilla: `videos/2026-12-09 · 5 señales de alerta (PLANTILLA VIGENTE)/` (armar_escena.py → escena.html).
+- Máximo 49 s con cierre. Casos alternados H/M/H/M/H, personajes distintos. Tomas 4–5 s, zooms suaves, nunca repetir toma moviendo texto.
+- Juegos en cada toma: primeros planos de cara (cambios de expresión), detalles (cartera con moscas), interacción con otros personajes (mamá en la puerta, recortada en el marco).
+- Mujeres: pelo largo detrás de hombros (trenzas/cola/moño), chapitas, pestañas, labios, aretes pequeños, figura discreta no sensual, cabeza ×0.86. Brazos con gestos variados.
+- Título del gancho cae palabra por palabra con pop, sin taparse. Carteles de señal en 2 líneas, sin vacíos.
+- Cierre: doctor frente a la clínica con el logo difuminado pero completo (árboles fuera). Tarjeta «PLANES DE REHABILITACIÓN 933 902 269».
+- Temas: adicciones en general. Copy: titular vendedor + párrafo con 2 emojis + CTA 933 902 269 + 5 hashtags.
